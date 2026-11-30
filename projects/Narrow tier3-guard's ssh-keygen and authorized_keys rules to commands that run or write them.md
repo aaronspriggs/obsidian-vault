@@ -12,7 +12,7 @@ Follow-up from the [setup review](<Review and tune the Claude Code setup on the 
 
 ## Goal
 
-Stop tier3-guard holding commands that only mention `ssh-keygen` or the SSH authorized-keys file. Four false holds on 2026-11-15: the `keygenChangesKeys` rule matches `ssh-keygen` anywhere in a command (a `cat` of a change note, a heredoc editing a project note), and the rule on the authorized-keys file does the same (a read-only check, a heredoc editing a project note).
+Stop tier3-guard holding commands that only mention `ssh-keygen` or the SSH authorized-keys file. Four false holds on 2026-11-15: the `keygenChangesKeys` rule matches `ssh-keygen` anywhere in a command (a `cat` of a change note, a heredoc editing a project note), and the rule on the authorized-keys file does the same (a read-only check, a heredoc editing a project note). Three more on 2026-11-30: a read-only `stat` of the file, a heredoc editing vault notes whose text names it, and a `cat` of this note, whose own filename names both. Add those three to the tests too.
 
 ## Plan
 
