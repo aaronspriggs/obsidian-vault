@@ -12,7 +12,7 @@ Rebuild the ClaudeCode VM (Claude Code Remote Control host) when its disk is los
 
 ## When to use
 
-The ClaudeCode VM is gone or unusable: the zvol was lost, the VM won't boot, or Big Boi itself was rebuilt. Also for a deliberate clean reinstall. The VM's disk is **not** backed up (the B2 offsite tasks skip VM disks), so nothing is restored from a backup: the VM is rebuilt from the repo, 1Password and newly issued keys. Claude lives on this VM, so it can't do the first part; Aaron runs steps 1-6 over SSH, then a Remote Control session can do the rest (the steps marked *Aaron* still need him). Expect about 1-2 hours. Desk-checked against the live VM on 2026-10-16; not yet test-rebuilt.
+The ClaudeCode VM is gone or unusable: the zvol was lost, the VM won't boot, or Big Boi itself was rebuilt. Also for a deliberate clean reinstall. If the VM is fine and only the SSH keys are lost, use [Regain SSH access to the ClaudeCode VM (lost SSH keys)](<Regain SSH access to the ClaudeCode VM (lost SSH keys).md>) instead. The VM's disk is **not** backed up (the B2 offsite tasks skip VM disks), so nothing is restored from a backup: the VM is rebuilt from the repo, 1Password and newly issued keys. Claude lives on this VM, so it can't do the first part; Aaron runs steps 1-6 over SSH, then a Remote Control session can do the rest (the steps marked *Aaron* still need him). Expect about 1-2 hours. Desk-checked against the live VM on 2026-10-16; not yet test-rebuilt.
 
 ## What comes back from where
 

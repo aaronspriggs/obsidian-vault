@@ -4,7 +4,7 @@ category: vm
 ip: 192.168.1.156
 runs_on:
 - '[[TrueNAS SCALE (Big Boi)]]'
-last_verified: 2026-11-15
+last_verified: 2026-11-30
 repo: https://github.com/aaronspriggs/spriggs-homelab/tree/main/claudecode-vm
 notion_id: 3cf7ae76-22ba-81bc-9a3e-ed83c614d524
 ---
@@ -17,8 +17,8 @@ Ubuntu Server VM on [Big Boi](<TrueNAS SCALE (Big Boi).md>) that gives Claude di
 
 ## Access
 
-- **SSH:** `ssh aspriggs@192.168.1.156`, key-only (`PasswordAuthentication no`). User aspriggs has sudo NOPASSWD. Authorized keys: aaronspriggs@Aarons-MacBook-Pro.local and aspriggs@mbp-017446; add more by appending to `~/.ssh/authorized_keys`.
-- **Console:** SPICE on Big Boi (bound to 192.168.1.248, not 0.0.0.0), in VGA text mode.
+- **SSH:** `ssh aspriggs@192.168.1.156`, key-only (`PasswordAuthentication no`). User aspriggs has sudo NOPASSWD. Authorized keys: aaronspriggs@Aarons-MacBook-Pro.local and aspriggs@mbp-017446; add more by appending to `~/.ssh/authorized_keys`. With no authorized key left: [Regain SSH access to the ClaudeCode VM (lost SSH keys)](<../runbooks/Regain SSH access to the ClaudeCode VM (lost SSH keys).md>).
+- **Console:** SPICE on Big Boi (bound to 192.168.1.248, not 0.0.0.0), in VGA text mode. No console login: `aspriggs` and `root` have locked passwords (checked 2026-11-30).
 - **Remote Control:** see the Claude Code note.
 
 ## Config
