@@ -5,7 +5,7 @@ priority: low
 system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 parent: '[[Move the homelab into the 30U floor rack]]'
-next_step: '2026-11-30: Aaron decides between display branches A (keep the logic board: factory brightness, no video input) and B (driver board, brightness unproven) in the 2026-11-30 change note, and whether to buy the $100 2019 A2116 on Facebook Marketplace as the unit. Still open: Aaron reads MacRumors DIY 5K post 2,990 (a 21.5" 4K R9153 build), page 17 posts 410-411 (power button wiring) and pages 116-117 (kevinherring''s dim build, the JP2 backlight header), which refuse Claude''s fetches; the seller questions in Plan; and whether an arm can clamp to the rack top; the 2011 iMac is still to be listed for sale.'
+next_step: '2026-11-30: Aaron buys the $100 2019 A2116 if he goes ahead. Before teardown, meter full white at full brightness (Safari in macOS Recovery or a live Linux USB, since the HDD is failing); at teardown read the panel label, then order a returnable SD B1 driver board (two different boards if the first is dim) and keep the one closest to the baseline. Still open: Aaron reads MacRumors DIY 5K post 2,990 (a 21.5" 4K R9153 build), page 17 posts 410-411 (power button wiring) and pages 116-117 (kevinherring''s dim build, the JP2 header), which refuse Claude''s fetches; the seller questions in Plan; whether an arm clamps to the rack top; whether the 2017 VESA kit fits the A2116; listing the 2011 iMac.'
 ---
 
 ## Goal
@@ -14,7 +14,7 @@ Put a 21.5" Retina 4K iMac shell on top of the 30U rack as a 4096×2304 monitor:
 
 ## Status (2026-11-30)
 
-Researched, nothing bought. A $100 2019 A2116 is the likely unit. Aaron asked for an upgraded-iMac plan and a factory-brightness display plan with parts lists; both are in [the 2026-11-30 change note](<../changes/2026-11-30 Researched an upgrade build and a factory-brightness display conversion for the 2019 21.5-inch iMac.md>). Only keeping Apple's logic board is both plug-and-play and at stock brightness, which changes the goal if chosen. The board, power and VESA layout below assume a driver board (branch B).
+Researched, nothing bought. A $100 2019 A2116 is the likely unit. Aaron asked for an upgraded-iMac plan and a factory-brightness display plan with parts lists; both are in [the 2026-11-30 change note](<../changes/2026-11-30 Researched an upgrade build and a factory-brightness display conversion for the 2019 21.5-inch iMac.md>). Aaron is leaning toward converting it to a monitor with a driver board (branch B), over keeping or upgrading the internals (2026-11-30); the board, power and VESA layout below assume that.
 
 ## Plan
 
@@ -40,6 +40,7 @@ Plan view ±3 mm at the centre, ±5 mm at the edges; mm from the case centre, ri
 
 ## Decisions
 
+- **2026-11-30 (Aaron, leaning): convert to a monitor (branch B), not keep or upgrade the internals.** An upgraded iMac (i9-9900T alone lists at $230–310 used) costs about what a used M1 mini does, and keeping the logic board leaves no video input. Brightness is settled by testing returnable boards against a measured baseline, not by research: no board has a published 21.5" measurement.
 - **2026-11-30 (Aaron): display parts plug-and-play only, no soldering** (rules out an external backlight driver, branch C); upgraded-iMac budget "best possible with options"; on Linux the iMac would be a homelab node.
 - **2026-11-20 (Aaron): 21.5", not 27".** The 21.5" is about the rack's width on top; the 27" (65 cm) would overhang. A 27" 5K conversion stays a possible desk project.
 - **2026-11-20 (Aaron): Retina 4K donor, not the 2011 he owns.** The 2011 (MC812LL/A, 1080p) was cheaper to convert, but Aaron chose the sharper 4K panel; it's sold whole with its box. Upgrading the 2011 instead was rejected: a third of an M1 for M1-mini money.
@@ -56,7 +57,7 @@ Plan view ±3 mm at the centre, ±5 mm at the edges; mm from the case centre, ri
 - Cooling: Aaron doesn't want a manual fan knob (2026-11-20). Proposed: keep the stock blower and its intake-bottom, exhaust-behind-stand path, driven by a temperature-controlled 4-wire PWM module with an NTC probe on the board heatsink; a Noctua 40 mm on the heatsink only if testing shows hot spots. Apple fans swap 12 V and ground (aiwipro).
 - Board: xstranger's board is a MacPanel Store listing ($83.26, one 1-star review, seen 2026-11-20), not the R9513; compare mounting holes before choosing.
 - How the arm attaches to the rack top: Aaron is checking whether a clamp works or it needs something special (2026-11-20). That, and the weighed unit (est. 4 to 4.5 kg, at most 5.66 kg), choose the arm, whose rated range must include roughly 3.5 to 6 kg.
-- Branch A or B (2026-11-30 change note): keeping the logic board gives stock brightness with no extra parts, but the display then has no video input, so it fits only if it shows dashboards itself (or via AirPlay), not a server console through a KVM. Aaron's call.
+- What it shows and from which machine (a server console through a KVM, a dashboard source, or a Mac).
 - Measurements, taken at teardown: AC inlet opening size and edge thickness, recess depth, clearance to the stand hinge, how the inlet is held, Thunderbolt, USB-A and Ethernet opening sizes and spacing, port positions against the screw holes on the removed logic board, SD slot size, chin underside and intake slot, speaker connector and impedance. For the depth model, the caliper points in the 2026-11-20 change note.
 - The rack's outside width on top (rack in place since 2026-11-23, not measured).
 - Whether the board restores its input after a power cut.
