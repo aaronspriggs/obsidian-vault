@@ -5,7 +5,7 @@ priority: low
 system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 parent: '[[Move the homelab into the 30U floor rack]]'
-next_step: '2026-11-30: Aaron decides between display branches A (keep the logic board: factory brightness, no video input) and B (driver board, brightness unproven) in the 2026-11-30 change note, and whether to buy the $100 2019 A2116 on Facebook Marketplace as the unit. Still open from 2026-11-20: the MacRumors posts and seller questions below, and whether an arm can clamp to the rack top; the 2011 iMac is still to be listed for sale.'
+next_step: '2026-11-30: Aaron decides between display branches A (keep the logic board: factory brightness, no video input) and B (driver board, brightness unproven) in the 2026-11-30 change note, and whether to buy the $100 2019 A2116 on Facebook Marketplace as the unit. Still open: Aaron reads MacRumors DIY 5K post 2,990 (a 21.5" 4K R9153 build), page 17 posts 410-411 (power button wiring) and pages 116-117 (kevinherring''s dim build, the JP2 backlight header), which refuse Claude''s fetches; the seller questions in Plan; and whether an arm can clamp to the rack top; the 2011 iMac is still to be listed for sale.'
 ---
 
 ## Goal
@@ -40,6 +40,7 @@ Plan view ±3 mm at the centre, ±5 mm at the edges; mm from the case centre, ri
 
 ## Decisions
 
+- **2026-11-30 (Aaron): display parts plug-and-play only, no soldering** (rules out an external backlight driver, branch C); upgraded-iMac budget "best possible with options"; on Linux the iMac would be a homelab node.
 - **2026-11-20 (Aaron): 21.5", not 27".** The 21.5" is about the rack's width on top; the 27" (65 cm) would overhang. A 27" 5K conversion stays a possible desk project.
 - **2026-11-20 (Aaron): Retina 4K donor, not the 2011 he owns.** The 2011 (MC812LL/A, 1080p) was cheaper to convert, but Aaron chose the sharper 4K panel; it's sold whole with its box. Upgrading the 2011 instead was rejected: a third of an M1 for M1-mini money.
 - **2026-11-20 (Aaron): must-haves are a display input and the original power button;** speakers optional; camera and Ethernet dropped. A USB hub is wanted if it fits (Aaron, later the same day, reversing the earlier drop).
