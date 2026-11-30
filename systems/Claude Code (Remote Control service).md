@@ -3,7 +3,7 @@ status: active
 category: software
 runs_on:
 - '[[ClaudeCode (VM)]]'
-last_verified: 2026-11-17
+last_verified: 2026-11-30
 repo: https://github.com/aaronspriggs/spriggs-homelab/tree/main/claudecode-vm
 ---
 
@@ -17,7 +17,7 @@ Claude Code runs on the [ClaudeCode VM](<ClaudeCode (VM).md>) in Remote Control 
 
 - **Remote Control:** shows as "ClaudeCode VM" in the session list at [claude.ai/code](https://claude.ai/code), in the desktop app and in the iOS app's Code tab, on Aaron's claude.ai account (Claude Pro).
 - **On the VM:** `/home/aspriggs/.local/bin/claude`, working directory `/home/aspriggs/homelab-agent` (trusted workspace). `~/.local/bin` isn't on the PATH of non-interactive shells, so use the full path.
-- **Login:** `~/.claude/.credentials.json`, not versioned; log in again after a rebuild.
+- **Login:** OAuth in `~/.claude/.credentials.json`, not versioned; log in again after a rebuild. The access token lasts 8 h and refreshes on its own; the refresh token carries its own `refreshTokenExpiresAt`, about 27 days after a login, and once it lapses or is revoked Remote Control fails with "authentication failed" until Aaron logs in again over SSH: `cd ~/homelab-agent && ~/.local/bin/claude auth login`. The running service picks up the new file without a restart. Aaron logged in again on 2026-11-30 at 04:15 UTC; that refresh token expires 2026-12-27 10:32 UTC. Not yet known whether a refresh extends that date. `claude setup-token` makes a one-year token, but it is inference-only, and the Remote Control service needs the `user:sessions:claude_code` scope a full login grants.
 
 ## Config
 
