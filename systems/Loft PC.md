@@ -1,7 +1,10 @@
 ---
-status: active
+status: deprecated
+superseded_by: '[[Gaming PC (Bazzite)]]'
 category: hardware
 ---
+
+Superseded 2026-12-02: Aaron moved this PC to the living room, where it's now the [Gaming PC (Bazzite)](<Gaming PC (Bazzite).md>). The rest of this note is its state as the Loft PC.
 
 Desktop PC in the loft with an AMD Radeon RX 9070, running Bazzite as a Steam machine for gaming, on Wi-Fi (Aaron, 2026-10-28). Other specs not recorded yet.
 

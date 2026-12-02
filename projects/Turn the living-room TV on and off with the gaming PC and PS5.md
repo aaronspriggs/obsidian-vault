@@ -4,7 +4,8 @@ status: active
 priority: medium
 system:
 - '[[Home Assistant (integrations and automations)]]'
-next_step: '2026-12-02: waiting on Aaron for these answers: which PC this is (Loft PC note or a different machine), whether HDMI 4 is the PC plugged in directly right now, the Apple TV and Switch takeover policy, why the Bravia integration was ignored in 2025-03, a slot for the HomeKit wake test, and how files reach the PC (SSH key from this VM, which is Tier 3, or one-liners he runs). Then Claude runs the wake test and builds Phase 2.'
+- '[[Gaming PC (Bazzite)]]'
+next_step: '2026-12-02: Aaron creates a 1Password item in Homelab - Claude holding a random webhook ID and gives Claude the item ID, with a yes for the webhook automation (Tier 3, token). Then Claude tests the automation with a suspend POST while the TV is off, and in a session with Aaron in the room runs script.gaming_device_awake (HomeKit standby wake) and has him deploy tv-sync from the paste block.'
 ---
 
 ## Goal
@@ -13,15 +14,11 @@ When the gaming PC (Bazzite) or the PS5 wakes, Home Assistant turns the living-r
 
 ## Status (2026-12-02)
 
-Planning. Nothing has been built or changed. Checked live today:
+HA scripts and helpers are built, the PC units are in the repo, and nothing is wired up yet: no webhook automation exists, so nothing calls the scripts ([change note](<../changes/2026-12-02 Built the HA scripts and PC units for living-room TV wake and sleep.md>)). The PC is the [Gaming PC (Bazzite)](<../systems/Gaming PC (Bazzite).md>), currently plugged straight into TV HDMI 4, so the PC flow can be finished and tested before the OREI BK-401 arrives.
 
-- **HA is HA OS**, so add-ons are available, and Mosquitto is already installed and running. That answers the handoff's install-type question, and Phase 4 doesn't need a new broker.
-- **The TV is already in HA through HomeKit Controller** as `media_player.living_room_tv_television`. It supports turn on, turn off and select source. Its `source_list` includes the exact string `HDMI 4`. It pushes state, and its `source` attribute reported `HDMI 4` during sessions on 2026-12-01 at 22:08 and 2026-12-02 at 08:31. `media_player.living_room_tv` is the Google Cast entity, not a duplicate to target.
-- **The Bravia integration entry (`braviatv`, XR-75X95K) has been ignored since about 2025-03-26.** Android TV Remote was ignored on 2026-10-15 in the HA tidy-up. The vault doesn't say why Bravia was ignored.
-- **There's no IR blaster in HA.** `remote.living_room` is the Apple TV integration's remote.
-- **UniFi sees MAC `30:56:0F:AB:05:2E` as a wired client**, hostname `localhost-live`, last seen 2026-12-02 09:36. The TV left HDMI 4 at 09:30. The PS5 (`78:c8:81:d1:83:8b`, Sony Interactive) is wired, last seen 2026-12-01 21:49. Neither has a DHCP reservation.
-- **The PC's identity is unconfirmed.** [Loft PC](<../systems/Loft PC.md>) says RX 9070, Wi-Fi, in the loft. The handoff says RX 9070 XT, Ryzen 5 3600, B550I, wired, living room. No System note changes until Aaron says which.
-- The OREI BK-401 switch hasn't arrived. The PC parts (Phases 1 to 3) don't depend on it.
+Checked live on 2026-12-02: HA is HA OS with Mosquitto already running. The TV is in HA through HomeKit Controller as `media_player.living_room_tv_television`, which pushes power state and `source` and lists the exact string `HDMI 4` (`media_player.living_room_tv` is its Cast entity). The Bravia integration entry has been ignored since about 2025-03-26, for a reason Aaron doesn't remember. There's no IR blaster: `remote.living_room` is the Apple TV's. The PS5 (`78:c8:81:d1:83:8b`) and the PC (`30:56:0F:AB:05:2E`) are wired UniFi clients without DHCP reservations.
+
+Built: `input_boolean.gaming_pc_awake`, `input_boolean.ps5_awake`, `script.gaming_device_awake` and `script.gaming_device_asleep` (behaviour in Plan, Phase 2), and `gaming-pc/tv-sync/` in the repo ([b7ec303](https://github.com/aaronspriggs/spriggs-homelab/commit/b7ec303)).
 
 ## Plan
 
@@ -32,31 +29,33 @@ Phases follow the handoff, changed where the live checks above settled something
 **Phase 1, TV control: use the existing HomeKit entity.** Test from standby: `media_player.turn_on`, then `select_source: HDMI 4`, and time both. If HomeKit can't wake the TV from standby reliably, check the TV's Remote start setting, then fall back to the Bravia integration (un-ignore it, PSK auth, DHCP reservation for the TV).
 
 **Phase 2, HA logic (Tier 1: new scripts, helpers and automations).**
-- `script.gaming_device_awake` (field `device`: `pc` or `ps5`). If the TV is off, turn it on, wait for `on` (about 20 s, one retry), then `select_source: HDMI 4`, and re-send once after about 2 s. If IR control is in use, send the BK-401 IN code for that device.
-- `script.gaming_device_asleep` turns the TV off only if all of these are true: the TV is on, its source is `HDMI 4`, and the other gaming device isn't awake. Optionally add a 30 to 60 s delay that's cancelled if either device wakes. If the other device is awake and IR is in use, switch the BK-401 to it instead of turning the TV off.
-- `input_boolean.gaming_pc_awake`, set by a webhook automation (`local_only: true`; payload `event`: `boot`, `resume` or `suspend`). The webhook ID goes in a 1Password item that Aaron stores; the repo holds only an `.example`.
+- Built: `script.gaming_device_awake` (mode restart). If the TV isn't on, `turn_on` and wait up to 20 s for `on`, a second try if not, then stop with an error. Then `select_source: HDMI 4`, and re-send once if the source isn't `HDMI 4` after 2 s. It takes the TV from the Apple TV or Switch (Aaron, 2026-12-02). A `device` field and the BK-401 IN code come only if IR control is added.
+- Built: `script.gaming_device_asleep` (mode restart). Wait 30 s, then turn the TV off only if `input_boolean.gaming_pc_awake` and `input_boolean.ps5_awake` are both off, the TV is on, and its source is `HDMI 4`. The caller turns its own boolean off first, so the guard needs no `device` field. If IR control is added, switching the BK-401 to the other device goes here.
+- To build on Aaron's yes: automation "Gaming PC power - living-room TV" (mode restart) with a webhook trigger (`local_only: true`, POST, ID read from the 1Password item). `boot` or `resume` turns `input_boolean.gaming_pc_awake` on and runs the awake script; `suspend` or `shutdown` turns it off and runs the asleep script. Test before the PC is involved: with the TV off, POST `{"event":"suspend"}` from the ClaudeCode VM and read the trace. Never POST `boot` or `resume` without Aaron in the room.
 - Optional: a Ping sensor on the PC's IP to correct the boolean if a webhook is missed. Not a trigger, because it's too slow.
 
-**Phase 3, PC side.** Compare existing agents before building: go-hass-agent and LNXlink (both report Linux power state to HA, and either could run without layering packages) against three small systemd units in `/etc/systemd/system/` that POST to the webhook. The requirements the choice has to meet: the suspend event must reach HA *before* the PC sleeps; the resume event must arrive within seconds; nothing may block sleep when HA is down; and it has to survive Bazzite updates (`/usr` is read-only, `/etc` persists). Custom-unit outline: `tv-sync-suspend.service` (`Before=sleep.target`, short curl timeout), `tv-sync-resume.service` (`After=` the suspend targets, curl retried for about 30 s), `tv-sync-boot.service` (`After=network-online.target`), plus `/etc/tv-sync/notify.sh` and `/etc/tv-sync/env` (mode 600). Files go in `~/homelab` first and into `deployed.tsv`. Leave `fix-gpp0-wake.service` (the B550 GPP0 wake fix) alone.
+**Phase 3, PC side (built in the repo, not deployed).** Two units and a script in [`gaming-pc/tv-sync/`](https://github.com/aaronspriggs/spriggs-homelab/tree/main/gaming-pc), described in its README: `tv-sync-sleep.service` sends `suspend` before sleep (one try, 3 s) and `resume` after (retried for about 30 s); `tv-sync-boot.service` sends `boot` once the network is up (it doesn't hold up boot) and `shutdown` at power-off, skipped on a reboot so the TV doesn't go off and back on. Scripts run through `bash` so SELinux doesn't need an exec label on `/etc`. Aaron deploys from a paste block (quoted heredocs, `umask 077` for the env file) with the webhook ID filled in from 1Password, then pastes back `sha256sum` of the deployed files for the change note. If the first run fails, look for an SELinux AVC denial in the journal. The deploy is itself the live test, so it happens with Aaron in the room, after the awake script has been run from HA on its own.
 
 **Phase 4, PS5 (if Phase 0 picks HA).** Install the `ps5-mqtt` add-on (Tier 2), choosing whichever fork is maintained at the time, and pair it. Then AWAKE calls the awake script with `device: ps5`, STANDBY calls the asleep script, and PS5 HDMI Device Link is turned off.
 
 **Phase 5, stretch (only if Aaron wants it).** The Steam button re-asserts the input; TV off puts the PC to sleep; Wake-on-LAN for the PC from HA (wired, so WoL is possible; check `ethtool` Wake-on).
 
-**Acceptance tests:** from the handoff. (1) Steam button from TV standby gives TV on, HDMI 4, Gaming Mode in about 10 s. (2) PC wake while on the Apple TV follows the takeover policy. (3) PC sleep turns the TV off. (4) PC sleep while the Apple TV is playing leaves the TV on HDMI 2. (5) PS5 awake and PC sleeps: the TV stays on. (6) PC awake and PS5 wakes: HDMI 4 stays, the BK-401 moves to the PS5. (7) PC reboot fires the boot webhook. (8) HA down: the PC sleeps and wakes normally. (9) 4K120, HDR and VRR through the BK-401 for 30 minutes on both devices. (10) Sonos Arc Ultra still plays 5.1 after an HA power-on.
+**Acceptance tests:** from the handoff. (1) Steam button from TV standby gives TV on, HDMI 4, Gaming Mode in about 10 s. (2) PC wake while on the Apple TV follows the takeover policy. (3) PC sleep turns the TV off. (4) PC sleep while the Apple TV is playing leaves the TV on HDMI 2. (5) PS5 awake and PC sleeps: the TV stays on. (6) PC awake and PS5 wakes: HDMI 4 stays, the BK-401 moves to the PS5. (7) PC reboot: shutdown is skipped, the boot webhook fires, and the TV stays on HDMI 4. (8) HA down: the PC sleeps and wakes normally. (9) 4K120, HDR and VRR through the BK-401 for 30 minutes on both devices. (10) Sonos Arc Ultra still plays 5.1 after an HA power-on.
 
 **Rollback:** disable the PC units and delete `/etc/tv-sync/`; disable the HA automations; re-enable PS5 HDMI Device Link and BRAVIA Sync; set the BK-401 input by hand.
 
 ## Decisions
 
 - **2026-12-02 (Claude): control the TV through the existing HomeKit Controller entity, not the Bravia integration, pending the standby-wake test.** It already pushes power state and current source, which is everything the asleep-script guards need. It needs no PSK setup and no polling; the HA docs warn that Bravia polling can raise standby draw to about 15 W. Bravia stays the fallback if HomeKit can't wake the TV from standby.
-- **2026-12-02 (Claude): no Bravia or IR-blaster questions for Aaron yet.** HA OS and Mosquitto are confirmed live, Bravia polling is moot with HomeKit, and an IR blaster is needed only if Phase 0 shows auto switching doesn't follow both devices.
+- **2026-12-02 (Aaron): the PC is the former Loft PC, moved to the living room;** HDMI 4 is the PC directly until the BK-401 arrives.
+- **2026-12-02 (Aaron): waking a gaming device takes the TV from the Apple TV or Switch.**
+- **2026-12-02 (Aaron): no SSH from the ClaudeCode VM to the PC; he deploys files himself.** Claude agreed: a key for a few files deployed once isn't worth it. The cost is no `make check` coverage, so deployed checksums go in the change note.
+- **2026-12-02 (Aaron): the TV wake test happens later, with him.**
+- **2026-12-02 (Claude): custom systemd units on the PC, not go-hass-agent or LNXlink.** The deciding requirement is that the suspend event reaches HA before the PC sleeps. go-hass-agent's Power State sensor only listens for logind's `PrepareForSleep` signal on the system bus ([powerState.go](https://github.com/joshuar/go-hass-agent/blob/main/platform/linux/power/powerState.go)). Its only inhibitor lock is a block-mode user control ([inhibit.go](https://github.com/joshuar/go-hass-agent/blob/main/platform/linux/power/inhibit.go)), so nothing holds sleep until the state is sent. Its RPM would also need rpm-ostree layering, or a container with system D-Bus access. LNXlink (MQTT) documents a suspend control but no pre-sleep hook ([docs](https://bkbilly.gitbook.io/lnxlink)). A unit ordered `Before=sleep.target` runs before systemd suspends, by design.
+- **2026-12-02 (Claude): the webhook ID is treated as a credential (Tier 3, token).** Aaron generates it and stores it in 1Password; Claude reads it with `homelab-secret` and never writes it to the repo, vault or scratch files.
+- **2026-12-02 (Claude): a 30 s delay before the TV turns off.** It covers a quick sleep-then-wake. Rejected: no delay, which would blank the TV on every brief sleep.
 
 ## Open questions
 
-- Is the gaming PC the [Loft PC](<../systems/Loft PC.md>), moved and now wired, or a different machine? The 2026-11-08 Big Boi notes also mention a Ryzen 9 5900X in "the gaming PC".
-- Is HDMI 4 currently the PC, plugged straight into the TV? If so, the PC flow can be built and tested before the BK-401 arrives.
-- Should waking a gaming device take the TV away from the Apple TV or Switch if someone's watching?
-- Why was the Bravia integration ignored in 2025-03?
-- How do files reach the PC: an SSH key from the ClaudeCode VM (Tier 3) or one-liners Aaron runs?
+- GPU and CPU: RX 9070 or 9070 XT, and Ryzen 5 3600 or 9 5900X ([System note](<../systems/Gaming PC (Bazzite).md>))?
 - BK-401 ports for the PC and PS5 (when it arrives).
