@@ -51,7 +51,7 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Ge
 3. **Segmentation.** Add VLANs for IoT, cameras (Protect), guests and possibly servers, with zone-based firewall rules. Consider PPSK (one SSID, a passphrase per VLAN) over extra SSIDs. Disruptive: use maintenance mode, and make it Tier 2 or 3 when it happens.
 4. **Plaintext credentials off the LAN.** [Serve Dockhand over HTTPS and review its settings](<Serve Dockhand over HTTPS and review its settings.md>), which also covers ha-mcp, plus anything else step 1 finds.
 5. **Fewer open ports.** Decide whether Plex and other public services stay on port forwards or move behind [Cloudflare Tunnel - WAF for public-facing services](<Cloudflare Tunnel - WAF for public-facing services.md>). WireGuard stays a forward, because a tunnel can't carry it.
-6. **Code audit of the repo** with Cloudflare's security-audit skill (see Decisions). Point it at `~/homelab`. The scripts, systemd units, compose files and HA YAML there include real trust boundaries, such as the claude-fix webhook listener that lets an HA tap start a Claude run, and secret handling through `homelab-secret`. Run it once, in a fresh session, scoped to the repo, and treat it as partial coverage. Its reports land on the VM's unbacked disk, so the findings are summarised into this note (no secrets) when the run ends.
+6. **Code audit of the repo** with Cloudflare's security-audit skill and Trail of Bits' `insecure-defaults`, `sharp-edges` and `supply-chain-risk-auditor` (see Decisions). Point it at `~/homelab`. The scripts, systemd units, compose files and HA YAML there include real trust boundaries, such as the claude-fix webhook listener that lets an HA tap start a Claude run, and secret handling through `homelab-secret`. Run it once, in a fresh session, scoped to the repo, and treat it as partial coverage. Its reports land on the VM's unbacked disk, so the findings are summarised into this note (no secrets) when the run ends.
 
 ## Decisions
 
@@ -60,6 +60,13 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Ge
   - **Install:** `npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit`. Needs Node.js. It writes reports to `~/security-audit-skill/<repo>/run-<N>`, outside the repo, so they can't be committed by accident. The VM has no OS-enforced sandbox, so the skill won't run target code and leaves those leads as `needs_validation`. That's acceptable here.
   - **Before installing:** read its SKILL.md in full first, because it's third-party instructions loaded into Claude.
   - **Cost:** it runs many parallel subagents. A full run is heavy on Claude Pro and could use most of a 5-hour usage window. Cloudflare says a single run finds roughly half of what repeated runs find. One scoped run, not a recurring one.
+
+- **2026-12-03, other security skills surveyed (Aaron asked).** None covers UniFi, TrueNAS or Home Assistant. The network, NAS and HA work stays with Claude's own API reads and the vendors' built-ins.
+  - **Use: [Trail of Bits skills](https://github.com/trailofbits/skills).** Published by a security firm, CC BY-SA 4.0. Add `insecure-defaults` and `sharp-edges` to step 6, plus `supply-chain-risk-auditor` for the repo's Python dependencies. All three are read-only against code. Whether they understand shell, systemd and compose files isn't stated, so check that on the first run.
+  - **Borrow without installing: GoldenWing's [docker-container-security and vps-hardening](https://github.com/GoldenWing-360/claude-security-skills).** MIT, but one person maintains them and the repo has 23 stars. Their checklists are worth using in the container and VM steps: non-root, `cap_drop`, `no-new-privileges`, binding ports to 127.0.0.1, and the warning that Docker bypasses UFW.
+  - **Rejected: the community `/hardening` skill ([anthropics/skills#766](https://github.com/anthropics/skills/discussions/766)).** It changes live hosts (SSH, firewall, sysctl, a GRUB password), installs Nmap, Nikto and John the Ripper on the target, has only been tested on Ubuntu 24.04, and its results are self-reported.
+  - **Rejected: the rest.** Snyk Fix needs a Snyk account and edits code. SecSkills and the SecLists bundles are offensive tooling. The vendor "best of" lists are mostly web-app and smart-contract skills.
+  - **Install policy, from Snyk's ToxicSkills research (prompt injection in 36% of skills tested).** Read every skill's SKILL.md and bundled scripts in full before installing it.
 
 ## Open questions
 
