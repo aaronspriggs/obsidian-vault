@@ -73,7 +73,9 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Ge
   - **Region blocking.** Inbound only, everything except the US. Aaron accepts that WireGuard won't connect from abroad and that non-US Plex users are cut off. Outbound stays open.
   - **Site Magic** goes off. The controller has one site (`default`), so it has nothing to connect to.
   - **Teleport.** Aaron isn't sure whether he uses it. He checks the Teleport client list in the UI before it's turned off. WireGuard (three peers: aaron-iphone, aaron-mac, aaron-ipad) stays the remote-access path.
-  - **IDS/IPS mode and honeypot.** Waiting on Aaron after an explanation.
+  - **IDS/IPS and honeypot.** IPS starts in Notify mode with all categories on LAN, and the honeypot goes on at 192.168.1.2, outside the DHCP pool. After about a week of reviewing alerts, IPS moves to Notify and Block.
+  - **Alerts.** Alarm Manager sends to an HA webhook, which feeds Alert2, so these alerts sit with the other homelab alerts, follow maintenance mode, and get ack/snooze and fire counts. Rejected: UniFi app push on its own, which would be a second alert stream that maintenance mode can't mute. If Alarm Manager has no webhook action, the fallback is a poller on this VM reading the read-only API.
+  - **Region blocking has to pass a test.** It doesn't count as done until a reply from a non-US server gets back in. That protects Zoom and Teams peer-to-peer calls and any foreign work VPN gateway, for Aaron and his wife. If replies are dropped, the toggle is replaced by a zone policy that blocks only new connections from non-US sources.
 
 ## Open questions
 
