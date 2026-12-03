@@ -2,7 +2,7 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-03: Claude runs the read-only audit (Plan step 1) and writes the ranked findings into this note; Aaron does the Shodan lookup of the WAN IP.'
+next_step: '2026-12-03: audit done (Findings below). Aaron does the checks Claude cannot (Shodan, MFA on cloud accounts, unknown clients) and picks which quick wins to make first.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
@@ -18,11 +18,30 @@ Know exactly what is reachable from the internet and from each device on the LAN
 
 ## Status
 
-Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Get full use out of the UDM Pro (segmentation, security, built-in features)](<Get full use out of the UDM Pro (segmentation, security, built-in features).md>) the same day because security reaches past UniFi. In progress: the read-only audit (Plan step 1) and a survey of other well-regarded security-hardening skills.
+Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Get full use out of the UDM Pro (segmentation, security, built-in features)](<Get full use out of the UDM Pro (segmentation, security, built-in features).md>) the same day because security reaches past UniFi. The read-only audit (Plan step 1) ran on 2026-12-03 ([change note](<../changes/2026-12-03 Audited home network security (read-only, step 1 of the hardening project).md>)); the findings are below. Still waiting on Aaron: the checks Claude can't make (list at the end of Findings) and a choice of first fixes.
+
+## Findings (audit 2026-12-03, ranked)
+
+**What's already right.** The internet sees two ports. Port 51820 (WireGuard) reaches the UDM, and port 32400 reaches the Plex VM. Every other inbound path is blocked by UniFi's predefined zone policies (65 predefined, 0 custom). UPnP is off. IPv6 is off on both WANs. The UDM's admin UI isn't open on the WAN. Every UniFi device is on current firmware, with auto-upgrade at 03:00. UniFi OS is 6.0.19 and Network is 11.1.61. TrueNAS 25.04.2.6 shows no update on its train. HA has no Nabu Casa cloud link, so remote access goes only through WireGuard, and HA has no SSH listening. The ClaudeCode VM accepts SSH keys only and refuses root login.
+
+1. **High: flat LAN with about 40 cloud IoT devices next to the servers.** All 59 clients share 192.168.1.0/24, and `default_security_posture` is `ALLOW_ALL`. The IoT devices include Twinkly ×5, Litter Robot, Prusa MK4, Dyson ×2, Meross, Dreame vacuum, Levoit, ChargePoint, Enphase Envoy, Rachio, Flo, ecobee ×2, Nest/Google ×6, WiiM and Sonos ×8. Any one of them can reach Big Boi's SMB/NFS, HA, Dockhand and the ClaudeCode VM. → Plan step 3.
+2. **High: admin credentials cross the LAN in plaintext.** These are Dockhand's full-admin tokens, the forms logins of Sonarr, Radarr and Prowlarr (all over HTTP), MQTT on HA port 1883, and the claude-fix listener's bearer token (HTTP on port 8765, which listens on all interfaces). Finding 1 makes this worse. → Plan step 4.
+3. **High: the UDM's threat features are all off.** IDS/IPS is `disabled`, region blocking (`usg_geo`) is off, there are no DNS filters, and the honeypot is off. → Plan step 2.
+4. **High: TrueNAS admin has no 2FA.** `truenas_admin` is FULL_ADMIN, password-only, and 2FA is disabled system-wide. The web UI listens on every interface (HTTP 80 redirects to 9443) with an empty allowlist.
+5. **Medium: TrueNAS SSH allows weak ciphers.** The weak ciphers are `AES128-CBC` and `NONE`, and `NONE` means no encryption at all. Password SSH is on for `aspriggs`.
+6. **Medium: the Plex VM still offers SSH password login.** `99-local.conf` says `PasswordAuthentication no`, yet the server advertises `publickey,password`. The likely cause is that `50-cloud-init.conf` sets it to yes, and sshd takes the first value it reads. `claude` can't read that file, so this needs confirming with sudo.
+7. **Medium: Plex's port forward accepts any source** (no source limit and no geo-blocking). → Plan step 5 and the [hardening review](<UDM Pro hardening review (UPnP, geo restrictions, rate controls).md>).
+8. **Medium: the UDM can be managed from the cloud.** UniFi cloud sign-in (`unifi_idp_enabled`), Teleport and Site Magic site-to-site VPN are all on. Their exposure is the Ubiquiti account, so that account needs MFA, and Teleport and Site Magic should be turned off if they're unused.
+9. **Low: Wi-Fi.** "Ayo Rivah" runs WPA2/WPA3 transition mode with PMF optional, kept that way for older IoT devices. After segmentation, the trusted SSID can move to WPA3 with PMF required.
+10. **Low: one TrueNAS API key never expires.** It's `claude-readonly` (read-only).
+
+**Claude can't check these; Aaron confirms them.** First, look up the WAN IP on Shodan. Second, confirm MFA on the Ubiquiti account, the Plex account, Cloudflare, 1Password, every HA user, Dockhand and Kuma. Third, identify these clients: .41 (Wistron Neweb), .51 (Shenzhen Intelliro), .60 (u-blox), .98 (Chongqing Fugui), .124, .178, .213 (Google), and the wired `mbp-017446` on a Ugreen adapter (a work laptop?). Two `g6-instant` entries also appear, at .99 and .236.
+
+**Who can make the fixes.** Claude's accounts are read-only on UniFi, and on TrueNAS they can't touch auth or SSH settings. So the quick wins for findings 3, 4, 5, 6 and 8 are either Aaron's steps or need wider Claude access first. Auth and TLS changes are Tier 3.
 
 ## Plan
 
-1. **Read-only audit (Claude, Tier 1).** The audit produces a ranked findings list in this note that drives the steps below.
+1. **Read-only audit (Claude, Tier 1). Done 2026-12-03; see Findings.**
    - **Internet exposure.** Check port forwards (32400 for Plex and 51820 for WireGuard as of 2026-11-08), UPnP leases, DDNS names and firewall rules on both WANs. Ting Fiber is coming as WAN2, so check that WAN2 doesn't open anything new. To see what the internet sees, Aaron looks the WAN IPs up himself on a passive scanner such as Shodan (`https://www.shodan.io/host/<WAN IP>`). Claude doesn't send the home's IPs to an outside service.
    - **Accounts.** List every admin login (UniFi OS and Ubiquiti cloud access, TrueNAS, HA, Dockhand, Plex, the arr apps, Kuma) and whether it has MFA.
    - **Patch state.** Firmware and OS update state of the UDM, switches, APs and VMs.
