@@ -2,7 +2,7 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-03: audit done (Findings below). Aaron does the checks Claude cannot (Shodan, MFA on cloud accounts, unknown clients) and picks which quick wins to make first.'
+next_step: '2026-12-03: UDM batch first (Plan step 2). Aaron clicks region blocking (inbound US-only), Site Magic off, Teleport off if it has no clients, and IPS once he picks a mode; Claude verifies each by API.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
@@ -67,6 +67,13 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Ge
   - **Rejected: the community `/hardening` skill ([anthropics/skills#766](https://github.com/anthropics/skills/discussions/766)).** It changes live hosts (SSH, firewall, sysctl, a GRUB password), installs Nmap, Nikto and John the Ripper on the target, has only been tested on Ubuntu 24.04, and its results are self-reported.
   - **Rejected: the rest.** Snyk Fix needs a Snyk account and edits code. SecSkills and the SecLists bundles are offensive tooling. The vendor "best of" lists are mostly web-app and smart-contract skills.
   - **Install policy, from Snyk's ToxicSkills research (prompt injection in 36% of skills tested).** Read every skill's SKILL.md and bundled scripts in full before installing it.
+
+- **2026-12-03, UDM batch (Aaron's answers):**
+  - **Who makes the changes.** Aaron makes the UDM changes in the UI. Claude gives exact paths and values and verifies each one with the read-only API. Rejected for now: a write-capable UniFi account for Claude. Revisit at segmentation, which needs dozens of changes.
+  - **Region blocking.** Inbound only, everything except the US. Aaron accepts that WireGuard won't connect from abroad and that non-US Plex users are cut off. Outbound stays open.
+  - **Site Magic** goes off. The controller has one site (`default`), so it has nothing to connect to.
+  - **Teleport.** Aaron isn't sure whether he uses it. He checks the Teleport client list in the UI before it's turned off. WireGuard (three peers: aaron-iphone, aaron-mac, aaron-ipad) stays the remote-access path.
+  - **IDS/IPS mode and honeypot.** Waiting on Aaron after an explanation.
 
 ## Open questions
 
