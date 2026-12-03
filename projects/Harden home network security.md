@@ -22,7 +22,7 @@ Backlog, created 2026-12-03 at Aaron's request. Security was split out of [Get f
 ## Plan
 
 1. **Read-only audit (Claude, Tier 1).** The audit produces a ranked findings list in this note that drives the steps below.
-   - **Internet exposure.** Check port forwards (32400 for Plex and 51820 for WireGuard as of 2026-11-08), UPnP leases, DDNS names and firewall rules on both WANs. Ting Fiber is coming as WAN2, so check that WAN2 doesn't open anything new. Look the WAN IPs up in a passive scanner such as Shodan to see what the internet sees.
+   - **Internet exposure.** Check port forwards (32400 for Plex and 51820 for WireGuard as of 2026-11-08), UPnP leases, DDNS names and firewall rules on both WANs. Ting Fiber is coming as WAN2, so check that WAN2 doesn't open anything new. To see what the internet sees, Aaron looks the WAN IPs up himself on a passive scanner such as Shodan (`https://www.shodan.io/host/<WAN IP>`). Claude doesn't send the home's IPs to an outside service.
    - **Accounts.** List every admin login (UniFi OS and Ubiquiti cloud access, TrueNAS, HA, Dockhand, Plex, the arr apps, Kuma) and whether it has MFA.
    - **Patch state.** Firmware and OS update state of the UDM, switches, APs and VMs.
    - **Plaintext credentials.** List every service where credentials cross the LAN over plaintext HTTP.
@@ -31,7 +31,7 @@ Backlog, created 2026-12-03 at Aaron's request. Security was split out of [Get f
 3. **Segmentation.** Add VLANs for IoT, cameras (Protect), guests and possibly servers, with zone-based firewall rules. Consider PPSK (one SSID, a passphrase per VLAN) over extra SSIDs. Disruptive: use maintenance mode, and make it Tier 2 or 3 when it happens.
 4. **Plaintext credentials off the LAN.** [Serve Dockhand over HTTPS and review its settings](<Serve Dockhand over HTTPS and review its settings.md>), which also covers ha-mcp, plus anything else step 1 finds.
 5. **Fewer open ports.** Decide whether Plex and other public services stay on port forwards or move behind [Cloudflare Tunnel - WAF for public-facing services](<Cloudflare Tunnel - WAF for public-facing services.md>). WireGuard stays a forward, because a tunnel can't carry it.
-6. **Code audit of the repo** with Cloudflare's security-audit skill (see Decisions). Point it at `~/homelab`. The scripts, systemd units, compose files and HA YAML there include real trust boundaries, such as the claude-fix webhook listener that lets an HA tap start a Claude run, and secret handling through `homelab-secret`. Run it once, in a fresh session, scoped to the repo, and treat it as partial coverage.
+6. **Code audit of the repo** with Cloudflare's security-audit skill (see Decisions). Point it at `~/homelab`. The scripts, systemd units, compose files and HA YAML there include real trust boundaries, such as the claude-fix webhook listener that lets an HA tap start a Claude run, and secret handling through `homelab-secret`. Run it once, in a fresh session, scoped to the repo, and treat it as partial coverage. Its reports land on the VM's unbacked disk, so the findings are summarised into this note (no secrets) when the run ends.
 
 ## Decisions
 
