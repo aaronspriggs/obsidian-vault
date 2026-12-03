@@ -57,5 +57,4 @@ Phases follow the handoff, changed where the live checks above settled something
 
 ## Open questions
 
-- GPU and CPU: RX 9070 or 9070 XT, and Ryzen 5 3600 or 9 5900X ([System note](<../systems/Gaming PC (Bazzite).md>))?
 - BK-401 ports for the PC and PS5 (when it arrives).

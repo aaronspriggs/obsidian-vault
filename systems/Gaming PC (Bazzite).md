@@ -3,7 +3,7 @@ status: active
 category: hardware
 ---
 
-The Bazzite gaming PC (Steam Gaming Mode, KDE) in the living room, wired, on TV HDMI 4. It was the [Loft PC](<Loft PC.md>) until Aaron moved it downstairs (confirmed 2026-12-02). Specs are from the 2026-12-02 claude.ai handoff and not checked on the machine yet.
+The Bazzite gaming PC (Steam Gaming Mode, KDE) in the living room, wired, on TV HDMI 4. It was the [Loft PC](<Loft PC.md>) until Aaron moved it downstairs (confirmed 2026-12-02). CPU and GPU confirmed by Aaron on 2026-12-03.
 
 ## Overview
 
@@ -15,7 +15,9 @@ No SSH from the ClaudeCode VM: Aaron chose to deploy files by hand (2026-12-02).
 
 ## Config
 
-- **Hardware (handoff, unverified):** Ryzen 5 3600, Radeon RX 9070 XT, Gigabyte B550I Aorus Pro AX. The Loft PC note said RX 9070 (Aaron, 2026-10-28), and the 2026-11-08 Big Boi notes mention a Ryzen 9 5900X in "the gaming PC"; which is right is still to confirm.
+- **CPU:** AMD Ryzen 5 3600 (Aaron, 2026-12-03).
+- **GPU:** PowerColor Hellhound Radeon RX 9070 16 GB, the non-XT (RDNA 4, gfx1201), bought on Amazon 2026-07-15 (Aaron, 2026-12-03). llama.cpp runs on it through Vulkan or ROCm; a 2026 benchmark found Vulkan faster for token generation and ROCm with flash attention faster for prompt processing on the RX 9070 XT ([write-up](https://vachsark-homepage.pages.dev/blog/vulkan-beats-rocm)).
+- **Motherboard:** Gigabyte B550I Aorus Pro AX (from the 2026-12-02 handoff; not checked on the machine). RAM not recorded.
 - **OS:** Bazzite (immutable Fedora). `/usr` is read-only (ostree); `/etc` and `/var` persist across updates, so host changes go in `/etc`. Extra software goes in a container (Distrobox or Podman), not layered.
 - **Video:** the GPU's native HDMI to TV HDMI 4 (Enhanced format, VRR). No DP-to-HDMI adapter, so no HDMI-CEC: amdgpu exposes no `/dev/cec*` on native HDMI. An OREI BK-401 switch will go between the PC, the PS5 and HDMI 4 when it arrives.
 - **Network:** wired, onboard LAN MAC `30:56:0F:AB:05:2E` (UniFi client, hostname `localhost-live`, no DHCP reservation, checked 2026-12-02). Wake on LAN is on in the BIOS; not checked in Linux.
