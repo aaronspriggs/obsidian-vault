@@ -1,7 +1,8 @@
 ---
 type: project
-status: backlog
+status: active
 priority: medium
+next_step: '2026-12-03: Claude runs the read-only audit (Plan step 1) and writes the ranked findings into this note; Aaron does the Shodan lookup of the WAN IP.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
@@ -17,7 +18,7 @@ Know exactly what is reachable from the internet and from each device on the LAN
 
 ## Status
 
-Backlog, created 2026-12-03 at Aaron's request. Security was split out of [Get full use out of the UDM Pro (segmentation, security, built-in features)](<Get full use out of the UDM Pro (segmentation, security, built-in features).md>) because it reaches past UniFi. Nothing has started. The first step is the read-only audit in Plan step 1, which Claude can do alone.
+Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Get full use out of the UDM Pro (segmentation, security, built-in features)](<Get full use out of the UDM Pro (segmentation, security, built-in features).md>) the same day because security reaches past UniFi. In progress: the read-only audit (Plan step 1) and a survey of other well-regarded security-hardening skills.
 
 ## Plan
 
