@@ -16,6 +16,8 @@ Use the UDM Pro's built-in features (WAN failover, traffic rules, DNS, logging) 
 
 Backlog since 2026-11-08 (Aaron: "at some point"). Not started. The first step is a read-only `unifi-api` check of which of the built-ins below are on or off.
 
+2026-12-05 (Aaron): after the UDM security batch he wants to go further through the UniFi settings, having seen a lot that wasn't touched. Start with a read-only `unifi-api` pass over every settings section (Network, WiFi, Gateway, CyberSecure, System), list what's on, off or default with a recommendation each, then walk it with Aaron. Security-relevant findings go to [Harden home network security](<Harden home network security.md>).
+
 ## Plan
 
 These are candidate areas to evaluate, not decided scope.

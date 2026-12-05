@@ -2,7 +2,7 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-05: findings 3, 5, 6 and the 2FA half of 4 are fixed. Next: review IPS detections around 2026-12-11 and switch to Notify and Block; then pick from plaintext credentials (step 4), Plex forward rate limiting, or segmentation as a child project.'
+next_step: '2026-12-05: findings 3, 5, 6, 7 (accepted) and the 2FA half of 4 are done. Next session (Aaron): plaintext credentials (Plan step 4), starting with Dockhand over HTTPS. Around 2026-12-11: review IPS detections, then switch to Notify and Block.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
