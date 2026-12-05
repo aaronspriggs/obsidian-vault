@@ -3,12 +3,12 @@ status: active
 category: network
 ip: 192.168.1.1
 url: https://192.168.1.1/login
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 repo: https://github.com/aaronspriggs/spriggs-homelab/tree/main/unifi
 notion_id: 2ff7ae76-22ba-8168-bc6d-da03f129328b
 ---
 
-Router/firewall/UniFi controller + Protect (1 camera). Flat 192.168.1.0/24, no VLANs, one SSID. 10 adopted devices. Read-only API via unifi-api on the ClaudeCode VM; HA uses the UniFi Network integration (non-admin).
+Router/firewall/UniFi controller + Protect (1 camera). Flat 192.168.1.0/24, no VLANs, one SSID. 10 adopted devices (core: USW Enterprise 48 PoE). Read-only API via unifi-api on the ClaudeCode VM; HA uses the UniFi Network integration (non-admin).
 
 ## Overview
 
@@ -22,7 +22,7 @@ Primary router, firewall, and UniFi network controller. ISP is CenturyLink. Flat
 - **Management URL:** [https://192.168.1.1/login](https://192.168.1.1/login)
 - **Claude (read-only, since 2026-09-28):** local-only UniFi OS admin `claude-readonly`, Network = View Only, all other apps None. Credentials are in 1Password item **"Unifi read-only"** (vault `Homelab - Claude`, fields `username`/`password`); `unifi-api` reads them at run time via `homelab-secret`, with nothing on disk (corrected 2026-10-17: there is no `~/.config/homelab/unifi-readonly` file). Not shared with other consumers: Scrypted gets its own user (decided 2026-10-17). Verified 2026-09-28: permissions `network.management: readonly`; a no-op device rename returns 403 NoPermission; Protect API 403. Secrets it can't read: Wi-Fi passphrase, PPPoE, WireGuard keys, Cloudflare DDNS token (not returned by the API). It can read three settings fields: `magic_site_to_site_vpn.public_key` (public by design), `ips.utm_token` and `peer_to_peer.psk`; tooling must redact these and never store raw API dumps.
 - **Uplink:** GbE to CenturyLink (ISP)
-- **Home Assistant (UniFi Network integration, since 2026-01-30):** config entry "Default", site `default`, port 443, `verify_ssl: false`. Logs in as a **non-admin** UniFi user (`role_is_admin: false`), so HA can monitor but has no PoE/port or client-block controls. Which UniFi account and 1Password item it uses isn't recorded yet. Default options: every client is a `device_tracker` (47 on 2026-10-17, about 13 of them random-MAC `unifi_default_*`), plus state/CPU/memory/uptime sensors and `update.*` per device. Offline alerts come from Alert2 generator `homelab_unifi_offline` (repo `ha/alert2.yaml`) over `*_state` sensors labelled `homelab_watch`. **Gap (2026-10-17):** the two newly adopted Flex 2.5G switches (Basement, Aaron's Desk) aren't labelled, so they don't alert, and the Basement switch's sensor is `sensor.usw_flex_2_5g_8_poe_state_2`, which the generator's `_state$` match would skip even if labelled.
+- **Home Assistant (UniFi Network integration, since 2026-01-30):** config entry "Default", site `default`, port 443, `verify_ssl: false`. Logs in as a **non-admin** UniFi user (`role_is_admin: false`), so HA can monitor but has no PoE/port or client-block controls. Which UniFi account and 1Password item it uses isn't recorded yet. Default options: every client is a `device_tracker` (47 on 2026-10-17, about 13 of them random-MAC `unifi_default_*`), plus state/CPU/memory/uptime sensors and `update.*` per device. Offline alerts come from Alert2 generator `homelab_unifi_offline` (repo `ha/alert2.yaml`) over `*_state` sensors labelled `homelab_watch`. Every adopted device's `*_state` sensor carries `homelab_watch` (checked 2026-12-04) except `sensor.usw_flex_state`. That's the old spare USW Flex, which is back online on Enterprise 48 port 42; label it if it's in service.
 
 ## UniFi Protect
 
@@ -49,44 +49,38 @@ Verified via the read-only UniFi API 2026-09-28.
 
 UniFi devices (switches, APs, UPS) take DHCP addresses managed by the controller and have no reservations; Hue, Lutron and Sonos also float.
 
-## Network Topology (verified 2026-09-28; switches on ports 12, 13, 15 re-verified 2026-10-17)
+## Network Topology (UniFi devices, from `unifi-api stat/device` 2026-12-04)
 
 ```javascript
 CenturyLink (PPPoE)
-└── Dream Machine Pro (192.168.1.1) — WAN1 on port 9 (GbE)
-    ├── port 2: Hue Bridge (192.168.1.73)
-    ├── port 3: Lutron hub (192.168.1.46)
-    ├── port 4: HDHomeRun Flex 4K (192.168.1.106)
-    ├── port 8: UniFi UPS 2U (192.168.1.12)
-    └── SFP+ 2 (port 11): USW Pro Max 16 PoE (192.168.1.250), 10 GbE
-        ├── port 6: wall panel Pi (PoE)
-        ├── ports 8, 9: Sonos
-        ├── port 10: USW Flex [spare, offline by design]
-        ├── port 12: USW Flex 2.5G 8 PoE - Basement (192.168.1.76, 1 GbE)
-        ├── port 13: USW Flex 2.5G 5 - Aaron's Desk (192.168.1.6, 2.5 GbE)
-        ├── port 14: U7-Pro-Wall-Front AP (2.5 GbE)
-        ├── port 15: USW Flex 2.5G 8 PoE - Upstairs (2.5 GbE)
+└── Dream Machine Pro (192.168.1.1), WAN1 on port 9 (GbE)
+    └── SFP+ port 11: USW Enterprise 48 PoE (192.168.1.79), 10 GbE
+        ├── port 26: UPS 2U (100 Mb)
+        ├── port 28: USP PDU Pro (100 Mb)
+        ├── port 30: U7-Pro-Wall-Front AP (2.5 GbE)
+        ├── port 32: U7-Pro-Wall-Back AP (2.5 GbE)
+        ├── port 38: USW Flex 2.5G 8 PoE - Upstairs (2.5 GbE)
         │   └── port 3: U7 Pro - Upstairs AP (2.5 GbE)
-        ├── port 16: U7-Pro-Wall-Back AP (2.5 GbE)
-        └── SFP+ 2: Big Boi / TrueNAS br0 (10 GbE)
+        ├── port 40: USW Flex 2.5G 5 - Aaron's Desk (2.5 GbE)
+        └── port 42: USW Flex (1 GbE)
 ```
-Per-port detail and PoE draw live on each switch's page.
+Client ports (Big Boi, Hue, Lutron, HDHomeRun, Sonos, wall panel) are on the [USW Enterprise 48 PoE](<USW Enterprise 48 PoE.md>) page. The USW Pro Max 16 PoE and the Basement USW Flex 2.5G 8 PoE left the rack in the 30U move and were removed from UniFi on 2026-12-04 (Aaron).
 
 ## Connected UniFi Devices
 
-Adopted devices from `unifi-api stat/device`, 2026-10-17 (10 including the UDM; none upgradable).
+Adopted devices from `unifi-api stat/device`, 2026-12-04: 10 including the UDM, all online, none upgradable.
 
-| Device | IP | Role | Status |
+| Device | IP | Role | Firmware |
 | --- | --- | --- | --- |
-| USW Pro Max 16 PoE | 192.168.1.250 | Core switch | Up to date |
-| USW Flex 2.5G 8 PoE - Upstairs | 192.168.1.24 | Secondary switch | Up to date |
-| USW Flex 2.5G 8 PoE - Basement | 192.168.1.76 | Switch (adopted by 2026-10-17) | Up to date |
-| USW Flex 2.5G 5 - Aaron's Desk | 192.168.1.6 | Desk switch (adopted by 2026-10-17) | Up to date |
-| UPS 2U | 192.168.1.12 | Rack UPS (NUT server for Big Boi) | Up to date |
-| USW Flex | 192.168.1.134 | Switch | Spare (offline by design; reserved for home theatre wiring) |
-| U7 Pro - Upstairs | 192.168.1.219 | Access point | Up to date |
-| U7-Pro-Wall-Front | 192.168.1.39 | Access point | Up to date |
-| U7-Pro-Wall-Back | 192.168.1.230 | Access point | Up to date |
+| USW Enterprise 48 PoE | 192.168.1.79 | Core switch (since 2026-11-23) | 7.6.11 |
+| USW Flex 2.5G 8 PoE - Upstairs | 192.168.1.24 | Upstairs switch, on its own power adapter since 2026-12-04 | 2.1.8 |
+| USW Flex 2.5G 5 - Aaron's Desk | 192.168.1.6 | Desk switch | 2.1.8 |
+| USW Flex | 192.168.1.135 | Switch on Enterprise 48 port 42, online again by 2026-12-04 (was the offline spare kept for home theatre wiring) | 7.6.11 |
+| USP PDU Pro | 192.168.1.128 | Rack PDU | 7.2.123 |
+| UPS 2U | 192.168.1.12 | Rack UPS (NUT server for Big Boi) | 1.6.9 |
+| U7 Pro - Upstairs | 192.168.1.219 | Access point | 8.8.14 |
+| U7-Pro-Wall-Front | 192.168.1.39 | Access point | 8.8.14 |
+| U7-Pro-Wall-Back | 192.168.1.230 | Access point | 8.8.14 |
 
 ## Port Forwarding
 

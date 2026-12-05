@@ -9,7 +9,7 @@ system:
 - '[[USW Enterprise 48 PoE]]'
 - '[[USP PDU Pro]]'
 parent: '[[Rebuild Big Boi into a new case with an HDD pool for bulk media]]'
-next_step: '2026-11-23: cutover done (Aaron) and every service checked after power-up, HA included. Maintenance mode is still on, kept on until Aaron finishes the re-patching fixes in the patch panel note (Kitchen Sonos 1 cord, Upstairs Flex adapter); then Claude turns it off and reads the "Maintenance over" push. System notes for the Enterprise 48 and PDU Pro written 2026-11-23. Open with Aaron: name the PDU outlets, and check the PDU outlet behaviour when power returns (Open questions); forget the Pro Max 16, Basement Flex in UniFi.'
+next_step: '2026-12-04: Upstairs Flex is on its own power adapter, the Pro Max 16 and Basement Flex are removed from UniFi (Aaron), and maintenance mode is off (Claude, on 2026-12-04 after 12 days on). Left: Aaron fixes the Kitchen Sonos 1 patching; still open with Aaron: name the PDU outlets and check the PDU outlet behaviour when power returns (Open questions).'
 ---
 
 ## Goal

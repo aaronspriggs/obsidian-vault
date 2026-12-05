@@ -13,9 +13,9 @@ next_step: '2026-11-17: Aaron bought the USW Aggregation on 2026-11-11 with 30 d
 
 Sell the network gear the USW Enterprise 48 PoE replaces, and return the Aggregation, to offset the switch ($851 with shipping and tax, ordered 2026-11-15).
 
-## Status (2026-11-15)
+## Status (2026-12-04)
 
-Enterprise 48 ordered. Nothing returned or listed yet. The Pro Max 16 and the Basement Flex stay in service until the 30U move is done and stable, so they're sold last.
+The Pro Max 16 and the Basement Flex are out of the rack and removed from UniFi (Aaron, 2026-12-04). Neither has been factory reset yet: hold the reset button about 10 s with the switch powered before listing. Pro Max 16 firmware at removal: 7.5.15.17146 (last seen in UniFi 2026-12-03). Nothing returned or listed yet.
 
 ## Plan
 
