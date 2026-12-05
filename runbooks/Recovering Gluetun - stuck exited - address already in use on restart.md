@@ -23,7 +23,7 @@ Separately, `network_mode: service:gluetun` is resolved to a fixed container ID 
 
 ## Prerequisites
 
-`ssh aspriggs@192.168.1.248` (Aaron; Claude has no shell on Big Boi), then:
+`ssh truenas_admin@192.168.1.248` (Aaron, key-only; Claude has no shell on Big Boi), then:
 ```bash
 STACK="/mnt/.ix-apps/app_mounts/dockhand/data/stacks/Big Boi/servarr"
 sudo docker compose -f "$STACK/compose.yaml" config --services   # expect 7: gluetun gluetun-watchdog nzbget prowlarr sonarr radarr seerr

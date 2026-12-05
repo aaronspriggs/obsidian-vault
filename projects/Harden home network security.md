@@ -2,7 +2,7 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-04: UDM batch and its alerting done (Alarm Manager webhook to HA/Alert2, tested). Next: review IPS detections around 2026-12-11, then switch to Notify and Block; meanwhile pick the next findings (TrueNAS 2FA and ciphers, Plex VM SSH).'
+next_step: '2026-12-05: Big Boi SSH is key-only (finding 5 fixed). Next: 2FA for truenas_admin (Aaron clicks; Claude checks the two API keys still log in), write the Plex VM SSH change note (finding 6), then review IPS detections around 2026-12-11 and switch to Notify and Block.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
@@ -18,7 +18,7 @@ Know exactly what is reachable from the internet and from each device on the LAN
 
 ## Status
 
-Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Get full use out of the UDM Pro (segmentation, security, built-in features)](<Get full use out of the UDM Pro (segmentation, security, built-in features).md>) the same day because security reaches past UniFi. The read-only audit (Plan step 1) ran on 2026-12-03 ([change note](<../changes/2026-12-03 Audited home network security (read-only, step 1 of the hardening project).md>)); the findings are below. Still waiting on Aaron: the checks Claude can't make (list at the end of Findings) and a choice of first fixes.
+Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Get full use out of the UDM Pro (segmentation, security, built-in features)](<Get full use out of the UDM Pro (segmentation, security, built-in features).md>) the same day because security reaches past UniFi. The read-only audit (Plan step 1) ran on 2026-12-03 ([change note](<../changes/2026-12-03 Audited home network security (read-only, step 1 of the hardening project).md>)); the findings are below. Fixed so far: finding 3 (UDM protections, 2026-12-04) and finding 5 (Big Boi SSH key-only as `truenas_admin`, weak ciphers off, 2026-12-05). Aaron also made the Plex VM key-only on 2026-12-04 (finding 6); its change note is still to be written. Still waiting on Aaron: the checks Claude can't make (list at the end of Findings).
 
 ## Findings (audit 2026-12-03, ranked)
 
@@ -28,7 +28,7 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Ge
 2. **High: admin credentials cross the LAN in plaintext.** These are Dockhand's full-admin tokens, the forms logins of Sonarr, Radarr and Prowlarr (all over HTTP), MQTT on HA port 1883, and the claude-fix listener's bearer token (HTTP on port 8765, which listens on all interfaces). Finding 1 makes this worse. → Plan step 4.
 3. **High: the UDM's threat features are all off.** IDS/IPS is `disabled`, region blocking (`usg_geo`) is off, there are no DNS filters, and the honeypot is off. → Plan step 2.
 4. **High: TrueNAS admin has no 2FA.** `truenas_admin` is FULL_ADMIN, password-only, and 2FA is disabled system-wide. The web UI listens on every interface (HTTP 80 redirects to 9443) with an empty allowlist.
-5. **Medium: TrueNAS SSH allows weak ciphers.** `weak_ciphers` is `["AES128-CBC","NONE"]`. TrueNAS's docs say NONE allows "unencrypted SSH connections". In practice it adds HPN's `NoneEnabled yes`, so the session stops encrypting after authentication if the client asks for it ([SCALE 24.04 SSH screen](https://www.truenas.com/docs/scale/24.04/scaleuireference/systemsettings/services/sshservicescreenscale/)). No recorded decision says either cipher is needed. Password SSH is on for `aspriggs`. The System note already records "2FA not configured" for `truenas_admin`, with no reason given.
+5. **Fixed 2026-12-05 ([change](<../changes/2026-12-05 Big Boi SSH is key-only, weak ciphers off; admin SSH moves to truenas_admin.md>)): SSH is key-only as `truenas_admin` and both weak ciphers are off.** Was: **Medium: TrueNAS SSH allows weak ciphers.** `weak_ciphers` is `["AES128-CBC","NONE"]`. TrueNAS's docs say NONE allows "unencrypted SSH connections". In practice it adds HPN's `NoneEnabled yes`, so the session stops encrypting after authentication if the client asks for it ([SCALE 24.04 SSH screen](https://www.truenas.com/docs/scale/24.04/scaleuireference/systemsettings/services/sshservicescreenscale/)). No recorded decision says either cipher is needed. Password SSH is on for `aspriggs`. The System note already records "2FA not configured" for `truenas_admin`, with no reason given.
 6. **Medium: the Plex VM still offers SSH password login.** `99-local.conf` says `PasswordAuthentication no`, yet the server advertises `publickey,password`. The likely cause is that `50-cloud-init.conf` sets it to yes, and sshd takes the first value it reads. `claude` can't read that file, so this needs confirming with sudo.
 7. **Medium: Plex's port forward accepts any source** (no source limit and no geo-blocking). → Plan step 5 and the [hardening review](<UDM Pro hardening review (UPnP, geo restrictions, rate controls).md>).
 8. **Medium: the UDM can be managed from the cloud.** UniFi cloud sign-in (`unifi_idp_enabled`), Teleport and Site Magic site-to-site VPN are all on. Their exposure is the Ubiquiti account, so that account needs MFA, and Teleport and Site Magic should be turned off if they're unused.

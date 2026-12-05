@@ -37,7 +37,7 @@ Try the routes in order. Each one needs less than the one after it.
 **Route 2: mount the VM's disk on Big Boi** (about 10-15 minutes, VM down the whole time)
 
 1. TrueNAS UI (https://192.168.1.248:9443) → Virtualization → ClaudeCode → **Stop**, and wait until it shows Stopped. The disk must never be mounted on Big Boi while the VM runs: two kernels writing one ext4 filesystem corrupts it. If HA is up, turn on `input_boolean.homelab_maintenance_mode` first so the Kuma `ClaudeCode VM` alert stays quiet.
-2. Open a shell on Big Boi with `ssh aspriggs@192.168.1.248` (password) or System → Shell in the UI.
+2. Open a shell on Big Boi with `ssh truenas_admin@192.168.1.248` (Aaron's Mac key; Big Boi is key-only since 2026-12-05) or System → Shell in the UI.
 3. Mount the VM's root filesystem, which is partition 1 (`cloudimg-rootfs`, ext4) of zvol `Big+Boi/vmstore/claudecode_disk`:
    ```
    sudo mkdir -p /mnt/ccrescue && sudo mount /dev/zvol/Big+Boi/vmstore/claudecode_disk-part1 /mnt/ccrescue

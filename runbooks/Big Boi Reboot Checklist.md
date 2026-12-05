@@ -14,7 +14,7 @@ A planned restart of Big Boi (TrueNAS SCALE, 192.168.1.248): TrueNAS updates, ha
 
 ## Prerequisites
 
-- TrueNAS web UI [https://192.168.1.248:9443](https://192.168.1.248:9443/) as `truenas_admin` (1Password "TrueNAS - Admin"). SSH `aspriggs@192.168.1.248` as a fallback.
+- TrueNAS web UI [https://192.168.1.248:9443](https://192.168.1.248:9443/) as `truenas_admin` (1Password "TrueNAS - Admin"). SSH `truenas_admin@192.168.1.248` (Aaron's Mac key) as a fallback.
 - **Pick a time outside the scheduled jobs:** pool scrub Sunday 00:00, Plex VM update Sunday 04:00, ClaudeCode VM update Sunday 04:30, Dockhand stack backup nightly 23:30.
 - There's no graceful UPS shutdown yet (the UPS 2U isn't configured), so every reboot should be a planned one.
 

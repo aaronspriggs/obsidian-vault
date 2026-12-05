@@ -27,7 +27,7 @@ Pipeline: Seerr → Sonarr/Radarr → Prowlarr → NZBGeek → NZBGet (via Gluet
 | Prowlarr | [http://192.168.1.248:9696](http://192.168.1.248:9696/) (published by Gluetun) | Forms login, 1Password |
 | NZBGet | [http://192.168.1.248:6789](http://192.168.1.248:6789/) (published by Gluetun) | 1Password (default nzbget/tegbzn6789 was changed) |
 
-Shell: `ssh aspriggs@192.168.1.248`, then `sudo docker …`. Claude has no shell on Big Boi, only the read-only TrueNAS API, so it can't see containers or files directly; Uptime Kuma monitors every UI above.
+Shell: `ssh truenas_admin@192.168.1.248` (key-only), then `sudo docker …`, which asks for the `truenas_admin` password (1Password **TrueNAS - Admin**). Claude has no shell on Big Boi, only the read-only TrueNAS API, so it can't see containers or files directly; Uptime Kuma monitors every UI above.
 
 ## Config
 

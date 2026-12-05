@@ -15,7 +15,7 @@ Creating a VM on Big Boi from a **prebuilt appliance disk image** (e.g. Home Ass
 
 ## Prerequisites
 
-- TrueNAS shell with sudo (SSH `aspriggs@192.168.1.248`, or System → Shell).
+- TrueNAS shell with sudo (SSH `truenas_admin@192.168.1.248` with Aaron's key, or System → Shell).
 - Free space in the pool; `Big Boi/vmstore` already exists (POSIX ACL, mode Discard) and is snapshotted daily.
 
 ## Steps

@@ -19,7 +19,7 @@ Day-to-day operation of the `servarr` stack on Big Boi: start/stop/restart, imag
 
 - Dockhand: [http://192.168.1.248:3001](http://192.168.1.248:3001/), stack **servarr**. This is the normal path for everything below.
 - Claude: no shell on Big Boi, but full Dockhand API access via `dockhand-api` on the ClaudeCode VM (since 2026-10-01). It reads freely; writes (deploy, update, restart) only after Aaron approves the specific action in chat. See repo `dockhand/README.md`.
-- For CLI work: `ssh aspriggs@192.168.1.248` (Aaron only). Every CLI command below assumes this is set first:
+- For CLI work: `ssh truenas_admin@192.168.1.248` (Aaron only, key-only; `sudo` asks for the `truenas_admin` password). Every CLI command below assumes this is set first:
 ```bash
 STACK="/mnt/.ix-apps/app_mounts/dockhand/data/stacks/Big Boi/servarr"
 ```
