@@ -5,6 +5,7 @@ priority: low
 system:
 - '[[UniFi (UDM Pro)]]'
 notion_id: 3087ae76-22ba-819d-9c33-db08b4600abd
+parent: '[[Design and build the home network architecture]]'
 ---
 
 Previously installed on TrueNAS and removed. Needed for vanity HTTPS URLs without port numbers and reverse proxy for HA/other services.

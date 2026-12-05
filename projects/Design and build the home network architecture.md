@@ -7,7 +7,7 @@ system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Home Assistant (integrations and automations)]]'
 - '[[Dockhand]]'
-next_step: '2026-12-05: pillar outline drafted, not yet agreed. Aaron confirms which existing projects come under this one, whether servers move to a VLAN, and where DNS runs; then Claude reparents the agreed notes and writes Pillar 0 (foundations). Ting install 2026-12-07 goes first; no other network changes that week.'
+next_step: '2026-12-05: pillars and scope agreed, notes reparented. Next: Ting install 2026-12-07 (Pillar 1), nothing else that week; then Pillar 0 starts with the read-only UniFi settings discovery pass. Waiting on Aaron: server VLAN or not, after the pros and cons; whether truenas-ca is trusted on his Mac or iPhone.'
 ---
 
 # Design and build the home network architecture
@@ -18,16 +18,18 @@ One deliberate design for the whole home network, built in a planned order inste
 
 ## Status
 
-Started 2026-12-05 (Aaron: "approach this holistically … orchestrate all of them together as one big project. Ad blocking through pihole or another service should be included here too … make this a full network architecture project"). The pillar outline below is a draft for Aaron to confirm. No existing note has been reparented yet.
+Started 2026-12-05 (Aaron: "approach this holistically … orchestrate all of them together as one big project. Ad blocking through pihole or another service should be included here too … make this a full network architecture project"). Aaron agreed the pillars and scope the same day, and the notes listed under them now have `parent` set to this one.
 
-## Pillars (draft outline)
+## Pillars
 
 Each pillar becomes its own child note with `parent` set to this one, or reuses an existing project note. "Existing" lists the notes that would come under it.
 
-0. **Foundations (decisions, no changes).** These are the choices every later pillar depends on.
-   - Addressing plan: the VLAN list and subnets, and whether the servers move off 192.168.1.0/24. Moving them changes IPs in NFS exports, Kuma, DHCP reservations, the repo and the vault.
-   - Naming scheme: a dedicated subdomain (for example `*.home.thespriggs.com` or `*.lan.thespriggs.com`), so one wildcard certificate covers every internal service.
-   - Where DNS runs. The Pi-hole note rules out Big Boi; the candidates are a dedicated Pi or the planned second rack server.
+0. **Discovery and foundations (reads and decisions, no changes).**
+   - **UniFi settings discovery first** (Aaron, 2026-12-05). Do a read-only `unifi-api` pass over every settings section (Network, WiFi, Gateway, CyberSecure, System), list what's on, off or default with a recommendation for each, and walk it with Aaron. The pass is defined in [Get full use out of the UDM Pro](<Get full use out of the UDM Pro (segmentation, security, built-in features).md>). What it finds may change how later pillars are done.
+   - **Measure what segmentation would cost.** Find the UDM Pro's routing throughput between VLANs with IPS on (IPS covers LAN traffic since 2026-12-04), and which clients move a lot of data to Big Boi.
+   - **Addressing plan.** The VLAN list and subnets, and whether servers move (open; see Open questions).
+   - **Naming scheme.** A dedicated subdomain (for example `*.home.thespriggs.com`), so one wildcard certificate covers every internal service.
+   - **The second rack server.** It hosts DNS (Aaron, 2026-12-05). Choose its OS and whether other services move to it. It can only be built after the Big Boi rebuild, because Big Boi's new case frees the old 2U case ([Rebuild Big Boi](<Rebuild Big Boi into a new case with an HDD pool for bulk media.md>)). Also decide a DNS fallback for when that one box is down, and its UPS shutdown (it needs its own NUT client).
 1. **WAN and edge.** Ting Fiber as primary with CenturyLink as failover, an alert for silent fail-back, DDNS, the WireGuard endpoint and port forwards on the right WAN. Existing: [Bring Ting Fiber 2000 online as a second WAN on the UDM Pro](<Bring Ting Fiber 2000 online as a second WAN on the UDM Pro.md>) (install 2026-12-07, fixed date).
 2. **DNS and ad blocking.** UDM native Ad Blocking vs Pi-hole (or AdGuard Home), DHCP DNS handout, and local split-horizon records for the internal names. Local records mean no LAN IPs in public Cloudflare DNS. Existing: [Set up Pi-hole for local DNS and ad-blocking](<Set up Pi-hole for local DNS and ad-blocking.md>).
    - To check, not yet known: encrypted-DNS clients (iCloud Private Relay, browser secure DNS) bypass both filtering and local records.
@@ -52,7 +54,7 @@ Each pillar becomes its own child note with `parent` set to this one, or reuses 
 
    Existing: [Harden home network security](<Harden home network security.md>) (keeps the findings list; its Plan steps 3–5 hand off to Pillars 3–5) and [Get full use out of the UDM Pro (segmentation, security, built-in features)](<Get full use out of the UDM Pro (segmentation, security, built-in features).md>).
 
-**Order:** Pillar 1 on 2026-12-07 with nothing else that week, then Pillar 0, then 2 → 3 → 4, with 5 when a new public service comes up. Pillar 6 runs alongside. Finding 11's interim fix doesn't wait for the order.
+**Order:** Pillar 1 goes on 2026-12-07, with nothing else that week. Next, Pillar 0's discovery and decisions. Then 2 → 3 → 4, with 5 whenever a new public service comes up, and Pillar 6 running alongside. Pillar 2 waits for the second server, and so waits for the Big Boi rebuild. Pillar 3 can start before it, but local DNS records only exist once Pillar 2 is done. Until then the names need either public Cloudflare records or temporary records on the UDM; decide which when Pillar 3 starts. Finding 11's interim fix doesn't wait for the order.
 
 **Linked, not under this project:** `parent` takes a single value, and these already have parents or are physical work. [Move the homelab into the 30U floor rack](<Move the homelab into the 30U floor rack.md>) and [Re-terminate and label the patch panels for the 30U rack](<Re-terminate and label the patch panels for the 30U rack.md>) are nearly done. [Migrate cameras from Nest to UniFi Protect](<Migrate cameras from Nest to UniFi Protect.md>) decides the camera VLAN's devices. [Scrypted — UniFi Camera HomeKit Bridge](<Scrypted — UniFi Camera HomeKit Bridge.md>) is an mDNS dependency for Pillar 4. [Switch ha-mcp auth to Home Assistant sign-in (OAuth)](<Switch ha-mcp auth to Home Assistant sign-in (OAuth).md>) interacts with ha-mcp TLS.
 
@@ -60,9 +62,12 @@ Each pillar becomes its own child note with `parent` set to this one, or reuses 
 
 - **2026-12-05, one umbrella project for the network (Aaron).** The hardening, UDM, Pi-hole, proxy, Dockhand HTTPS, Cloudflare Tunnel and Ting work kept touching the same pieces: names, certificates, DNS and addressing. Building them separately would mean redoing work, for example issuing certificates before deciding names, or re-addressing servers after hard-coding IPs into certificates and DNS. Rejected: keeping [Harden home network security](<Harden home network security.md>) as the umbrella, because it is already over the note-size limit and is framed as security fixes rather than design.
 
+- **2026-12-05, scope (Aaron: "This sounds good").** Under this project: Ting, Pi-hole, Nginx Proxy Manager, Dockhand HTTPS, Cloudflare Tunnel, [Harden home network security](<Harden home network security.md>) and the UDM full-use project. The Seerr external-access project is linked, not a child, because most of it is the Discord and request work. Aaron added the UniFi settings discovery as an early stage, because "that may inform how we do some other steps".
+- **2026-12-05, DNS runs on the second rack server (Aaron).** Rejected: a dedicated Pi, which the Pi-hole note had suggested. Rejected earlier: Big Boi, because every TrueNAS reboot would take DNS down for the whole house. The cost is that Pillar 2 waits for the Big Boi rebuild.
+
 ## Open questions
 
-- Which existing projects come under this one (list above), and does the UDM full-use project become part of Pillar 6, or get deprecated into this note?
-- Do the servers move to a server VLAN?
-- Where does DNS run: a dedicated Pi or the second rack server?
+- Do the servers move to a server VLAN? Aaron wants the pros, cons and usual practice first (asked 2026-12-05). The option Claude raised that day: keep the servers and UniFi gear on 192.168.1.0/24 and move clients, IoT, cameras and guests out to new VLANs. Clients are almost all DHCP, so they re-address on their own, and server IPs don't change.
+- The second server's OS, and what else moves to it.
 - For Pillar 3: native TLS per app, one proxy, or Dockhand first?
+- `truenas-ca` (finding 11): is it trusted on Aaron's Mac or iPhone? Aaron doesn't know (2026-12-05); he checks with the command Claude gave.

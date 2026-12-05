@@ -5,6 +5,7 @@ priority: high
 system:
 - '[[UniFi (UDM Pro)]]'
 next_step: '2026-11-17: Aaron has the UACC-CM-RJ45-MG in hand (bought two at Micro Center; the second is a copper SFP+ spare). Still open before 2026-12-07: a Cat6a patch cable from the ONT to the rack (not confirmed bought) and where the Ting ONT goes; Claude verifies each UDM step with unifi-api on install day.'
+parent: '[[Design and build the home network architecture]]'
 ---
 
 ## Goal

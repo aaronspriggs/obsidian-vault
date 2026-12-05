@@ -5,7 +5,7 @@ priority: low
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[Home Assistant (integrations and automations)]]'
-parent: '[[Harden home network security]]'
+parent: '[[Design and build the home network architecture]]'
 notion_id: 3e97ae76-22ba-8108-889f-fda0434b6513
 ---
 

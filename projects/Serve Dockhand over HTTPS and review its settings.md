@@ -4,11 +4,11 @@ status: backlog
 priority: medium
 system:
 - '[[Dockhand]]'
-parent: '[[Harden home network security]]'
+parent: '[[Design and build the home network architecture]]'
 notion_id: 3fa7ae76-22ba-814f-8d25-c3d47bba33b0
 ---
 
-Extracted 2026-10-15 from the done project [Dockhand - give Claude API access and build out Dockhand as the Docker platform](<Dockhand - give Claude API access and build out Dockhand as the Docker platform.md>) (plan step 6); part of [Harden home network security](<Harden home network security.md>) since 2026-12-03. Dockhand is plain HTTP on 192.168.1.248:3001, so logins and the full-admin dh_ tokens (claude, homeassistant) cross the LAN unencrypted. It also covers ha-mcp, the other plaintext HTTP credential path (the done access model project handed it here). TLS changes are Tier 3.
+Extracted 2026-10-15 from the done project [Dockhand - give Claude API access and build out Dockhand as the Docker platform](<Dockhand - give Claude API access and build out Dockhand as the Docker platform.md>) (plan step 6); part of [Harden home network security](<Harden home network security.md>) from 2026-12-03, and of Pillar 3 (internal TLS) of [Design and build the home network architecture](<Design and build the home network architecture.md>) since 2026-12-05. Dockhand is plain HTTP on 192.168.1.248:3001, so logins and the full-admin dh_ tokens (claude, homeassistant) cross the LAN unencrypted. It also covers ha-mcp, the other plaintext HTTP credential path (the done access model project handed it here). TLS changes are Tier 3.
 
 ## Research (2026-12-05)
 

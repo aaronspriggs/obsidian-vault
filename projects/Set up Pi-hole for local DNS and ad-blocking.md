@@ -4,11 +4,13 @@ status: backlog
 priority: medium
 system:
 - '[[UniFi (UDM Pro)]]'
-parent: '[[Get full use out of the UDM Pro (segmentation, security, built-in features)]]'
+parent: '[[Design and build the home network architecture]]'
 notion_id: 3087ae76-22ba-81d2-a43d-d737bba52f97
 ---
 
-Previously installed on TrueNAS and removed on 2026-02-06; plan to re-implement. Part of [Get full use out of the UDM Pro](<Get full use out of the UDM Pro (segmentation, security, built-in features).md>).
+Previously installed on TrueNAS and removed on 2026-02-06; plan to re-implement. Pillar 2 (DNS and ad blocking) of [Design and build the home network architecture](<Design and build the home network architecture.md>) since 2026-12-05; before that part of [Get full use out of the UDM Pro](<Get full use out of the UDM Pro (segmentation, security, built-in features).md>).
+
+**2026-12-05 (Aaron): DNS runs on the planned second rack server**, not a dedicated Pi. It waits for the Big Boi rebuild (the new case frees the old 2U case for the second server); the second server's OS and what else moves to it are decided in the umbrella project's Pillar 0.
 
 ## Options (researched 2026-11-08)
 

@@ -2,12 +2,13 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-05: findings 3, 5, 6, 7 (accepted) and the 2FA half of 4 are done. Next session (Aaron): plaintext credentials (Plan step 4), starting with Dockhand over HTTPS. Around 2026-12-11: review IPS detections, then switch to Notify and Block.'
+next_step: '2026-12-05: now Pillar 6 of Design and build the home network architecture; Plan steps 3-5 handed to Pillars 3-5 there. Next here: around 2026-12-11 review IPS detections, then switch to Notify and Block; finding 11 interim fix waits on Aaron (Tier 3). Slim this note (over 2,000 words) next time it is worked on.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Dockhand]]'
 - '[[Home Assistant (integrations and automations)]]'
+parent: '[[Design and build the home network architecture]]'
 ---
 
 # Harden home network security
@@ -41,6 +42,8 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Ge
 **Who can make the fixes.** Claude's accounts are read-only on UniFi, and on TrueNAS they can't touch auth or SSH settings. So the quick wins for findings 3, 4, 5, 6 and 8 are either Aaron's steps or need wider Claude access first. Auth and TLS changes are Tier 3.
 
 ## Plan
+
+**2026-12-05 (Aaron): this project is Pillar 6 (security baseline and monitoring) of [Design and build the home network architecture](<Design and build the home network architecture.md>).** Steps 3 (segmentation), 4 (plaintext credentials) and 5 (open ports) are carried out there as Pillars 4, 3 and 5; they stay below for their history. This note keeps the findings list, the IPS move to blocking, account MFA, the unknown clients and the code audit (step 6).
 
 1. **Read-only audit (Claude, Tier 1). Done 2026-12-03; see Findings.**
    - **Internet exposure.** Check port forwards (32400 for Plex and 51820 for WireGuard as of 2026-11-08), UPnP leases, DDNS names and firewall rules on both WANs. Ting Fiber is coming as WAN2, so check that WAN2 doesn't open anything new. To see what the internet sees, Aaron looks the WAN IPs up himself on a passive scanner such as Shodan (`https://www.shodan.io/host/<WAN IP>`). Claude doesn't send the home's IPs to an outside service.
