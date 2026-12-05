@@ -4,7 +4,7 @@ status: active
 system:
 - '[[Uptime Kuma]]'
 - '[[Home Assistant (integrations and automations)]]'
-last_tested: 2026-10-17
+last_tested: 2026-12-04
 repo: https://github.com/aaronspriggs/spriggs-homelab/blob/main/ha/alert2.yaml
 notion_id: 3f97ae76-22ba-81fe-aa1a-f5b8cf87357b
 ---
