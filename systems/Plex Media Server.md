@@ -28,7 +28,7 @@ Plex Media Server running as a VM on TrueNAS SCALE (Big Boi). Plex Pass lifetime
 - **Weekly updates:** enrolled in **homelab-update** (Sun 04:00 America/Denver): Ubuntu full-upgrade, Plex from [plex.tv](http://plex.tv/), reboot if needed, 7 checks, results pushed to HA. See the "homelab-update" runbook. On-demand updates still follow the "Updating the Plex VM (OS + Plex)" runbook.
 - **Maintenance access:** Claude Code on the ClaudeCode VM connects as `claude` (`ssh plex`). Root access is limited to `/usr/local/sbin/claude-maint`. See the "Give ClaudeCode VM SSH access to the Plex VM" project. Since 2026-10-16 it also has `plex-db-export`, which copies Plex's newest own DB backup plus `Preferences.xml` to `/mnt/dvr/.plex-db-export/plex-db.tar.gz` (600) weekly for the B2 offsite backup.
 - **Network:** Bridged via br0 on TrueNAS (LAN IP on 192.168.1.0/24)
-- **SSH:** `ssh plexadmin@192.168.1.116`
+- **SSH:** `ssh plexadmin@192.168.1.116`, key-only since 2026-12-04 (Aaron's Mac key; [change](<../changes/2026-12-04 Plex VM SSH is key-only (cloud-init had left password login on).md>)). The setting that wins is in `50-cloud-init.conf`, not `99-local.conf`.
 - **SSH access:** Preferred over SPICE console for management
 - **Timezone:** America/Denver
 
