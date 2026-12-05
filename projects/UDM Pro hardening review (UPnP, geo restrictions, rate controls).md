@@ -1,19 +1,24 @@
 ---
 type: task
-status: backlog
+status: done
 priority: low
 system:
 - '[[UniFi (UDM Pro)]]'
 parent: '[[Harden home network security]]'
 notion_id: 3e97ae76-22ba-8125-be50-fc7fe58e0a22
+completed: 2026-12-05
 ---
 
-From UDM Pro Known Gaps (2026-09-28), already marked Deferred there.
+From UDM Pro Known Gaps (2026-09-28). Part of [Harden home network security](<Harden home network security.md>).
 
-## Goal
+## Outcome
 
-Review UPnP, country/geo blocking and rate limits on the UDM Pro, given the open 32400 (Plex) and 51820 (WireGuard) forwards.
+Done 2026-12-05. UPnP is off (verified 2026-12-03). Region blocking allows incoming traffic from the US only ([change](<../changes/2026-12-04 Turned on UDM Pro IPS (notify), honeypot and inbound US-only region blocking; removed Teleport.md>)). Rate limiting on the Plex forward isn't available on UniFi, and the forward stays as it is.
 
-## Status
+## Decisions
 
-2026-12-04: two of the three items are covered. UPnP is off (verified 2026-12-03), and region blocking is on for incoming traffic, US only ([change](<../changes/2026-12-04 Turned on UDM Pro IPS (notify), honeypot and inbound US-only region blocking; removed Teleport.md>)). Still open: rate limiting on the Plex forward, where `src_limiting_enabled` is false.
+- **2026-12-05: no rate limiting on the Plex forward.** UniFi port forwards have no rate limit; `src_limiting_enabled` restricts sources to listed IPs, which would break remote viewing. The reasoning, and why the forward stays open, is in the parent project's Decisions.
+
+## Links
+
+- [Harden home network security](<Harden home network security.md>), findings 7 and 8.
