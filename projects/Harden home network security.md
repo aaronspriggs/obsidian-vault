@@ -2,7 +2,7 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-03: UDM batch first (Plan step 2). Aaron clicks region blocking (inbound US-only), Site Magic off, Teleport off if it has no clients, and IPS once he picks a mode; Claude verifies each by API.'
+next_step: '2026-12-04: UDM batch done (IPS notify, honeypot, US-only inbound, Teleport removed). Next: route Threat Detected and Honeypot Triggered to HA/Alert2 (Alarm Manager webhook or a system-log poller), then review IPS alerts for about a week before Notify and Block (around 2026-12-11).'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
@@ -47,7 +47,7 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Ge
    - **Patch state.** Firmware and OS update state of the UDM, switches, APs and VMs.
    - **Plaintext credentials.** List every service where credentials cross the LAN over plaintext HTTP.
    - **Client inventory.** Every client on 192.168.1.0/24, classified by trust level (server, personal device, IoT, camera, guest).
-2. **UDM Pro protections.** Turn on IDS/IPS and region blocking, and review UPnP and rate controls: [UDM Pro hardening review (UPnP, geo restrictions, rate controls)](<UDM Pro hardening review (UPnP, geo restrictions, rate controls).md>). IDS/IPS was off as of 2026-11-08. IPS on the UDM Pro costs WAN throughput, so check its rated IPS throughput before Ting Fiber 2000 is live. Send IDS/IPS alerts into HA through the existing Alert2 pipeline.
+2. **UDM Pro protections. Done 2026-12-04, except the alerts and the switch to blocking** ([change](<../changes/2026-12-04 Turned on UDM Pro IPS (notify), honeypot and inbound US-only region blocking; removed Teleport.md>)). Turn on IDS/IPS and region blocking, and review UPnP and rate controls: [UDM Pro hardening review (UPnP, geo restrictions, rate controls)](<UDM Pro hardening review (UPnP, geo restrictions, rate controls).md>). IDS/IPS was off as of 2026-11-08. IPS on the UDM Pro costs WAN throughput, so check its rated IPS throughput before Ting Fiber 2000 is live. Send IDS/IPS alerts into HA through the existing Alert2 pipeline.
 3. **Segmentation.** Add VLANs for IoT, cameras (Protect), guests and possibly servers, with zone-based firewall rules. Consider PPSK (one SSID, a passphrase per VLAN) over extra SSIDs. Disruptive: use maintenance mode, and make it Tier 2 or 3 when it happens.
 4. **Plaintext credentials off the LAN.** [Serve Dockhand over HTTPS and review its settings](<Serve Dockhand over HTTPS and review its settings.md>), which also covers ha-mcp, plus anything else step 1 finds.
 5. **Fewer open ports.** Decide whether Plex and other public services stay on port forwards or move behind [Cloudflare Tunnel - WAF for public-facing services](<Cloudflare Tunnel - WAF for public-facing services.md>). WireGuard stays a forward, because a tunnel can't carry it.
