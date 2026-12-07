@@ -3,7 +3,7 @@ status: active
 category: network
 ip: 192.168.1.1
 url: https://192.168.1.1/login
-last_verified: 2026-12-04
+last_verified: 2026-12-07
 repo: https://github.com/aaronspriggs/spriggs-homelab/tree/main/unifi
 notion_id: 2ff7ae76-22ba-8168-bc6d-da03f129328b
 ---
@@ -12,7 +12,7 @@ Router/firewall/UniFi controller + Protect (1 camera). Flat 192.168.1.0/24, no V
 
 ## Overview
 
-Primary router, firewall, and UniFi network controller. ISP is CenturyLink. Flat network, no VLANs currently configured.
+Primary router, firewall, and UniFi network controller. ISPs: Ting Fiber (primary since 2026-12-07) and CenturyLink (failover). Flat network, no VLANs currently configured.
 
 ## Hardware
 
@@ -21,7 +21,7 @@ Primary router, firewall, and UniFi network controller. ISP is CenturyLink. Flat
 - **IP Address:** 192.168.1.1
 - **Management URL:** [https://192.168.1.1/login](https://192.168.1.1/login)
 - **Claude (read-only, since 2026-09-28):** local-only UniFi OS admin `claude-readonly`, Network = View Only, all other apps None. Credentials are in 1Password item **"Unifi read-only"** (vault `Homelab - Claude`, fields `username`/`password`); `unifi-api` reads them at run time via `homelab-secret`, with nothing on disk (corrected 2026-10-17: there is no `~/.config/homelab/unifi-readonly` file). Not shared with other consumers: Scrypted gets its own user (decided 2026-10-17). Verified 2026-09-28: permissions `network.management: readonly`; a no-op device rename returns 403 NoPermission; Protect API 403. Secrets it can't read: Wi-Fi passphrase, PPPoE, WireGuard keys, Cloudflare DDNS token (not returned by the API). It can read three settings fields: `magic_site_to_site_vpn.public_key` (public by design), `ips.utm_token` and `peer_to_peer.psk`; tooling must redact these and never store raw API dumps.
-- **Uplink:** GbE to CenturyLink (ISP)
+- **Uplinks:** Ting Fiber on SFP+ 1 (port 10, 10 GbE via UACC-CM-RJ45-MG), primary; CenturyLink on port 9 (GbE), backup.
 - **Home Assistant (UniFi Network integration, since 2026-01-30):** config entry "Default", site `default`, port 443, `verify_ssl: false`. Logs in as a **non-admin** UniFi user (`role_is_admin: false`), so HA can monitor but has no PoE/port or client-block controls. Which UniFi account and 1Password item it uses isn't recorded yet. Default options: every client is a `device_tracker` (47 on 2026-10-17, about 13 of them random-MAC `unifi_default_*`), plus state/CPU/memory/uptime sensors and `update.*` per device. Offline alerts come from Alert2 generator `homelab_unifi_offline` (repo `ha/alert2.yaml`) over `*_state` sensors labelled `homelab_watch`. Every adopted device's `*_state` sensor carries `homelab_watch` (checked 2026-12-05), including `sensor.usw_flex_state`, the former spare USW Flex now in the living-room setup (Enterprise 48 port 42), whose offline alert is `alert2.homelab_usw_flex_offline` since 2026-12-05.
 
 ## UniFi Protect
@@ -52,8 +52,9 @@ UniFi devices (switches, APs, UPS) take DHCP addresses managed by the controller
 ## Network Topology (UniFi devices, from `unifi-api stat/device` 2026-12-04)
 
 ```javascript
-CenturyLink (PPPoE)
-└── Dream Machine Pro (192.168.1.1), WAN1 on port 9 (GbE)
+Ting Fiber (DHCP, Nokia XS-010X-D ONT) ─ WAN2 on SFP+ port 10 (10 GbE), primary
+CenturyLink (PPPoE) ─ WAN1 on port 9 (GbE), backup
+└── Dream Machine Pro (192.168.1.1)
     └── SFP+ port 11: USW Enterprise 48 PoE (192.168.1.79), 10 GbE
         ├── port 26: UPS 2U (100 Mb)
         ├── port 28: USP PDU Pro (100 Mb)
@@ -86,25 +87,24 @@ Adopted devices from `unifi-api stat/device`, 2026-12-04: 10 including the UDM, 
 
 | Name | WAN | External Port | Forward IP | Internal Port | Protocol |
 | --- | --- | --- | --- | --- | --- |
-| Plex Remote Access | WAN1 | 32400 | 192.168.1.116 | 32400 | TCP |
+| Plex Remote Access | WAN2 (Ting), since 2026-12-07 | 32400 | 192.168.1.116 | 32400 | TCP |
 
 - Configured via Policy Engine → Policy Table → Port Forwarding (new UniFi UI location)
 - Auto-generated firewall rule: "Allow Port Forward Plex Remote Access"
 
 ## WAN / ISP
 
-- **ISP:** CenturyLink (PPPoE — UDM Pro authenticates directly, no CenturyLink router, no double NAT)
-- **WAN interface:** WAN1 "Internet 1" (port 9, GbE, PPPoE). "Internet 2" (DHCP, failover-only) is configured but no port is assigned to it, so there's no failover in practice.
+- **WAN mode:** Failover Only. **WAN2 "Internet 2" = Ting Fiber 2000** (primary since 2026-12-07): port 10 (SFP+ 1), DHCP, untagged, IPv6 disabled, public IPv4 (not CGNAT), ONT Nokia XS-010X-D on the rack. **WAN1 "Internet 1" = CenturyLink** (backup): port 9, GbE, PPPoE on VLAN 201, no CenturyLink router. See [Bring Ting Fiber 2000 online as a second WAN on the UDM Pro](<../projects/Bring Ting Fiber 2000 online as a second WAN on the UDM Pro.md>).
 - **UniFi OS:** 6.0.19 | **Network:** 11.1.61 (re-checked 2026-12-03)
 - **Security features (verified 2026-12-04):** IPS on in Notify mode (`ips_mode: ids`) on LAN, all categories except Online Games. Honeypot at 192.168.1.2 (LAN). Region blocking allows incoming connections from the US only. UPnP off. Ad Blocking off, and clients don't use the gateway for DNS. Teleport removed 2026-12-04. Site Magic is enabled but unused, with no local toggle. UniFi cloud sign-in is on. See [Harden home network security](<../projects/Harden home network security.md>).
 - **Public IP:** dynamic (changed at least once, found 2026-02-16).
-- **CGNAT:** No — confirmed public/routable IP
-- **DDNS:** Cloudflare, native on the UDM Pro: [vpn.thespriggs.com](http://vpn.thespriggs.com/), verified 2026-02-16. API token scoped to [thespriggs.com](http://thespriggs.com/) Zone.DNS:Edit only.
-- **PPPoE credentials:** in 1Password, never on this page.
+- **CGNAT:** No on either line (Ting checked 2026-12-07). GeoIP places the Ting block in Mississippi, so services may flag logins as a new location.
+- **DDNS:** Cloudflare, native on the UDM Pro, on Internet 2 (Ting) since 2026-12-07: [vpn.thespriggs.com](http://vpn.thespriggs.com/). API token "UDM Pro DDNS - thespriggs.com", scoped to [thespriggs.com](http://thespriggs.com/) Zone.DNS:Edit only, rolled 2026-12-07; the value is in Aaron's 1Password.
+- **PPPoE credentials (CenturyLink):** in 1Password, never on this page.
 
 ## VPN
 
-- **WireGuard server** (since 2026-02-17): UniFi One-Click VPN on WAN1, port 51820, endpoint [vpn.thespriggs.com](http://vpn.thespriggs.com/). Split tunnel: clients' AllowedIPs = 192.168.1.0/24 only; clients get 192.168.7.x. See the Done project "Set up WireGuard VPN".
+- **WireGuard server** (since 2026-02-17): UniFi One-Click VPN on WAN2 (Ting) since 2026-12-07 (was WAN1), port 51820, endpoint [vpn.thespriggs.com](http://vpn.thespriggs.com/). Split tunnel: clients' AllowedIPs = 192.168.1.0/24 only; clients get 192.168.7.x. See the Done project "Set up WireGuard VPN".
 
 ## Decisions
 
