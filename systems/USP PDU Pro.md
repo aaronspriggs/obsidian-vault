@@ -11,6 +11,8 @@ UniFi PDU Pro at U22–U23 of the 30U rack, outlets facing front, in from day on
 
 UniFi USP PDU Pro (model code USPPDUP), ordered 2026-11-15 in place of the Tripp Lite Isobar. Fed from one of the UPS 2U's battery outlets, and everything else in the rack plugs into it (2026-11-23), so all of it rides on battery ([power plan](<../projects/Move the homelab into the 30U floor rack.md>)). Management uplink on Enterprise 48 port 28 (B14).
 
+**Protection (checked 2026-12-07):** a circuit breaker only. No surge protection, voltage regulation or EMI/RFI filtering ([B&H spec sheet](https://www.bhphotovideo.com/c/product/1781303-REG/ubiquiti_networks_usp_pdu_pro_power_distribution_professional.html); [UI tech specs](https://techspecs.ui.com/unifi/integrations/usp-pdu-pro)). Surge protection and conditioning for the rack come from the [UniFi UPS 2U](<UniFi UPS 2U.md>) upstream.
+
 ## Access
 
 - UniFi Network on the UDM Pro. IP 192.168.1.128 by DHCP (controller-managed, no reservation), MAC 74:fa:29:94:02:91. Firmware 7.2.123.16565, no update pending (2026-11-23).
