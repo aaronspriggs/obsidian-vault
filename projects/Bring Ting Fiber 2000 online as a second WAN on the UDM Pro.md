@@ -41,6 +41,8 @@ Ting supports bringing your own router and says the ONT hands off "standard Ethe
 
 2026-12-07 search for other Ting customers' setups (VLAN, MAC lock, IPv6 PD size, CGNAT) found nothing first-hand: web search returned no Ting-specific threads and Reddit refuses automated fetches. Ting's pages add nothing beyond the BYOR and static-IP articles above (help-site search for "ipv6": no results).
 
+**Ownership change pending (found 2026-12-07):** in November 2026 Tucows agreed to sell Ting's *owned* fiber markets to Clearwave (backed by GTCR and Berkshire Partners), expected to close in Q1 2027; Ting's *partner* markets stay with Tucows ([Broadband Breakfast](https://broadbandbreakfast.com/tucows-sells-tings-owned-fiber-markets-to-clearwave/), [Fierce Network](https://www.fierce-network.com/broadband/clearwave-scoops-ting-assets-tucows-gets-out-owned-fiber)). Which kind of market this house is in isn't known yet. If it moves to Clearwave, expect a possible change to the public IP, DHCP or IPv6 behaviour, and re-check the WAN after the handover. T-Mobile isn't involved; Dish bought Ting Mobile in 2020.
+
 Not documented anywhere I could read (two of Ting's 2 Gig help pages return 404): the ONT model and port speed, any VLAN tag, whether the ONT locks to the first MAC it sees, IPv6 prefix-delegation size, and whether residential IPv4 is public or CGNAT. 2026-11-10: a Ting installer working in the neighborhood told Aaron each house gets its own public IPv4 by DHCP and Ting doesn't use CGNAT.
 
 ## Plan
