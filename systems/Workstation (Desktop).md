@@ -16,7 +16,7 @@ Personal desktop workstation used for media encoding (HandBrake) to build the Pl
     - NVENC encoder block (H.264/H.265 hardware encode)
     - AV1 hardware encode NOT supported (requires RTX 40-series or newer)
 - **OS:** Windows
-- **Connection:** Hardwired to network (no static IP — not always powered on, DHCP address varies)
+- **Connection:** Hardwired to network (no static IP — not always powered on, DHCP address varies), via the USW Flex 2.5G 5 - Aaron's Desk. Its NIC runs faster than 1G: an Ookla test from it hit 2,055 down / 2,077 up Mbps on Ting on 2026-12-07, so at least 2.5G (exact NIC model not recorded).
 - **CPU:** AMD Ryzen 9 5900X (Aaron, 2026-12-03). Not planned for Big Boi.
 - Other specs: document RAM here
 

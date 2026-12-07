@@ -27,7 +27,8 @@ Plan steps 4-11 of [Bring Ting Fiber 2000 online as a second WAN on the UDM Pro]
 - `unifi-api rest/networkconf rest/dynamicdns rest/portforward`: priorities and bindings as above.
 - `dig +short vpn.thespriggs.com @chance.ns.cloudflare.com` returns the Ting address (checked against 1.1.1.1 and 8.8.8.8 too).
 - Plex → Settings → Remote Access showed "Fully accessible" on the Ting IP (Aaron). Plex emailed a new-login warning placing the Ting IP in Mississippi; the IP was Aaron's own (GeoIP of the new block, not a real login elsewhere).
-- Not yet tested: WireGuard from a phone off Wi-Fi (Aaron, later), and a multi-gig speed test.
+- Speed: Ookla from Aaron's desk PC, 2,055 Mbps down / 2,077 Mbps up (Aaron, 2026-12-07), with IPS (notify) on and Smart Queues off.
+- Not yet tested: WireGuard from a phone off Wi-Fi (Aaron, later).
 
 ## Rollback
 
