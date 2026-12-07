@@ -14,7 +14,7 @@ Ting Fiber 2000 (2 Gbps symmetrical) installs **2026-12-07 at 3 pm**. Plug the T
 
 ## Status / next step
 
-2026-12-07 (install day): the tech is on site. The ONT is a **Nokia XS-010X-D** (XGS-PON, P/N 3TN01555AAAA, made 2025 wk 52) with one 10G RJ45 port (Aaron, photos). At 22:40 the ONT showed Power green, PON off, ALARM red, DATA blue, i.e. no optical sync yet; the UDM read SFP+ 1 up at 10G full duplex with 0 bytes received, and Internet 2 not yet on the port. The UACC-CM-RJ45-MG is already in SFP+ 1 (read live: `sfp_part` UACC-CM-RJ45-MG, link down, no cable yet); Internet 2 unchanged (DHCP, no VLAN, failover-only, priority 2).
+2026-12-07 (install day): the tech is on site. The ONT is a **Nokia XS-010X-D** (XGS-PON, P/N 3TN01555AAAA, made 2025 wk 52) with one 10G RJ45 port (Aaron, photos). At 22:40 the ONT showed Power green, PON off, ALARM red, DATA blue, i.e. no optical sync yet. Per Nokia's XS-010X-D Quick Reference Guide (Issue 1, Nov 2025, read via [ManualsLib](https://www.manualslib.com/manual/4119449/Nokia-Xs-010x-D.html)): PON off = "no link ... between the OLT and the ONT" (LOS/LOF); ALARM red = downstream optical input power "not within the operating range"; DATA blue solid = "10 Gbps linkup mode" (yellow = 2.5G, white = 5G, green = 1G/100M); the UDM read SFP+ 1 up at 10G full duplex with 0 bytes received, and Internet 2 not yet on the port. The UACC-CM-RJ45-MG is already in SFP+ 1 (read live: `sfp_part` UACC-CM-RJ45-MG, link down, no cable yet); Internet 2 unchanged (DHCP, no VLAN, failover-only, priority 2).
 
 2026-11-09: research done, plan below. Before install day, Aaron gets a Cat6a patch cable (the module is in hand since 2026-11-17) and decides where the ONT goes. Nothing on the UDM changes until 2026-12-07.
 
@@ -38,6 +38,8 @@ The UniFi UI can show the port as 10G even when the copper side negotiated 2.5G 
 ## What Ting documents (and doesn't)
 
 Ting supports bringing your own router and says the ONT hands off "standard Ethernet" ([BYOR article](https://help.ting.com/internet-articles/byor-to-your-ting-internet-service)). Its static-IP page says customer equipment just needs to "acquire an IP address through DHCP", and that IPv6 is available in some markets via "standard DHCPv6" alongside IPv4 ([static IP article](https://help.ting.com/internet-articles/ting-internet-static-ip-addresses)). So the WAN is plain DHCP with no PPPoE. That's simpler than CenturyLink, and the UDM's PPPoE single-thread limit doesn't apply. The ONT goes inside the house and is installed by the tech ([Getting Ting Fiber to your home](https://help.ting.com/internet-articles/getting-ting-fiber-to-your-home)).
+
+2026-12-07 search for other Ting customers' setups (VLAN, MAC lock, IPv6 PD size, CGNAT) found nothing first-hand: web search returned no Ting-specific threads and Reddit refuses automated fetches. Ting's pages add nothing beyond the BYOR and static-IP articles above (help-site search for "ipv6": no results).
 
 Not documented anywhere I could read (two of Ting's 2 Gig help pages return 404): the ONT model and port speed, any VLAN tag, whether the ONT locks to the first MAC it sees, IPv6 prefix-delegation size, and whether residential IPv4 is public or CGNAT. 2026-11-10: a Ting installer working in the neighborhood told Aaron each house gets its own public IPv4 by DHCP and Ting doesn't use CGNAT.
 
