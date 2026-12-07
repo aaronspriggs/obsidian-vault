@@ -4,7 +4,7 @@ status: active
 priority: high
 system:
 - '[[UniFi (UDM Pro)]]'
-next_step: '2026-11-17: Aaron has the UACC-CM-RJ45-MG in hand (bought two at Micro Center; the second is a copper SFP+ spare). Still open before 2026-12-07: a Cat6a patch cable from the ONT to the rack (not confirmed bought) and where the Ting ONT goes; Claude verifies each UDM step with unifi-api on install day.'
+next_step: '2026-12-07: install under way; ONT port is 10G, module already in SFP+ 1. Next: get the ONT model, VLAN, MAC-lock and IPv6 answers from the tech (step 4), then maintenance mode on and Aaron assigns SFP+ 1 to Internet 2 (step 6); Claude verifies with unifi-api.'
 parent: '[[Design and build the home network architecture]]'
 ---
 
@@ -13,6 +13,8 @@ parent: '[[Design and build the home network architecture]]'
 Ting Fiber 2000 (2 Gbps symmetrical) installs **2026-12-07 at 3 pm**. Plug the Ting ONT straight into the UDM Pro, the same way CenturyLink bypasses its router today, with no Ting router in the path. Run both ISPs side by side, move primary to Ting once it's proven, and keep CenturyLink as failover until Aaron cancels it.
 
 ## Status / next step
+
+2026-12-07 (install day): the tech is on site. The ONT's Ethernet port is 10G (Aaron); model to follow. The UACC-CM-RJ45-MG is already in SFP+ 1 (read live: `sfp_part` UACC-CM-RJ45-MG, link down, no cable yet); Internet 2 unchanged (DHCP, no VLAN, failover-only, priority 2).
 
 2026-11-09: research done, plan below. Before install day, Aaron gets a Cat6a patch cable (the module is in hand since 2026-11-17) and decides where the ONT goes. Nothing on the UDM changes until 2026-12-07.
 
@@ -79,6 +81,6 @@ Not documented anywhere I could read (two of Ting's 2 Gig help pages return 404)
 
 ## Open questions
 
-- Ting ONT model and port speed, VLAN, MAC behaviour, IPv6/PD size (ask the tech, step 4). Public IPv4 answered 2026-11-10 (yes, no CGNAT, per a Ting installer); confirmed live in step 7.
+- Ting ONT model (port speed answered 2026-12-07: 10G), VLAN, MAC behaviour, IPv6/PD size (ask the tech, step 4). Public IPv4 answered 2026-11-10 (yes, no CGNAT, per a Ting installer); confirmed live in step 7.
 - Is a battery-backed UPS outlet free for the ONT?
 - Alerting on WAN failover: a silent fail-back to CenturyLink would go unnoticed. Decide after cutover whether the HA UniFi integration or Uptime Kuma can see the active WAN.
