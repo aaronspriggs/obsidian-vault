@@ -14,7 +14,7 @@ Ting Fiber 2000 (2 Gbps symmetrical) installs **2026-12-07 at 3 pm**. Plug the T
 
 ## Status / next step
 
-2026-12-07 (install day): the tech is on site. The ONT's Ethernet port is 10G (Aaron); model to follow. The UACC-CM-RJ45-MG is already in SFP+ 1 (read live: `sfp_part` UACC-CM-RJ45-MG, link down, no cable yet); Internet 2 unchanged (DHCP, no VLAN, failover-only, priority 2).
+2026-12-07 (install day): the tech is on site. The ONT is a **Nokia XS-010X-D** (XGS-PON, P/N 3TN01555AAAA, made 2025 wk 52) with one 10G RJ45 port (Aaron, photos). At 22:40 the ONT showed Power green, PON off, ALARM red, DATA blue, i.e. no optical sync yet; the UDM read SFP+ 1 up at 10G full duplex with 0 bytes received, and Internet 2 not yet on the port. The UACC-CM-RJ45-MG is already in SFP+ 1 (read live: `sfp_part` UACC-CM-RJ45-MG, link down, no cable yet); Internet 2 unchanged (DHCP, no VLAN, failover-only, priority 2).
 
 2026-11-09: research done, plan below. Before install day, Aaron gets a Cat6a patch cable (the module is in hand since 2026-11-17) and decides where the ONT goes. Nothing on the UDM changes until 2026-12-07.
 
@@ -81,6 +81,6 @@ Not documented anywhere I could read (two of Ting's 2 Gig help pages return 404)
 
 ## Open questions
 
-- Ting ONT model (port speed answered 2026-12-07: 10G), VLAN, MAC behaviour, IPv6/PD size (ask the tech, step 4). Public IPv4 answered 2026-11-10 (yes, no CGNAT, per a Ting installer); confirmed live in step 7.
+- Ting ONT (answered 2026-12-07: Nokia XS-010X-D, 10G port), VLAN, MAC behaviour, IPv6/PD size (ask the tech, step 4). Public IPv4 answered 2026-11-10 (yes, no CGNAT, per a Ting installer); confirmed live in step 7.
 - Is a battery-backed UPS outlet free for the ONT?
 - Alerting on WAN failover: a silent fail-back to CenturyLink would go unnoticed. Decide after cutover whether the HA UniFi integration or Uptime Kuma can see the active WAN.
