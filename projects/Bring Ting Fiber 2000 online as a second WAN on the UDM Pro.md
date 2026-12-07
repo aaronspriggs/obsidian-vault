@@ -4,7 +4,7 @@ status: active
 priority: high
 system:
 - '[[UniFi (UDM Pro)]]'
-next_step: '2026-12-07: Ting is up on Internet 2 (SFP+ 1, DHCP, untagged, public IPv4, failover-only). Next: step 8, a policy route sending one 10G client (Big Boi) out Internet 2 and a speed test; then the cutover, steps 9-11. Maintenance mode is on.'
+next_step: '2026-12-07: Ting is primary (Internet 2 priority 1, CenturyLink failover). Next: Aaron moves the vpn.thespriggs.com DDNS entry, the WireGuard server and the Plex port forward to Internet 2 (step 10); Claude checks DNS, Aaron tests WireGuard off Wi-Fi and Plex remote access (step 11); then a speed test from Big Boi and maintenance mode off.'
 parent: '[[Design and build the home network architecture]]'
 ---
 
@@ -15,6 +15,8 @@ Ting Fiber 2000 (2 Gbps symmetrical) installs **2026-12-07 at 3 pm**. Plug the T
 ## Status / next step
 
 2026-12-07 (install day): the tech is on site. The ONT is a **Nokia XS-010X-D** (XGS-PON, P/N 3TN01555AAAA, made 2025 wk 52) with one 10G RJ45 port (Aaron, photos). At 22:40 the ONT showed Power green, PON off, ALARM red, DATA blue, i.e. no optical sync yet. Per Nokia's XS-010X-D Quick Reference Guide (Issue 1, Nov 2025, read via [ManualsLib](https://www.manualslib.com/manual/4119449/Nokia-Xs-010x-D.html)): PON off = "no link ... between the OLT and the ONT" (LOS/LOF); ALARM red = downstream optical input power "not within the operating range"; DATA blue solid = "10 Gbps linkup mode" (yellow = 2.5G, white = 5G, green = 1G/100M); the UDM read SFP+ 1 up at 10G full duplex with 0 bytes received, and Internet 2 not yet on the port. The UACC-CM-RJ45-MG is already in SFP+ 1 (read live: `sfp_part` UACC-CM-RJ45-MG, link down, no cable yet); Internet 2 unchanged (DHCP, no VLAN, failover-only, priority 2).
+
+2026-12-07 ~23:30: **Ting is primary (step 9 done).** Aaron chose to cut over without the step 8 speed test (test after cutover instead, no policy route needed). Read live: the UDM's `uplink` is eth9 (WAN2); Internet 2 priority 1 with `wan_load_balance_type: weighted`, Internet 1 priority 2 `failover-only`, the same shape the config had with CenturyLink primary, so failover mode is unchanged; the ClaudeCode VM's egress IP is now Ting's. Steps 10-11 (DDNS, WireGuard, Plex forward to Internet 2) next.
 
 2026-12-07 ~23:00: **Internet 2 is up on Ting.** Aaron set port 10 (SFP+ 1) to WAN for Internet 2 after the tech commissioned the line. Read live: `wan2` up, eth9, 10G full duplex, DHCP lease on a public /23 (outside 100.64.0.0/10, so not CGNAT; the address itself isn't recorded here since it's dynamic). Untagged DHCP worked first time, so **no VLAN** and no MAC lock to clear. Internet 2 is still failover-only, priority 2; CenturyLink still carries all traffic. The 2000/2000 speed fields aren't set yet (`wan_provider_capabilities` empty). Maintenance mode on since about 22:58. Next: step 8 (policy route plus a multi-gig speed test).
 
