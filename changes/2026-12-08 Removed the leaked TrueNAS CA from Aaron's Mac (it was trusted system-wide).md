@@ -18,7 +18,7 @@ Afterwards the check printed nothing. It's `security find-certificate -a -c "Tru
 
 ## Effect
 
-The TrueNAS web UI (`truenas-cert`, signed by `truenas-ca`) now shows a certificate warning on the Mac until it gets a real certificate in Pillar 3 of [Design and build the home network architecture](<../projects/Design and build the home network architecture.md>). Clicking through on the LAN is acceptable until then.
+The TrueNAS web UI (`truenas-cert`, signed by `truenas-ca`) now shows a certificate warning on the Mac until it gets a real certificate in Pillar 3 of [Design and build the home network architecture](<../projects/Design and build the home network architecture.md>). Clicking through on the LAN is acceptable until then. One catch, from 2026-12-08: in a normal window the browser reused a cached login page, so no warning appeared. It then refused the UI's script chunks, with the error "Failed to fetch dynamically imported module …/ui/chunk-….js", and login failed. A private window shows the warning, and clicking through it works. If that gets tiresome, the Mac can trust only the leaf `truenas-cert`. That's safe, because the leaf key was never exposed. Its SHA-256 fingerprint, read from the API, is `CD:5C:A5:8A:C2:18:92:FB:44:70:FF:94:2A:62:F8:16:AD:C1:08:46:BF:32:F9:3D:7B:3D:A3:0D:9B:43:9C:72`.
 
 ## Still open
 
