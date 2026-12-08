@@ -38,7 +38,7 @@ Each pillar becomes its own child note with `parent` set to this one, or reuses 
    - Where the certificate comes from. Leaning Let's Encrypt via Cloudflare DNS-01 with a wildcard (Aaron, 2026-12-05).
    - How each service serves HTTPS. Still open: native TLS per app, one reverse proxy on Big Boi for every Docker app, or Dockhand only for now.
    - TLS on the HA VM for HA and ha-mcp.
-   - Replacing the TrueNAS UI certificate and retiring `truenas-ca` (hardening finding 11).
+   - Replacing the TrueNAS UI certificate and retiring `truenas-ca` (hardening finding 11). This can go first in this pillar, once the naming scheme is set. The step list is in the finding. The CA is already removed from Aaron's Mac, and Big Boi's own trust of it is being turned off (2026-12-08).
    - MQTT and the claude-fix listener.
    - Binding each app's plain HTTP port off the LAN, and rotating the `dh_` tokens afterwards.
 
