@@ -5,7 +5,7 @@ priority: high
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[Home Assistant (integrations and automations)]]'
-next_step: '2026-12-08: Aaron answered the review questions; plan updated. Open: identify .98 and .124 (unplug test, his wife''s Govee next); Aaron renames the two new G6 Instants in Protect. Build waits for Pillars 2 and 3.'
+next_step: '2026-12-08: Aaron answered the review questions; plan updated. Open: identify .98 and .124 (unplug test, his wife''s Govee next) Build waits for Pillars 2 and 3.'
 parent: '[[Design and build the home network architecture]]'
 ---
 
@@ -51,7 +51,7 @@ Home keeps the existing "Ayo Rivah" (Aaron, 2026-12-08: "The main device network
 
 **IoT (VLAN 20), about 30 Wi-Fi devices to rejoin:** Dyson ×2, Nest thermostat and Nest Hello, Google Nest/Home Minis ×2, Google devices .61, .67 (named "iPhone" in UniFi but a Google MAC; uploads about 11 GB a day, so likely a Nest camera) and .213, Amazon .56, Enphase Envoy, Meross garage door (fixed IP .40 today), Govee floor light in Aaron's office .51 (Shenzhen Intellirocks; confirmed 2026-12-08 by an unplug test), Dreame vacuum, Flo shutoff, Twinkly ×5, Litter Robot 4, ChargePoint, ESP device .134, Prusa MK4, Levoit humidifier, Withings BPM, ecobee ×2, Rachio, Aura frame, Canon printer (Aaron agreed on the condition that AirPrint keeps working from every phone and Mac; if it doesn't, it moves to Home), Hisense TV in the loft (likely .41), the Rivian (likely .60), his wife's Govee floor light (not yet matched), plus the wired Hue Bridge and Lutron hub. Nest cameras go here, not Cameras: they need Google's cloud until [the Protect migration](<Migrate cameras from Nest to UniFi Protect.md>).
 
-**Cameras (VLAN 30):** the three G6 Instants (.93, .99, .236; Aaron added two, still on default names, renaming them), and every new Protect camera from the migration.
+**Cameras (VLAN 30):** the three G6 Instants (Loft .93, Poppy's Room .99, Downstairs .236; renamed by 2026-12-08), and every new Protect camera from the migration.
 
 **HA follow-up when IoT moves:** integrations set up by IP (Hue, Lutron, Envoy, and any others found in HA's config entries) get the new address; reservations follow.
 
