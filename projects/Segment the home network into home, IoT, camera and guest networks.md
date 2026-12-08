@@ -5,7 +5,7 @@ priority: high
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[Home Assistant (integrations and automations)]]'
-next_step: '2026-12-08: Aaron answered the review questions; plan updated. Open: confirm .60 and .98/.124 (unplug test or the device''s own network screen), Aaron renames the two new G6 Instants in Protect. Build waits for Pillars 2 and 3.'
+next_step: '2026-12-08: Aaron answered the review questions; plan updated. Open: confirm .98/.124 (unplug test or the device''s own network screen), Aaron renames the two new G6 Instants in Protect. Build waits for Pillars 2 and 3.'
 parent: '[[Design and build the home network architecture]]'
 ---
 
@@ -49,7 +49,7 @@ Home keeps the existing "Ayo Rivah" (Aaron, 2026-12-08: "The main device network
 
 **Home (192.168.1.0/24), unchanged address or DHCP:** Nintendo Switch 2 (likely .178); Big Boi .248, HA .218, ClaudeCode .156, Plex .116, UniFi gear; phones, watches, iPads, Macs, `mbp-017446`; Apple TV ("Living-Room", wired and Wi-Fi), HomePod ("Kitchen"); Sonos (One SL and Era 100 SL: Kitchen and Cheryl's office wired, the living-room soundbar wired with its speakers wireless, the daughter's room Era 100 SL on Wi-Fi, .108); Denon "Living-Room-Speaker" and WiiM Mini (AirPlay targets, so with the media devices); PS5, Steam Deck, the ASRock desk PC (seen as `localhost-live`, a Fedora live USB); wall panel `hadashboard` .84; HDHomeRun .106 (Plex records from it and it discovers by broadcast).
 
-**IoT (VLAN 20), about 30 Wi-Fi devices to rejoin:** Dyson ×2, Nest thermostat and Nest Hello, Google Nest/Home Minis ×2, Google devices .61, .67 (named "iPhone" in UniFi but a Google MAC; uploads about 11 GB a day, so likely a Nest camera) and .213, Amazon .56, Enphase Envoy, Meross garage door (fixed IP .40 today), Govee .51 (Shenzhen Intellirocks is Govee's maker), Dreame vacuum, Flo shutoff, Twinkly ×5, Litter Robot 4, ChargePoint, ESP device .134, Prusa MK4, Levoit humidifier, Withings BPM, ecobee ×2, Rachio, Aura frame, Canon printer (Aaron agreed on the condition that AirPrint keeps working from every phone and Mac; if it doesn't, it moves to Home), Hisense TV in the loft (likely .41), Govee floor lights ×2 (possibly .98 and .124), plus the wired Hue Bridge and Lutron hub. Nest cameras go here, not Cameras: they need Google's cloud until [the Protect migration](<Migrate cameras from Nest to UniFi Protect.md>).
+**IoT (VLAN 20), about 30 Wi-Fi devices to rejoin:** Dyson ×2, Nest thermostat and Nest Hello, Google Nest/Home Minis ×2, Google devices .61, .67 (named "iPhone" in UniFi but a Google MAC; uploads about 11 GB a day, so likely a Nest camera) and .213, Amazon .56, Enphase Envoy, Meross garage door (fixed IP .40 today), Govee .51 (Shenzhen Intellirocks is Govee's maker), Dreame vacuum, Flo shutoff, Twinkly ×5, Litter Robot 4, ChargePoint, ESP device .134, Prusa MK4, Levoit humidifier, Withings BPM, ecobee ×2, Rachio, Aura frame, Canon printer (Aaron agreed on the condition that AirPrint keeps working from every phone and Mac; if it doesn't, it moves to Home), Hisense TV in the loft (likely .41), the Rivian (likely .60), Govee floor lights ×2 (possibly .98 and .124), plus the wired Hue Bridge and Lutron hub. Nest cameras go here, not Cameras: they need Google's cloud until [the Protect migration](<Migrate cameras from Nest to UniFi Protect.md>).
 
 **Cameras (VLAN 30):** the three G6 Instants (.93, .99, .236; Aaron added two, still on default names, renaming them), and every new Protect camera from the migration.
 
@@ -58,7 +58,7 @@ Home keeps the existing "Ayo Rivah" (Aaron, 2026-12-08: "The main device network
 ## Questions answered (Aaron, 2026-12-08)
 
 1. Three G6 Instants: yes, two added; he renames them from the default.
-2. Unknown clients, his best guesses: .41 the Hisense TV in the loft (upstairs AP fits); .60 possibly the ChargePoint, but the ChargePoint is already .129, so more likely something else, such as a car joining Wi-Fi in the garage (it connects on and off); .98 and .124 maybe the two Govee floor lights (Aaron's office and his wife's), though the known Govee .51 fingerprints differently; .178 the Switch 2; .213 one of the Google devices (bedroom speaker, office Nest Hub). Unconfirmed ones go to IoT regardless. To confirm one: unplug it and Claude checks which client drops.
+2. Unknown clients, his best guesses: .41 the Hisense TV in the loft (upstairs AP fits); .60 possibly the ChargePoint, but the ChargePoint is already .129, and Aaron then said it's probably the Rivian (joins Wi-Fi in the garage, on and off; IoT, internet only for its updates); .98 and .124 maybe the two Govee floor lights (Aaron's office and his wife's), though the known Govee .51 fingerprints differently; .178 the Switch 2; .213 one of the Google devices (bedroom speaker, office Nest Hub). Unconfirmed ones go to IoT regardless. To confirm one: unplug it and Claude checks which client drops.
 3. Sonos: One SL and Era 100 SL; see Home above.
 4. Printer on IoT: yes, if AirPrint keeps working from every device.
 5. Names: "Ayo Rivah" for Home, "Ayo Rivah - <role>" for the rest.
