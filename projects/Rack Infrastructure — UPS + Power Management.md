@@ -45,6 +45,15 @@ On a power cut, ride out short blips, and on anything longer shut Big Boi (TrueN
 8. Write a runbook ("UPS power loss: what happens and how to test") and link it to the UPS 2U and TrueNAS pages.
 
 **2026-12-08, UPS alert from cutover night still open.** TrueNAS has had a CRITICAL `UPSCommbad` alert since 2026-11-23 05:32 UTC (22:32 MT on 2026-11-22, the start of the rack cutover), and it has never been cleared. The UPS's NUT server is healthy: from the ClaudeCode VM, `LIST UPS` and `GET VAR` on 192.168.1.12:3493 return `unifiups`, `ups.status OL` and `battery.charge 100`. TrueNAS's UPS service is RUNNING. Claude couldn't confirm through the API that Big Boi's upsmon has reconnected, because the reporting query returned no UPS points at all, even for dates before the cutover, so that query proves nothing. To check: TrueNAS Reports → UPS shows current data, or a restart of the UPS service clears the alert. If upsmon is really disconnected, Big Boi won't shut down on a power cut.
+**Resolved 2026-12-08 (MT 2026-12-07 20:56):**
+- Aaron restarted the TrueNAS UPS service, and the `UPSCommbad` alert cleared.
+- The `nut-monitor` journal (needs `sudo`) shows upsmon 2.8.0 monitoring `unifiups@192.168.1.12:3493` (secondary, power value 1). It connected in SSL with certificate verification disabled, so it doesn't depend on any CA. No login failures or comms-lost lines followed.
+- `pgrep -a upsmon` shows the usual two processes.
+- `upsc unifiups@192.168.1.12 ups.status` on Big Boi returns `OL`.
+
+Two lessons came out of it:
+- **Reports → UPS is empty on Big Boi.** It shows no data in secondary mode, and the API's reporting query has never returned UPS points, so neither is a health check. Use the journal or `upsc`.
+- **Nobody saw the alert for 12 days,** because it fired while maintenance mode was on. Kuma or the relay should re-raise a still-active CRITICAL TrueNAS alert when maintenance mode ends. That's a follow-up for the alerting runbook.
 
 ## Decisions
 
