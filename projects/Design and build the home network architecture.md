@@ -7,7 +7,7 @@ system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Home Assistant (integrations and automations)]]'
 - '[[Dockhand]]'
-next_step: '2026-12-08: layout C, flat names, Wi-Fi rename and device placement decided. Waiting on Aaron: guest network yes or no (Open questions). Next: Claude drafts the addressing plan with a full client inventory (unknown clients identified there); then the UDM quick fixes in one sitting.'
+next_step: '2026-12-08: all Pillar 0 network decisions made; addressing plan drafted in Segment the home network into home, IoT, camera and guest networks, waiting on Aaron''s answers there. Next: the UDM quick fixes in one sitting under maintenance mode.'
 ---
 
 # Design and build the home network architecture
@@ -45,7 +45,7 @@ Each pillar becomes its own child note with `parent` set to this one, or reuses 
    - Binding each app's plain HTTP port off the LAN, and rotating the `dh_` tokens afterwards.
 
    Existing notes: [Serve Dockhand over HTTPS and review its settings](<Serve Dockhand over HTTPS and review its settings.md>) and [Set up Nginx Proxy Manager](<Set up Nginx Proxy Manager.md>). The Nginx Proxy Manager note's `.home` plan would be replaced by the naming scheme.
-4. **Segmentation.** VLANs (servers, trusted, IoT, cameras, guest) with zone firewall policies, and Wi-Fi via PPSK or separate SSIDs. The trusted SSID moves to WPA3 with PMF required. It also has to keep mDNS working across VLANs for HomeKit through Scrypted, Sonos, Hue, Lutron and HA discovery. The new Protect cameras land straight on the camera VLAN. Hardening findings 1 and 9. It's the most disruptive pillar, so it goes after DNS and TLS: once services are reached by name, IP moves become record edits.
+4. **Segmentation.** Child note: [Segment the home network into home, IoT, camera and guest networks](<Segment the home network into home, IoT, camera and guest networks.md>) (addressing plan drafted 2026-12-08). VLANs (servers, trusted, IoT, cameras, guest) with zone firewall policies, and Wi-Fi via PPSK or separate SSIDs. The trusted SSID moves to WPA3 with PMF required. It also has to keep mDNS working across VLANs for HomeKit through Scrypted, Sonos, Hue, Lutron and HA discovery. The new Protect cameras land straight on the camera VLAN. Hardening findings 1 and 9. It's the most disruptive pillar, so it goes after DNS and TLS: once services are reached by name, IP moves become record edits.
 5. **External exposure.** The Plex forward stays (decided 2026-12-05), WireGuard stays a forward, and Cloudflare Tunnel is considered for anything new that faces the public, such as Seerr. Existing: [Cloudflare Tunnel - WAF for public-facing services](<Cloudflare Tunnel - WAF for public-facing services.md>) and [External Request Access — Seerr + Discord Integration Research](<External Request Access — Seerr + Discord Integration Research.md>) (exposure part only).
 6. **Security baseline and monitoring.** Ongoing work, alongside the build pillars:
    - IPS moves from notify to block after review (around 2026-12-11), with honeypot and IPS alerts.
@@ -72,11 +72,11 @@ Each pillar becomes its own child note with `parent` set to this one, or reuses 
 - **2026-12-08, the UDM quick fixes wait (Aaron).** They're done in a separate step once the remaining Pillar 0 decisions are made.
 
 - **2026-12-08, Wi-Fi: rename everything now, one consistent scheme (Aaron: "now is the time if we're going to make any changes that we do it and just rip the bandaid").** Each network's SSID says what it is, working names "Ayo Rivah - <role>" (or a new base name; final names later). Accepted cost: every Wi-Fi device rejoins, IoT through each vendor's app. Plan: run the old "Ayo Rivah" alongside the new SSIDs while devices move, then retire it. Rejected: keeping "Ayo Rivah" as the IoT SSID to avoid re-pairing.
+- **2026-12-08, guest network: yes (Aaron).** Internet only; it exists so a shared Home password never puts strangers on the server network.
 - **2026-12-08, Apple TVs, HomePods and Sonos stay on the trusted network; non-Apple smart TVs go to IoT (Aaron agreed; "the 'wife approval factor' here will be very important").** Check her daily flows (AirPlay, HomeKit, Sonos) before and after the move.
 
 ## Open questions
 
 - Server layout and naming: decided 2026-12-08 (see Decisions; the options considered are in the [discovery change note](<../changes/2026-12-08 UniFi settings discovery pass and segmentation cost (read-only, Pillar 0).md>) and git history).
-- **Guest network?** Aaron is torn; his wife asked why, since guests are trusted. The real use is Marketplace buyers who need Wi-Fi for Venmo. Under layout C the trusted Wi-Fi is the server network, so a shared trusted password puts strangers next to Big Boi.
 - The second server's OS, and what else moves to it.
 - For Pillar 3: native TLS per app, one proxy, or Dockhand first?
