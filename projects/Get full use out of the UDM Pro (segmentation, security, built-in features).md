@@ -1,7 +1,7 @@
 ---
 type: project
 status: active
-next_step: '2026-12-08: discovery pass done (change note 2026-12-08 UniFi settings discovery pass). Next: Aaron picks which recommendations to apply; he makes them in the UI and Claude verifies each with unifi-api.'
+next_step: '2026-12-08: Aaron approved the four quick fixes plus UniFi channel optimisation (see Decisions). Next: Aaron makes them in the UI in one sitting under maintenance mode; Claude verifies each with unifi-api.'
 priority: medium
 system:
 - '[[UniFi (UDM Pro)]]'
@@ -36,3 +36,4 @@ These are candidate areas to evaluate, not decided scope.
 ## Decisions
 
 - **2026-12-03 (Aaron):** segmentation, IDS/IPS, region blocking and the UPnP/geo/rate review moved to [Harden home network security](<Harden home network security.md>), which reaches past UniFi (Dockhand, exposed services, account MFA).
+- **2026-12-08, quick fixes from the discovery pass (Aaron: "I'm ok with all of these, but we should also use the built in UDM pro wifi tool to improve connection and signal").** Second DHCP DNS server 1.0.0.1; 2.4 GHz minimum rate 6 Mbps; Enterprise 48 STP priority 4096 (so the core is root, not the Upstairs Flex); console firmware to manual updates (devices keep auto-update); turn on UniFi's channel optimisation (`radio_ai`, off today). The STP change causes a brief reconvergence, so all of it goes under maintenance mode.
