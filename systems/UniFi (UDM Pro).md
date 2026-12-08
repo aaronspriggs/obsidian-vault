@@ -3,7 +3,7 @@ status: active
 category: network
 ip: 192.168.1.1
 url: https://192.168.1.1/login
-last_verified: 2026-12-07
+last_verified: 2026-12-08
 repo: https://github.com/aaronspriggs/spriggs-homelab/tree/main/unifi
 notion_id: 2ff7ae76-22ba-8168-bc6d-da03f129328b
 ---
@@ -96,7 +96,7 @@ Adopted devices from `unifi-api stat/device`, 2026-12-04: 10 including the UDM, 
 
 - **WAN mode:** Failover Only. **WAN2 "Internet 2" = Ting Fiber 2000** (primary since 2026-12-07): port 10 (SFP+ 1), DHCP, untagged, IPv6 disabled, public IPv4 (not CGNAT), ONT Nokia XS-010X-D on the rack. **WAN1 "Internet 1" = CenturyLink** (backup): port 9, GbE, PPPoE on VLAN 201, no CenturyLink router. See [Bring Ting Fiber 2000 online as a second WAN on the UDM Pro](<../projects/Bring Ting Fiber 2000 online as a second WAN on the UDM Pro.md>).
 - **UniFi OS:** 6.0.19 | **Network:** 11.1.61 (re-checked 2026-12-03)
-- **Security features (verified 2026-12-04):** IPS on in Notify mode (`ips_mode: ids`) on LAN, all categories except Online Games. Honeypot at 192.168.1.2 (LAN). Region blocking allows incoming connections from the US only. UPnP off. Ad Blocking off, and clients don't use the gateway for DNS. Teleport removed 2026-12-04. Site Magic is enabled but unused, with no local toggle. UniFi cloud sign-in is on. See [Harden home network security](<../projects/Harden home network security.md>).
+- **Security features (verified 2026-12-04):** IPS on in Notify mode (`ips_mode: ids`) on LAN, all categories except Online Games. Honeypot at 192.168.1.2 (LAN). Region blocking allows incoming connections from the US only. UPnP off. Ad Blocking off, and clients don't use the gateway for DNS. Teleport removed 2026-12-04. Site Magic is enabled but unused, with no local toggle. UniFi cloud sign-in is on. Console backups weekly (local and cloud, keep 10), console SSH off, console firmware and device auto-update daily at 03:00 (verified 2026-12-08; every setting is in the [discovery change note](<../changes/2026-12-08 UniFi settings discovery pass and segmentation cost (read-only, Pillar 0).md>)). See [Harden home network security](<../projects/Harden home network security.md>).
 - **Public IP:** dynamic (changed at least once, found 2026-02-16).
 - **CGNAT:** No on either line (Ting checked 2026-12-07). GeoIP places the Ting block in Mississippi, so services may flag logins as a new location.
 - **DDNS:** Cloudflare, native on the UDM Pro, on Internet 2 (Ting) since 2026-12-07: [vpn.thespriggs.com](http://vpn.thespriggs.com/). API token "UDM Pro DDNS - thespriggs.com", scoped to [thespriggs.com](http://thespriggs.com/) Zone.DNS:Edit only, rolled 2026-12-07; the value is in Aaron's 1Password.
