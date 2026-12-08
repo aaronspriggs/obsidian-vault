@@ -1,7 +1,7 @@
 ---
 type: project
 status: active
-next_step: '2026-12-08: Aaron approved the four quick fixes plus UniFi channel optimisation (see Decisions). Next: Aaron makes them in the UI in one sitting under maintenance mode; Claude verifies each with unifi-api.'
+next_step: '2026-12-08: Aaron approved the four quick fixes plus UniFi channel optimisation (see Decisions). Aaron wants them as a separate step once the other Pillar 0 decisions are made; then he makes them in the UI in one sitting under maintenance mode and Claude verifies each with unifi-api.'
 priority: medium
 system:
 - '[[UniFi (UDM Pro)]]'
