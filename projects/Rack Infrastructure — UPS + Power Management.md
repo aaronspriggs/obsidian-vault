@@ -53,7 +53,7 @@ On a power cut, ride out short blips, and on anything longer shut Big Boi (TrueN
 
 Two lessons came out of it:
 - **Reports → UPS is empty on Big Boi.** It shows no data in secondary mode, and the API's reporting query has never returned UPS points, so neither is a health check. Use the journal or `upsc`.
-- **Nobody saw the alert for 12 days,** because it fired while maintenance mode was on. Kuma or the relay should re-raise a still-active CRITICAL TrueNAS alert when maintenance mode ends. That's a follow-up for the alerting runbook.
+- **Nobody saw the alert for 12 days.** TrueNAS raised it at 22:32 MT, about a minute before maintenance mode went on at 22:33. The relay polls every 5 minutes, so its push was muted. The "Maintenance over" summary only lists alerts that *started during* maintenance, so it skipped this one as well. Follow-up for the alerting runbook: the summary should list every homelab alert still open when maintenance ends, not only those that started during it.
 
 ## Decisions
 
