@@ -7,7 +7,7 @@ system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Home Assistant (integrations and automations)]]'
 - '[[Dockhand]]'
-next_step: '2026-12-08: all Pillar 0 network decisions made; addressing plan drafted in Segment the home network into home, IoT, camera and guest networks, waiting on Aaron''s answers there. Next: the UDM quick fixes in one sitting under maintenance mode.'
+next_step: '2026-12-08: Pillar 0 discovery and decisions done (only the second server stays open, parked until the Big Boi rebuild). Next: the UDM quick-fix sitting (list and UI paths in Get full use out of the UDM Pro), under maintenance mode; IPS to Notify and Block around 2026-12-11 (Harden project); then Pillar 3 can start with the TrueNAS certificate (finding 11).'
 ---
 
 # Design and build the home network architecture
@@ -20,7 +20,7 @@ One deliberate design for the whole home network, built in a planned order inste
 
 Started 2026-12-05 (Aaron: "approach this holistically … orchestrate all of them together as one big project. Ad blocking through pihole or another service should be included here too … make this a full network architecture project"). Aaron agreed the pillars and scope the same day, and the notes listed under them now have `parent` set to this one.
 
-2026-12-08: Ting (Pillar 1) is live and healthy. Pillar 0's discovery pass and segmentation cost are done ([change note](<../changes/2026-12-08 UniFi settings discovery pass and segmentation cost (read-only, Pillar 0).md>)); server layout, naming and Wi-Fi decisions followed (Decisions).
+2026-12-08: Ting (Pillar 1) is live and healthy. Pillar 0's discovery pass and segmentation cost are done ([change note](<../changes/2026-12-08 UniFi settings discovery pass and segmentation cost (read-only, Pillar 0).md>)); server layout, naming and Wi-Fi decisions followed (Decisions), and the addressing plan is in the Pillar 4 note. **Pillar 0 is done** except the second server, which waits for the Big Boi rebuild.
 
 ## Pillars
 
