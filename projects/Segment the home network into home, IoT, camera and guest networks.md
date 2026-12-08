@@ -5,7 +5,7 @@ priority: high
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[Home Assistant (integrations and automations)]]'
-next_step: '2026-12-08: addressing plan drafted (below) for Aaron to review. Waiting on Aaron: the Questions list, then the final SSID names. Build waits for Pillars 2 and 3 per the architecture order.'
+next_step: '2026-12-08: Aaron answered the review questions; plan updated. Open: confirm .60 and .98/.124 (unplug test or the device''s own network screen), Aaron renames the two new G6 Instants in Protect. Build waits for Pillars 2 and 3.'
 parent: '[[Design and build the home network architecture]]'
 ---
 
@@ -27,13 +27,13 @@ VLAN ID matches the third octet, so the number says the network. Home keeps the 
 
 | Network | VLAN | Subnet | Gateway | DHCP pool | Internet | SSID (working name) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Home (rename of "LAN") | 1, untagged | 192.168.1.0/24 | .1 | .6–.254 (unchanged) | Yes | "Ayo Rivah - Home": WPA3, PMF required, 2.4/5/6 GHz |
+| Home (rename of "LAN") | 1, untagged | 192.168.1.0/24 | .1 | .6–.254 (unchanged) | Yes | "Ayo Rivah" (the existing SSID, kept): WPA2/WPA3 transition, 2.4/5/6 GHz |
 | IoT | 20 | 192.168.20.0/24 | .1 | .10–.254 | Yes | "Ayo Rivah - IoT": WPA2 (old devices), 2.4/5 GHz |
 | Cameras | 30 | 192.168.30.0/24 | .1 | .10–.254 | No | None of its own: a second password on the IoT SSID (PPSK) if UniFi allows it there, else a hidden SSID |
 | Guest | 40 | 192.168.40.0/24 | .1 | .10–.254 | Yes, only | "Ayo Rivah - Guest": WPA2/WPA3, client isolation, QR code |
 | WireGuard (exists) | — | 192.168.7.0/24 | .1 | .2–.254 | — | — |
 
-The old "Ayo Rivah" keeps running on Home while devices move, then is switched off (decided 2026-12-08). Four SSIDs at once is the practical ceiling for beacon overhead; three after the old one goes.
+Home keeps the existing "Ayo Rivah" (Aaron, 2026-12-08: "The main device network btw should just be 'Ayo Rivah'. Anything else get's the '- ***' Suffix"). So trusted devices don't rejoin; IoT devices move to "Ayo Rivah - IoT" one by one, and stragglers are found by listing Home's clients with `unifi-api`. Recommended last step: change the "Ayo Rivah" password once IoT is moved, so the ~30 IoT devices (and their vendors' clouds) no longer hold the Home password; the cost is every Home Wi-Fi device rejoining once. Home stays WPA2/WPA3 transition rather than WPA3-only for now: Sonos lists WPA3 for the Era 100 SL but not the One SL ([Sonos](https://support.sonos.com/en-us/article/supported-wifi-modes-and-security-standards-for-sonos-products)), and the Switch 2's WPA3 support isn't known. Three SSIDs in total.
 
 ### Who can reach what (zone policies)
 
@@ -47,21 +47,21 @@ The old "Ayo Rivah" keeps running on Home while devices move, then is switched o
 
 ### Where each device goes
 
-**Home (192.168.1.0/24), unchanged address or DHCP:** Big Boi .248, HA .218, ClaudeCode .156, Plex .116, UniFi gear; phones, watches, iPads, Macs, `mbp-017446`; Apple TV ("Living-Room", wired and Wi-Fi), HomePod ("Kitchen"); Sonos (4 wired, 4 Wi-Fi); Denon "Living-Room-Speaker" and WiiM Mini (AirPlay targets, so with the media devices); PS5, Steam Deck, the ASRock desk PC (seen as `localhost-live`, a Fedora live USB); wall panel `hadashboard` .84; HDHomeRun .106 (Plex records from it and it discovers by broadcast).
+**Home (192.168.1.0/24), unchanged address or DHCP:** Nintendo Switch 2 (likely .178); Big Boi .248, HA .218, ClaudeCode .156, Plex .116, UniFi gear; phones, watches, iPads, Macs, `mbp-017446`; Apple TV ("Living-Room", wired and Wi-Fi), HomePod ("Kitchen"); Sonos (One SL and Era 100 SL: Kitchen and Cheryl's office wired, the living-room soundbar wired with its speakers wireless, the daughter's room Era 100 SL on Wi-Fi, .108); Denon "Living-Room-Speaker" and WiiM Mini (AirPlay targets, so with the media devices); PS5, Steam Deck, the ASRock desk PC (seen as `localhost-live`, a Fedora live USB); wall panel `hadashboard` .84; HDHomeRun .106 (Plex records from it and it discovers by broadcast).
 
-**IoT (VLAN 20), about 30 Wi-Fi devices to rejoin:** Dyson ×2, Nest thermostat and Nest Hello, Google Nest/Home Minis ×2, Google devices .61, .67 (named "iPhone" in UniFi but a Google MAC; uploads about 11 GB a day, so likely a Nest camera) and .213, Amazon .56, Enphase Envoy, Meross garage door (fixed IP .40 today), Govee .51 (Shenzhen Intellirocks is Govee's maker), Dreame vacuum, Flo shutoff, Twinkly ×5, Litter Robot 4, ChargePoint, ESP device .134, Prusa MK4, Levoit humidifier, Withings BPM, ecobee ×2, Rachio, Aura frame, Canon printer, plus the wired Hue Bridge and Lutron hub. Nest cameras go here, not Cameras: they need Google's cloud until [the Protect migration](<Migrate cameras from Nest to UniFi Protect.md>).
+**IoT (VLAN 20), about 30 Wi-Fi devices to rejoin:** Dyson ×2, Nest thermostat and Nest Hello, Google Nest/Home Minis ×2, Google devices .61, .67 (named "iPhone" in UniFi but a Google MAC; uploads about 11 GB a day, so likely a Nest camera) and .213, Amazon .56, Enphase Envoy, Meross garage door (fixed IP .40 today), Govee .51 (Shenzhen Intellirocks is Govee's maker), Dreame vacuum, Flo shutoff, Twinkly ×5, Litter Robot 4, ChargePoint, ESP device .134, Prusa MK4, Levoit humidifier, Withings BPM, ecobee ×2, Rachio, Aura frame, Canon printer (Aaron agreed on the condition that AirPrint keeps working from every phone and Mac; if it doesn't, it moves to Home), Hisense TV in the loft (likely .41), Govee floor lights ×2 (possibly .98 and .124), plus the wired Hue Bridge and Lutron hub. Nest cameras go here, not Cameras: they need Google's cloud until [the Protect migration](<Migrate cameras from Nest to UniFi Protect.md>).
 
-**Cameras (VLAN 30):** the G6 Instants, and every new Protect camera from the migration.
+**Cameras (VLAN 30):** the three G6 Instants (.93, .99, .236; Aaron added two, still on default names, renaming them), and every new Protect camera from the migration.
 
 **HA follow-up when IoT moves:** integrations set up by IP (Hue, Lutron, Envoy, and any others found in HA's config entries) get the new address; reservations follow.
 
-## Questions for Aaron
+## Questions answered (Aaron, 2026-12-08)
 
-1. **Three G6 Instants?** UniFi shows three Wi-Fi clients named `g6-instant` (.93, .99, .236). The vault knows one (.99, MAC 90:41:b2:38:9a:10). Did two more get added, or is something else using that name?
-2. **Unknown clients** (live 2026-12-08, all on Wi-Fi): .41 Wistron NeWeb module, upstairs AP, streams about 0.6 GB a day, UniFi files it with the TVs (a smart TV or Roku-type box?); .60 u-blox module (embedded gear such as an EV charger or appliance); .98 Chongqing Fugui and .124 (no maker listed), both on the front AP and in the same UniFi category; .178, back wall AP, Wi-Fi 6, UniFi files it with the game consoles (a Switch?); .213 Google. Anything unidentified goes to IoT.
-3. **Sonos and WPA3.** The Home SSID is planned WPA3 with PMF required (finding 9). Older Sonos models may not join WPA3-only. The four Wi-Fi Sonos need checking (models in the Sonos app); if any can't, Home stays WPA2/WPA3 transition or they get wired.
-4. **Printer on IoT?** Printing from Macs and phones would cross networks through the mDNS reflector. Usually works; it's on the before-and-after test list.
-5. **SSID base name.** Keep "Ayo Rivah - …", or a new base name while everything is being renamed anyway.
+1. Three G6 Instants: yes, two added; he renames them from the default.
+2. Unknown clients, his best guesses: .41 the Hisense TV in the loft (upstairs AP fits); .60 possibly the ChargePoint, but the ChargePoint is already .129, so more likely something else, such as a car joining Wi-Fi in the garage (it connects on and off); .98 and .124 maybe the two Govee floor lights (Aaron's office and his wife's), though the known Govee .51 fingerprints differently; .178 the Switch 2; .213 one of the Google devices (bedroom speaker, office Nest Hub). Unconfirmed ones go to IoT regardless. To confirm one: unplug it and Claude checks which client drops.
+3. Sonos: One SL and Era 100 SL; see Home above.
+4. Printer on IoT: yes, if AirPrint keeps working from every device.
+5. Names: "Ayo Rivah" for Home, "Ayo Rivah - <role>" for the rest.
 
 ## Decisions
 

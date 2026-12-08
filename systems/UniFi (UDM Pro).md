@@ -8,7 +8,7 @@ repo: https://github.com/aaronspriggs/spriggs-homelab/tree/main/unifi
 notion_id: 2ff7ae76-22ba-8168-bc6d-da03f129328b
 ---
 
-Router/firewall/UniFi controller + Protect (1 camera). Flat 192.168.1.0/24, no VLANs, one SSID. 10 adopted devices (core: USW Enterprise 48 PoE). Read-only API via unifi-api on the ClaudeCode VM; HA uses the UniFi Network integration (non-admin).
+Router/firewall/UniFi controller + Protect (3 cameras). Flat 192.168.1.0/24, no VLANs, one SSID. 10 adopted devices (core: USW Enterprise 48 PoE). Read-only API via unifi-api on the ClaudeCode VM; HA uses the UniFi Network integration (non-admin).
 
 ## Overview
 
@@ -26,7 +26,7 @@ Primary router, firewall, and UniFi network controller. ISPs: Ting Fiber (primar
 
 ## UniFi Protect
 
-Runs on this UDM Pro. One camera as of 2026-10-17: **G6 Instant** (`g6-instant`, MAC 90:41:b2:38:9a:10), on Wi-Fi "Ayo Rivah" (−65 dBm), DHCP 192.168.1.99 with no reservation. That's fine because consumers reach it through Protect, not directly. Consumers: Scrypted, running as an HA app on the HA VM (HomeKit/HKSV; logs in with its own local Protect user), and HA's UniFi Protect integration (API key only, no user); both are being set up in the [Scrypted project](<../projects/Scrypted — UniFi Camera HomeKit Bridge.md>). `claude-readonly` has no Protect access (403).
+Runs on this UDM Pro. Three G6 Instants as of 2026-12-08: Aaron added two more (Wi-Fi, .93 and .236 on DHCP, still on the default name `g6-instant`; he renames them). The first, as of 2026-10-17: **G6 Instant** (`g6-instant`, MAC 90:41:b2:38:9a:10), on Wi-Fi "Ayo Rivah" (−65 dBm), DHCP 192.168.1.99 with no reservation. That's fine because consumers reach it through Protect, not directly. Consumers: Scrypted, running as an HA app on the HA VM (HomeKit/HKSV; logs in with its own local Protect user), and HA's UniFi Protect integration (API key only, no user); both are being set up in the [Scrypted project](<../projects/Scrypted — UniFi Camera HomeKit Bridge.md>). `claude-readonly` has no Protect access (403).
 
 ## Network
 

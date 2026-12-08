@@ -72,6 +72,7 @@ Each pillar becomes its own child note with `parent` set to this one, or reuses 
 - **2026-12-08, the UDM quick fixes wait (Aaron).** They're done in a separate step once the remaining Pillar 0 decisions are made.
 
 - **2026-12-08, Wi-Fi: rename everything now, one consistent scheme (Aaron: "now is the time if we're going to make any changes that we do it and just rip the bandaid").** Each network's SSID says what it is, working names "Ayo Rivah - <role>" (or a new base name; final names later). Accepted cost: every Wi-Fi device rejoins, IoT through each vendor's app. Plan: run the old "Ayo Rivah" alongside the new SSIDs while devices move, then retire it. Rejected: keeping "Ayo Rivah" as the IoT SSID to avoid re-pairing.
+- **2026-12-08, SSID names, refining the rename decision (Aaron):** Home keeps "Ayo Rivah"; every other network is "Ayo Rivah - <role>". Only IoT devices rejoin; the parallel-old-SSID plan is no longer needed. Details in the Pillar 4 note.
 - **2026-12-08, guest network: yes (Aaron).** Internet only; it exists so a shared Home password never puts strangers on the server network.
 - **2026-12-08, Apple TVs, HomePods and Sonos stay on the trusted network; non-Apple smart TVs go to IoT (Aaron agreed; "the 'wife approval factor' here will be very important").** Check her daily flows (AirPlay, HomeKit, Sonos) before and after the move.
 

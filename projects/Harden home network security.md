@@ -46,7 +46,7 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"); Pillar 6 of [Des
     6. Report the `signedby` redaction bug to TrueNAS from Aaron's account, Claude drafting.
     7. Check whether the same bug exposes other secrets.
 
-**Aaron confirms.** MFA: Ubiquiti, Plex, Cloudflare and 1Password confirmed (Aaron, 2026-12-08); still to confirm: every HA user, Dockhand, Kuma. Shodan: Aaron looks up the Ting WAN IP (`https://www.shodan.io/host/<IP>`). Unknown clients (.41 Wistron Neweb, .51 Shenzhen Intelliro, .60 u-blox, .98 Chongqing Fugui, .124, .178, .213 Google, and two `g6-instant` entries at .99 and .236): identified as part of the addressing plan. `mbp-017446` is Aaron's MacBook.
+**Aaron confirms.** MFA: Ubiquiti, Plex, Cloudflare and 1Password confirmed (Aaron, 2026-12-08); still to confirm: every HA user, Dockhand, Kuma. Shodan: Aaron looks up the Ting WAN IP (`https://www.shodan.io/host/<IP>`). Unknown clients (.41 Wistron Neweb, .51 Shenzhen Intelliro, .60 u-blox, .98 Chongqing Fugui, .124, .178, .213 Google, and two `g6-instant` entries at .99 and .236): identified as part of the addressing plan (Aaron's guesses 2026-12-08: .41 loft Hisense TV, .178 Switch 2, .98/.124 Govee floor lights, .213 a Google speaker or Nest Hub; the two extra `g6-instant` are new G6 Instants he added; details in the Pillar 4 note). `mbp-017446` is Aaron's MacBook.
 
 **Who makes fixes.** Claude is read-only on UniFi and can't touch TrueNAS auth or SSH, so UDM and TrueNAS auth fixes are Aaron's steps, verified by Claude. Auth and TLS changes are Tier 3.
 
