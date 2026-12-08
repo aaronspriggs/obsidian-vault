@@ -42,7 +42,7 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"). Split out of [Ge
 - There are no replication tasks and no directory services, and KMIP is off.
 - The two cloud sync tasks go to B2, which has a public CA.
 - Containers and other hosts don't use Big Boi's host trust store.
-So unticking *Add to Trusted Store* affects nothing that runs. The UI keeps serving `truenas-cert` as before. `claude-maint` has no certificate write role, so Aaron does it in the UI and Claude checks `add_to_trusted_store` afterwards. **Plan to finish it (Pillar 3 of the network architecture project):**
+So unticking *Add to Trusted Store* affects nothing that runs. **Done 2026-12-08:** Aaron unticked it and Claude confirmed `add_to_trusted_store: false`. The UI keeps serving `truenas-cert` as before. `claude-maint` has no certificate write role, so Aaron does it in the UI and Claude checks `add_to_trusted_store` afterwards. **Plan to finish it (Pillar 3 of the network architecture project):**
 1. Settle the naming scheme (Pillar 0).
 2. Aaron creates a Cloudflare API token, Zone DNS:Edit on `thespriggs.com` only, and stores it in 1Password.
 3. Add a TrueNAS ACME DNS authenticator, then check the read-only key gets the token back masked. Test masked versus clear without printing it.
