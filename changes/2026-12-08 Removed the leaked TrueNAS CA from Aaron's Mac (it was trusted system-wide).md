@@ -22,6 +22,6 @@ The TrueNAS web UI (`truenas-cert`, signed by `truenas-ca`) now shows a certific
 
 ## Still open
 
-- iPhone: Aaron checks Settings → General → About → Certificate Trust Settings.
+- ~~iPhone~~: checked by Aaron the same day. There's no TrueNAS entry under Settings → General → About → Certificate Trust Settings, so the phone never trusted the CA.
 - Big Boi: stop TrueNAS trusting `truenas-ca` for its own outbound TLS. Tier 3, waiting on Aaron's yes.
 - Retire `truenas-ca` for good in Pillar 3.
