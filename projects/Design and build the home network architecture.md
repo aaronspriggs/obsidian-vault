@@ -20,7 +20,7 @@ One deliberate design for the whole home network, built in a planned order inste
 
 Started 2026-12-05 (Aaron: "approach this holistically … orchestrate all of them together as one big project. Ad blocking through pihole or another service should be included here too … make this a full network architecture project"). Aaron agreed the pillars and scope the same day, and the notes listed under them now have `parent` set to this one.
 
-2026-12-08: Pillar 1 (Ting) is live and healthy on a live check. Pillar 0's UniFi settings discovery pass and the segmentation-cost measurement are done ([change note](<../changes/2026-12-08 UniFi settings discovery pass and segmentation cost (read-only, Pillar 0).md>)). Main results: traffic between clients and Big Boi is small (Big Boi sent 43.6 GB in about 15 days, to every destination), its large flows are internet downloads that already cross the UDM, and the UDM carried 2,055/2,077 Mbps with IPS in Notify. No inter-VLAN figure is published; a test network with iperf3 would measure it. Next: Aaron's decisions below.
+2026-12-08: Ting (Pillar 1) is live and healthy. Pillar 0's discovery pass and segmentation cost are done ([change note](<../changes/2026-12-08 UniFi settings discovery pass and segmentation cost (read-only, Pillar 0).md>)); server layout, naming and Wi-Fi decisions followed (Decisions).
 
 ## Pillars
 
@@ -62,7 +62,7 @@ Each pillar becomes its own child note with `parent` set to this one, or reuses 
 
 ## Decisions
 
-- **2026-12-05, one umbrella project for the network (Aaron).** The hardening, UDM, Pi-hole, proxy, Dockhand HTTPS, Cloudflare Tunnel and Ting work kept touching the same pieces: names, certificates, DNS and addressing. Building them separately would mean redoing work, for example issuing certificates before deciding names, or re-addressing servers after hard-coding IPs into certificates and DNS. Rejected: keeping [Harden home network security](<Harden home network security.md>) as the umbrella, because it is already over the note-size limit and is framed as security fixes rather than design.
+- **2026-12-05, one umbrella project for the network (Aaron).** The separate projects kept touching the same pieces (names, certificates, DNS, addressing), so building them apart would mean redoing work. Rejected: [Harden home network security](<Harden home network security.md>) as the umbrella, being framed as security fixes rather than design.
 
 - **2026-12-05, scope (Aaron: "This sounds good").** Under this project: Ting, Pi-hole, Nginx Proxy Manager, Dockhand HTTPS, Cloudflare Tunnel, [Harden home network security](<Harden home network security.md>) and the UDM full-use project. The Seerr external-access project is linked, not a child, because most of it is the Discord and request work. Aaron added the UniFi settings discovery as an early stage, because "that may inform how we do some other steps".
 - **2026-12-05, DNS runs on the second rack server (Aaron).** Rejected: a dedicated Pi, which the Pi-hole note had suggested. Rejected earlier: Big Boi, because every TrueNAS reboot would take DNS down for the whole house. The cost is that Pillar 2 waits for the Big Boi rebuild.
