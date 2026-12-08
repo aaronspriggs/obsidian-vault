@@ -4,7 +4,7 @@ status: active
 priority: high
 system:
 - '[[UniFi (UDM Pro)]]'
-next_step: '2026-12-07: cutover done and verified (2,055/2,077 Mbps). Left: Aaron tests WireGuard from his phone off Wi-Fi when convenient; then the project waits on step 12, cleanup after Aaron cancels CenturyLink.'
+next_step: '2026-12-08: Ting healthy. Aaron cancels CenturyLink at the end of December 2026 (it renews on the 1st); then step 12 cleanup. Still open: WireGuard test from his phone off Wi-Fi.'
 parent: '[[Design and build the home network architecture]]'
 ---
 
@@ -91,6 +91,7 @@ Not documented anywhere I could read (two of Ting's 2 Gig help pages return 404)
 - 2026-11-12 (Aaron, corrects 2026-11-11): in the planned 30U floor rack the Ting ONT sits on the U24 hub shelf, powered from a PDU Pro on the UPS, so the Ting line stays up on battery. The CenturyLink ONT is outdoors in a box and stays there, so CenturyLink drops on a power cut. See the layout in [Rebuild Big Boi into a new case with an HDD pool for bulk media](<Rebuild Big Boi into a new case with an HDD pool for bulk media.md>). Until that rack exists, step 2 still applies.
 - 2026-12-07 (Aaron): no alert for a WAN fail-back to CenturyLink for now. A silent failover would go unnoticed until someone looks at UniFi; revisit if it happens or when CenturyLink is cancelled.
 - 2026-12-07 (Aaron): cut over to Ting without the step 8 policy-route test; tested speed from the desk PC after cutover instead.
+- 2026-12-08 (Aaron): run both lines through December and cancel CenturyLink at the end of the month, before the 1st renewal.
 - 2026-11-09: Claude's UniFi account is read-only, so Aaron makes every UDM change in the UI and Claude verifies each one with `unifi-api`.
 
 ## Open questions

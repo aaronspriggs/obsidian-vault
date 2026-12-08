@@ -7,7 +7,7 @@ system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Home Assistant (integrations and automations)]]'
 - '[[Dockhand]]'
-next_step: '2026-12-08: decided server layout C and flat <service>.thespriggs.com names (Decisions). Next: Claude drafts the addressing plan (VLAN list, subnets, which devices go where, SSID or PPSK) for Aaron; then the UDM quick fixes in one sitting under maintenance mode.'
+next_step: '2026-12-08: layout C, flat names, Wi-Fi rename and device placement decided. Waiting on Aaron: guest network yes or no (Open questions). Next: Claude drafts the addressing plan with a full client inventory (unknown clients identified there); then the UDM quick fixes in one sitting.'
 ---
 
 # Design and build the home network architecture
@@ -71,8 +71,12 @@ Each pillar becomes its own child note with `parent` set to this one, or reuses 
 - **2026-12-08, internal names are flat `<service>.thespriggs.com` (Aaron's preference over `*.home.thespriggs.com`, which he found long).** For example `plex.thespriggs.com`, `truenas.thespriggs.com`. They resolve only on local DNS (and over WireGuard), never in public Cloudflare DNS. Rule: a name is either internal or public, never both. Trade-offs accepted: a wildcard `*.thespriggs.com` certificate would also be valid for public names such as a future Seerr, and per-name certificates would put internal hostnames in Certificate Transparency logs; Pillar 3 picks between them. The `localdomain` DHCP domain changes with this.
 - **2026-12-08, the UDM quick fixes wait (Aaron).** They're done in a separate step once the remaining Pillar 0 decisions are made.
 
+- **2026-12-08, Wi-Fi: rename everything now, one consistent scheme (Aaron: "now is the time if we're going to make any changes that we do it and just rip the bandaid").** Each network's SSID says what it is, working names "Ayo Rivah - <role>" (or a new base name; final names later). Accepted cost: every Wi-Fi device rejoins, IoT through each vendor's app. Plan: run the old "Ayo Rivah" alongside the new SSIDs while devices move, then retire it. Rejected: keeping "Ayo Rivah" as the IoT SSID to avoid re-pairing.
+- **2026-12-08, Apple TVs, HomePods and Sonos stay on the trusted network; non-Apple smart TVs go to IoT (Aaron agreed; "the 'wife approval factor' here will be very important").** Check her daily flows (AirPlay, HomeKit, Sonos) before and after the move.
+
 ## Open questions
 
 - Server layout and naming: decided 2026-12-08 (see Decisions; the options considered are in the [discovery change note](<../changes/2026-12-08 UniFi settings discovery pass and segmentation cost (read-only, Pillar 0).md>) and git history).
+- **Guest network?** Aaron is torn; his wife asked why, since guests are trusted. The real use is Marketplace buyers who need Wi-Fi for Venmo. Under layout C the trusted Wi-Fi is the server network, so a shared trusted password puts strangers next to Big Boi.
 - The second server's OS, and what else moves to it.
 - For Pillar 3: native TLS per app, one proxy, or Dockhand first?
