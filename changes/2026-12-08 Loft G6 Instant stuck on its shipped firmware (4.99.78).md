@@ -20,3 +20,7 @@ Firmware 5.6.25 for platform sav539g (G6 Instant/Turret/Bullet), from Ubiquiti's
 ## Next
 
 Claude can't push it (`claude-readonly` gets 403 from Protect). Aaron's steps, least disruptive first: restart the Protect app and retry; upload the .bin by hand in Protect; last resort, unadopt, factory reset and re-adopt, which may give Loft a new Protect ID and so new HA entities, a missing `homelab_watch` label, a broken offline alert and a broken Scrypted device to fix afterwards. A flash or reset takes Loft offline; `alert2.homelab_uvc_g6_instant_a89c6c2265e8_offline` fires after 5 minutes unavailable.
+
+## Update 2026-12-09
+
+Aaron restarted the Protect application (console settings → Control Plane → Applications) and updated Protect, then retried. Read live at about 00:20 UTC with `unifi-api /api/system`: Loft flashed and rebooted at 00:13:57 UTC and now runs `5.5.31.66558b0.261001.1419`, still `updatePending` to 5.6.25. So the camera went from its shipped 4.99.78 to an intermediate 5.5.31, and a second update to 5.6.25 is still needed. Its offline alert didn't fire. The Protect version isn't readable with `claude-readonly`.
