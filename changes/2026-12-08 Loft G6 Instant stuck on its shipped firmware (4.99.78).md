@@ -1,6 +1,6 @@
 ---
 date: 2026-12-08
-type: research
+type: fix
 system:
 - '[[UniFi (UDM Pro)]]'
 ---
@@ -24,3 +24,7 @@ Claude can't push it (`claude-readonly` gets 403 from Protect). Aaron's steps, l
 ## Update 2026-12-09
 
 Aaron restarted the Protect application (console settings → Control Plane → Applications) and updated Protect, then retried. Read live at about 00:20 UTC with `unifi-api /api/system`: Loft flashed and rebooted at 00:13:57 UTC and now runs `5.5.31.66558b0.261001.1419`, still `updatePending` to 5.6.25. So the camera went from its shipped 4.99.78 to an intermediate 5.5.31, and a second update to 5.6.25 is still needed. Its offline alert didn't fire. The Protect version isn't readable with `claude-readonly`.
+
+Aaron pressed Update again. Verified live at about 00:30 UTC: Loft rebooted at 00:22:48 UTC onto `UVC.SAV539g.v5.6.25.67.e213b15.261116.1110`, `upToDate`, the same build as the other two cameras. Its offline alert didn't fire.
+
+**Fix, for the next camera that won't leave its shipped firmware:** restart the Protect application, update Protect, then press Update on the camera. It may take two hops (here 4.99.78 → 5.5.31 → 5.6.25); check after each with `unifi-api /api/system` (`devices.protect`).
