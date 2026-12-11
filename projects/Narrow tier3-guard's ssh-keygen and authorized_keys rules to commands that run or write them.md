@@ -12,7 +12,7 @@ Follow-up from the [setup review](<Review and tune the Claude Code setup on the 
 
 ## Goal
 
-Stop tier3-guard holding commands that only mention `ssh-keygen` or the SSH authorized-keys file. Four false holds on 2026-11-15: the `keygenChangesKeys` rule matches `ssh-keygen` anywhere in a command (a `cat` of a change note, a heredoc editing a project note), and the rule on the authorized-keys file does the same (a read-only check, a heredoc editing a project note). Three more on 2026-11-30: a read-only `stat` of the file, a heredoc editing vault notes whose text names it, and a `cat` of this note, whose own filename names both. Add those three to the tests too. Three more on 2026-12-04: a read of the Plex VM's file (code dc09), a heredoc appending to this note (374c), and the vault writes recording the Plex VM SSH fix (b3f1).
+Stop tier3-guard holding commands that only mention `ssh-keygen` or the SSH authorized-keys file. Four false holds on 2026-11-15: the `keygenChangesKeys` rule matches `ssh-keygen` anywhere in a command (a `cat` of a change note, a heredoc editing a project note), and the rule on the authorized-keys file does the same (a read-only check, a heredoc editing a project note). Three more on 2026-11-30: a read-only `stat` of the file, a heredoc editing vault notes whose text names it, and a `cat` of this note, whose own filename names both. Add those three to the tests too. Three more on 2026-12-04: a read of the Plex VM's file (code dc09), a heredoc appending to this note (374c), and the vault writes recording the Plex VM SSH fix (b3f1). One more on 2026-12-11: a heredoc writing a decision into the hardening project note that names the file (1c17).
 
 ## Plan
 
