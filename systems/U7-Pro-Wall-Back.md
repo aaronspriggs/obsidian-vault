@@ -2,11 +2,11 @@
 status: active
 category: network
 ip: 192.168.1.230
-last_verified: 2026-09-28
+last_verified: 2026-12-11
 notion_id: 3087ae76-22ba-8104-871d-c7d4318ba2c2
 ---
 
-WiFi access point (wall-mounted, back). Uplinked to USW Pro Max Port 16 via 2.5 GbE.
+WiFi access point (wall-mounted, back). Uplinked to [USW Enterprise 48 PoE](<USW Enterprise 48 PoE.md>) port 32 via 2.5 GbE (since the 30U cutover, 2026-11-23).
 
 ## Overview
 
@@ -14,10 +14,10 @@ Wall-mounted WiFi 7 access point, back of home.
 
 ## Hardware
 
-- **Model:** UniFi U7 Pro Wall
+- **Model:** UniFi U7 Pro Wall (UniFi model code U7PIW)
 - **IP Address:** 192.168.1.230
-- **Uplink:** 2.5 GbE to USW Pro Max 16 PoE — Port 16
-- **Firmware:** 8.7.11.19419. IP by DHCP (controller-managed). PoE 9.3 W from the switch.
+- **Uplink:** 2.5 GbE to USW Enterprise 48 PoE, port 32 (verified via UniFi API 2026-12-11)
+- **Firmware:** 8.8.16.20189 (2026-12-11). IP by DHCP (controller-managed). PoE 9.2 W from the switch (2026-12-11).
 
 ## Radio Configuration (verified via UniFi API 2026-09-28)
 

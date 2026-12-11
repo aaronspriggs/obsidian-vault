@@ -17,7 +17,7 @@ WiFi 7 access point serving wireless clients.
 - **Model:** UniFi U7 Pro
 - **IP Address:** 192.168.1.219
 - **Uplink:** 2.5 GbE to USW Flex 2.5G 8 PoE — Port 3
-- **Firmware:** 8.7.11.19419. IP by DHCP (controller-managed).
+- **Firmware:** 8.8.16.20189 (verified via UniFi API 2026-12-11). IP by DHCP (controller-managed).
 
 ## Radio Configuration (verified via UniFi API 2026-09-28)
 

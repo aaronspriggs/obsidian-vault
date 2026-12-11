@@ -79,9 +79,9 @@ Adopted devices from `unifi-api stat/device`, 2026-12-04: 10 including the UDM, 
 | USW Flex | 192.168.1.135 | Switch on Enterprise 48 port 42, online again by 2026-12-04 (was the offline spare kept for home theatre wiring) | 7.6.11 |
 | USP PDU Pro | 192.168.1.128 | Rack PDU | 7.2.123 |
 | UPS 2U | 192.168.1.12 | Rack UPS (NUT server for Big Boi) | 1.6.9 |
-| U7 Pro - Upstairs | 192.168.1.219 | Access point | 8.8.14 |
-| U7-Pro-Wall-Front | 192.168.1.39 | Access point | 8.8.14 |
-| U7-Pro-Wall-Back | 192.168.1.230 | Access point | 8.8.14 |
+| U7 Pro - Upstairs | 192.168.1.219 | Access point | 8.8.16 |
+| U7-Pro-Wall-Front | 192.168.1.39 | Access point | 8.8.16 |
+| U7-Pro-Wall-Back | 192.168.1.230 | Access point | 8.8.16 |
 
 ## Port Forwarding
 
