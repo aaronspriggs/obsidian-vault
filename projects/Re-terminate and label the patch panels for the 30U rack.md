@@ -33,7 +33,7 @@ Existing runs (14), all home-run to the basement utility room:
 | Basement | 1 | Future ceiling-mount AP, a U7 Pro (not installed) |
 | 2nd floor | 1 | Upstairs utility room USW Flex 2.5G 8 PoE; all other 2nd-floor runs come off that switch |
 
-Planned runs: front hallway UniFi Siren (PoE, near the doorbell); front hallway indoor chime (maybe); outside entry G6 Entry doorbell (PoE+, 16 W, copper); basement guest room (desk or TV spot); basement gym/flex room; a basement Presence Pro; outside backyard camera; outside front camera (current Driveway Nest spot); outside side-of-house gate and walkway camera.
+Planned runs: front hallway UniFi Siren (PoE, near the doorbell); front hallway indoor chime (UACC-Chime-PoE next to the siren, Aaron 2026-12-11); outside entry G6 Entry doorbell (PoE+, 16 W, copper); basement guest room (desk or TV spot); basement gym/flex room; a basement Presence Pro; outside backyard camera; outside front camera (current Driveway Nest spot); outside side-of-house gate and walkway camera.
 
 ## Plan v12 (agreed 2026-11-15)
 
