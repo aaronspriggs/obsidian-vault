@@ -6,19 +6,20 @@ last_verified: 2026-12-11
 notion_id: 3087ae76-22ba-81d5-bf99-fcd0188eb136
 ---
 
-WiFi access point (wall-mounted, front). Uplinked to [USW Enterprise 48 PoE](<USW Enterprise 48 PoE.md>) port 30 via 2.5 GbE (since the 30U cutover, 2026-11-23).
+WiFi access point in Aaron's office, on a single-gang low-voltage box since 2026-12-11. Uplinked to [USW Enterprise 48 PoE](<USW Enterprise 48 PoE.md>) port 30 via 2.5 GbE (since the 30U cutover, 2026-11-23).
 
 ## Overview
 
-Wall-mounted WiFi 7 access point, front of home.
+WiFi 7 access point for the front of the main floor, wall-mounted in Aaron's office.
 
 ## Hardware
 
 - **Model:** UniFi U7 Pro Wall (UniFi model code U7PIW)
-- **Mounting:** the stock aluminium bracket screws straight onto a US single-gang box with the two included 6-32 screws (method C in the [installation guide](https://dl.ui.com/qig/u7-pro-wall/#C)); no adapter needed. Methods A and B are wall anchors and screws.
+- **Mounting (2026-12-11):** a vertical new-work low-voltage bracket, open through. The AP hangs on the U7 Pro Wall Table Stand's plastic insert, which Aaron drilled for the box's 6-32 screws and a cable hole, because the stock aluminium bracket had been thrown out. The stock bracket would screw straight onto the box with its two included 6-32 screws (method C in the [installation guide](https://dl.ui.com/qig/u7-pro-wall/#C)). If the insert fails, the printed replacement is in the repo ([project](<../projects/Design and print a single-gang bracket for the U7 Pro Wall.md>)).
+- **Cabling:** the only run in that box, Enterprise 48 port 30 (patch B15). Re-terminated at the wall end on 2026-12-11; the box's other three runs were pulled out for reuse elsewhere (Aaron).
 - **IP Address:** 192.168.1.39
 - **Uplink:** 2.5 GbE to USW Enterprise 48 PoE, port 30 (verified via UniFi API 2026-12-11)
-- **Firmware:** 8.8.16.20189 (2026-12-11). IP by DHCP (controller-managed). PoE 8.8 W from the switch (2026-12-11).
+- **Firmware:** 8.8.16.20189 (2026-12-11). IP by DHCP (controller-managed). PoE 8.6 W from the switch (2026-12-11, after remounting).
 
 ## Radio Configuration (verified via UniFi API 2026-09-28)
 
@@ -27,7 +28,7 @@ Wall-mounted WiFi 7 access point, front of home.
 
 ## Physical Location
 
-First floor, front of house — home office.
+First floor, front of house, Aaron's office: on the wall box (the office's other run, on the opposite wall, feeds the desk USW Flex 2.5G 5).
 
 ## Open work
 

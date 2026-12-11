@@ -25,7 +25,7 @@ Existing runs (14), all home-run to the basement utility room:
 
 | Room | Runs | In use |
 | --- | --- | --- |
-| Aaron's office | 5 now (4 on one wall, 1 on the other); 3 stay (desk Flex, Front AP, one spare), two cables get re-pulled elsewhere | Single run feeds the USW Flex 2.5G 5 under the desk. Of the 4, one feeds the U7-Pro-Wall-Front AP; 3 dark (old desk position) |
+| Aaron's office | 2 since 2026-12-11 (Aaron): one on each wall | One run feeds the USW Flex 2.5G 5 under the desk (B20). The wall box carries only the U7-Pro-Wall-Front AP run (B15); its other three runs were pulled out for reuse elsewhere, destinations not set |
 | Living room | 2 | TV area (PS5 now; will feed the spare USW Flex for PS5, Switch 2, Apple TV, maybe the Denon); wall-mounted Raspberry Pi panel |
 | Kitchen | 3 (above cabinets) | 2 for the Sonos pair; 1 dark, becoming the main-floor Presence Pro |
 | Bar alcove | 1 | U7-Pro-Wall-Back AP |
@@ -47,7 +47,7 @@ Rules (networking practice): panel, switch, panel. Panel A (U30) sits over the s
 | --- | --- | --- | --- |
 | A1–A7 | Security: cam front, cam backyard, cam side gate, doorbell, siren, chime, Ring keypad | B1–B5 | Rack gear (green): Hue, Lutron, HDHomeRun, Sonos Amp, Denon |
 | A8 | Spare (security) | B6 | Spare (rack) |
-| A9–A14 | Endpoints: wall Pi, Kitchen Sonos 1–2, basement guest, gym, office spare (dark) | B7–B12 | Free |
+| A9–A14 | Endpoints: wall Pi, Kitchen Sonos 1–2, basement guest, gym; A14 was the office spare, dropped 2026-12-11 | B7–B12 | Free |
 | A15–A16 | Spare (endpoints) | B13–B14 | UPS, PDU Pro mgmt (red) |
 | A17–A18 | Presence Pro: main floor (the old Kitchen 3 run), basement (to pull); 2nd floor's is on the Upstairs Flex | B15–B17 | APs: Front, Back, Basement |
 | A19 | Spare (sensor) | B18 | Spare (AP) |
@@ -71,7 +71,7 @@ Rules (networking practice): panel, switch, panel. Panel A (U30) sits over the s
 - **2026-11-15 (Aaron): cord colours** orange, red, green, blue as above, replacing the first scheme (black infrastructure, white APs). From v11 all networking is red and sits at the right end of panel B; from v12 UPS and PDU management are red too, since they are UniFi networking gear, and rack gear starts at B1.
 - **2026-11-15 (Aaron): security on A1–A8.** v9 had moved it to panel B to make room on A; v11 moved it back.
 - **2026-11-15 (Aaron): the Upstairs Flex gets the 210 W adapter** from the Basement Flex, so its switch port carries data only. Cost: upstairs Wi-Fi is off the UPS.
-- **2026-11-15 (Aaron): office runs go from 5 to 3,** and the other two cables come out for pulls elsewhere (destinations not set).
+- **2026-12-11 (Aaron): office runs go to 2,** the desk Flex and the Front AP. This replaces the 2026-11-15 plan of 3 with a spare (A14). The three other runs in the AP's wall box were pulled out for reuse elsewhere, destinations not set. Enterprise port 27 (A14) had no link when checked 2026-12-11.
 - **2026-11-15 (Aaron): a hardwired Presence Pro on each floor.** Main floor on the old Kitchen 3 run and the basement one home-run to panel A; the 2nd floor's plugs into the Upstairs Flex.
 - **2026-11-15 (Aaron): no basement entertainment run for now.** He first chose one run feeding a PoE-powered switch, since most AV gear goes in the rack; then dropped it because the basement won't be finished for years.
 - **2026-11-15 (Aaron):** the hallway "doorbell speaker" run is for an indoor chime. The basement ceiling AP is a U7 Pro on 2.5 GbE PoE+ like the other three ([21 W max](https://techspecs.ui.com/unifi/wifi/u7-pro)).
@@ -86,5 +86,5 @@ Rules (networking practice): panel, switch, panel. Panel A (U30) sits over the s
 - The Upstairs Flex draws 17 W of PoE (Class 4) from port 38 (15.4 W on a second read the same day). **It is making the U7 Pro - Upstairs reboot (Claude, 2026-11-23):** on PoE input from the Enterprise 48 (802.3at only, Class 4) the Flex has 16 W total and 12 W effective left for its own PoE ports (`total_max_power`, `total_max_effective_power` in `unifi-api stat/device`), and a U7 Pro can draw up to 21 W. The AP's uptime reset about ten times between the cutover (22:25 MST on 2026-11-22) and 07:12 on 2026-11-23, about a minute offline each time, and Aaron got UniFi's over-budget notice for it. Before the move the Flex took PoE++ from the Pro Max 16 and had room. Its power table shows 210 W available on the DC adapter. Fix: plug in the 210 W adapter, as v12 planned. **Done as a stopgap 2026-11-23 (Aaron):** the adapter is plugged in on an extension cord to an existing outlet; the Flex switched without rebooting and Enterprise port 38 now supplies 0 W (checked by Claude). Still open: a permanent outlet in the upstairs utility room (none exists near the air handler; NEC 210.63 calls for one within 25 ft) or a 2.5 GbE PoE++ injector in the rack, which would keep upstairs on the UPS (Claude's suggestion; Aaron hasn't chosen). Port 38 stays on PoE auto, so the Flex falls back to PoE+ if the adapter loses power. v12 has it on its own 210 W adapter with the port carrying data only.
 - Ring keypad, port 13 (A7): no link, 0.5 W of PoE (Class 3). It was the same on the Pro Max before the move (port 4: down, 0.63 W), so the move didn't cause it.
 - Not on the switch yet: Sonos Amp (B4, port 8) and Denon (B5, port 10).
-- Redraw the doc artifact to rack v17.
+- Redraw the doc artifact to rack v17, and drop the office spare from A14 in the generators (`rack-panels.py`, `rack-patching.py`, `rack-docwidget.py`) at the same time.
 - **STP (Claude, 2026-11-23):** the Enterprise 48 runs at the default priority 32768, while the Upstairs Flex has 8192 (set earlier, value as in Sonos's UniFi guide) and the retired Pro Max 16 had 4096. So the core switch is no longer the lowest-priority bridge, and the edge switch upstairs is. The switches also report different root bridges. Fix: set the Enterprise 48 to 4096 in UniFi (Devices → the switch → Settings → STP priority), which makes it root as the Pro Max was. Claude has no UniFi write route. Upstairs Flex port 1 (Cheryl's Office Sonos) is still `discarding`; the Sonos Wi-Fi fix from [the STP change note](<../changes/2026-11-19 Traced the Upstairs Flex STP port-block alert to Cheryl's Office Sonos.md>) is still pending.
