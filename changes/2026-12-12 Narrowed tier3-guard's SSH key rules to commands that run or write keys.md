@@ -39,7 +39,7 @@ As with every guard change, Aaron ran the commit, the push, the `install -m 644`
 
 ## Verify / roll back
 
-Verified 2026-12-12: `origin/main` is at 23c460d, and `make check` shows no drift. A live check, such as `stat ~/.ssh/authorized_keys` running without a hold, needs a session started after the deploy. The session that wrote this note still runs the old copy, which held these vault edits as 1918 (approved by Aaron).
+Verified 2026-12-12: `origin/main` is at 23c460d, and `make check` shows no drift. A live check, such as `stat ~/.ssh/authorized_keys` running without a hold, needs a session started after the deploy. The session that wrote this note still runs the old copy, which held these vault edits twice. Aaron approved both. 1918 ran a script that failed before it wrote anything, and 83d1 wrote the notes.
 
 Not caught, accepted: `bash -c '…'` and similar wrappers, and a key path held in a variable and written later. The old guard didn't catch those either.
 
