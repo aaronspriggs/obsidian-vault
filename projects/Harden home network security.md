@@ -2,7 +2,7 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-11: IPS is in Notify and Block. Finding 11''s certificate waits for Pillar 2 (local DNS); open there: per-name vs wildcard. Claude can do now: finding 11 steps 6-7 (draft the TrueNAS bug report; check what else the read-only key can read). Optional: turn off Wi-Fi on the three wired Sonos (STP loop, 2026-11-19 change). Aaron: MFA on HA users, Dockhand and Kuma; the Shodan lookup; the unknown clients go into the addressing plan.'
+next_step: '2026-12-11: IPS is in Notify and Block. Finding 11''s certificate waits for Pillar 2 (local DNS); open there: per-name vs wildcard. Aaron: submit the TrueNAS security report (draft in the 2026-12-11 change note) at security.truenas.com. Optional: turn off Wi-Fi on the three wired Sonos (STP loop, 2026-11-19 change). Aaron: MFA on HA users, Dockhand and Kuma; the Shodan lookup; the unknown clients go into the addressing plan.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
@@ -43,8 +43,8 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"); Pillar 6 of [Des
     3. TrueNAS ACME DNS authenticator; check the read-only key gets the token back masked, without printing it.
     4. ACME certificate for the TrueNAS name, UI switched to it (Tier 3).
     5. Delete `truenas-cert` and `truenas-ca` (Tier 3).
-    6. Report the `signedby` redaction bug to TrueNAS from Aaron's account, Claude drafting.
-    7. Check whether the same bug exposes other secrets.
+    6. Report the bug to TrueNAS from Aaron's account, at the private portal https://security.truenas.com/ (not public issues). Claude's draft is in the [2026-12-11 change note](<../changes/2026-12-11 TrueNAS read-only role also reads SSH host private keys (finding 11 steps 6-7).md>); Aaron submits it.
+    7. Done 2026-12-11 (same change note). `ssh.config` also gives the read-only role the SSH host private keys; they never reached a transcript, so no rotation is needed. Everything else tested is masked. `truenas-api` now redacts private keys before printing.
 
 **Aaron confirms.** MFA: Ubiquiti, Plex, Cloudflare and 1Password confirmed (Aaron, 2026-12-08); still to confirm: every HA user, Dockhand, Kuma. Shodan: Aaron looks up the Ting WAN IP (`https://www.shodan.io/host/<IP>`). Unknown clients (.41 Wistron Neweb, .51 Shenzhen Intelliro, .60 u-blox, .98 Chongqing Fugui, .124, .178, .213 Google, and two `g6-instant` entries at .99 and .236): identified as part of the addressing plan (Aaron's guesses 2026-12-08: .41 loft Hisense TV, .60 the Rivian, .178 Switch 2, .98/.124 still unknown (not Aaron's office Govee, which is .51), .213 a Google speaker or Nest Hub; the two extra `g6-instant` are new G6 Instants he added; details in the Pillar 4 note). `mbp-017446` is Aaron's work MacBook, employer-managed with Cisco Umbrella DNS (Aaron, 2026-12-11); his personal Mac is `Aarons-MacBook-Pro`.
 
