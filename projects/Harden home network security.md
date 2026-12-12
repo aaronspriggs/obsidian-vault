@@ -2,7 +2,7 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-11: IPS is in Notify and Block. Next: the UDM quick-fix sitting (in Get full use out of the UDM Pro); finish finding 11 in Pillar 3. Aaron: MFA on HA users, Dockhand and Kuma; the Shodan lookup; the unknown clients go into the addressing plan.'
+next_step: '2026-12-11: IPS is in Notify and Block. Next: finish finding 11 in Pillar 3 (Aaron creates the Cloudflare DNS-01 token). Optional: turn off Wi-Fi on the three wired Sonos (STP loop, 2026-11-19 change). Aaron: MFA on HA users, Dockhand and Kuma; the Shodan lookup; the unknown clients go into the addressing plan.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'

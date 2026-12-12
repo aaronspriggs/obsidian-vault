@@ -19,7 +19,7 @@ UniFi USW Enterprise 48 PoE (model code US648P), bought 2026-11-15 ($851) so eve
 ## Config (2026-11-23)
 
 - Firmware 7.6.11.17272, no update pending.
-- **STP:** RSTP, priority 32768 (the default). The retired Pro Max 16 had 4096 and the Upstairs Flex has 8192, so this core switch no longer has the lowest priority. See Open work in the patch panel project.
+- **STP:** RSTP, priority 4096 since 2026-12-11 (was the default 32768), so this core switch is the root bridge; the Upstairs Flex has 8192 ([change](<../changes/2026-12-11 UDM quick fixes - second DHCP DNS, 2.4 GHz minimum rate, Enterprise 48 as STP root, Channel AI.md>)).
 - Port use is in [the patch panel project](<../projects/Re-terminate and label the patch panels for the 30U rack.md>) (map v12). Port names aren't set in UniFi yet.
 - Temperature 143.6 °F (62 °C) on the first read after the cutover, with 42 W of PoE out. The rack-heat question (top venting or a roof fan) is open in [the rack project](<../projects/Move the homelab into the 30U floor rack.md>); HA's history of `sensor.usw_enterprise_48_poe_temperature` is the data for it.
 
