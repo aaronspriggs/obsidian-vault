@@ -1,25 +1,24 @@
 ---
 type: task
-status: backlog
+status: done
 priority: low
 system:
 - '[[ClaudeCode (VM)]]'
 - '[[Claude Code (Remote Control service)]]'
 parent: '[[Build a Tier 3 guard mod for Claude Code]]'
+completed: 2026-12-12
 ---
 
-Follow-up from the [setup review](<Review and tune the Claude Code setup on the ClaudeCode VM.md>), closed out on 2026-11-15.
+## Outcome
 
-## Goal
-
-Stop tier3-guard holding commands that only mention `ssh-keygen` or the SSH authorized-keys file. Four false holds on 2026-11-15: the `keygenChangesKeys` rule matches `ssh-keygen` anywhere in a command (a `cat` of a change note, a heredoc editing a project note), and the rule on the authorized-keys file does the same (a read-only check, a heredoc editing a project note). Three more on 2026-11-30: a read-only `stat` of the file, a heredoc editing vault notes whose text names it, and a `cat` of this note, whose own filename names both. Add those three to the tests too. Three more on 2026-12-04: a read of the Plex VM's file (code dc09), a heredoc appending to this note (374c), and the vault writes recording the Plex VM SSH fix (b3f1). One more on 2026-12-11: a heredoc writing a decision into the hardening project note that names the file (1c17).
-
-## Plan
-
-1. Match both only where a simple command starts with `ssh-keygen`, or names the authorized-keys file as the target of a write (the same shape step 3 of the review gave the guarded-path rule).
-2. Add the four false holds and the true cases to the guard's tests, and replay the recorded Bash commands as in step 3.
-3. Claude writes and tests it in the repo; Aaron commits, pushes and deploys with one SSH line (guard changes go through his hands).
+Done 2026-12-12 ([commit 23c460d](https://github.com/aaronspriggs/spriggs-homelab/commit/23c460d5e24024b0ab1a04dac22e2a94a8163464)). Follow-up from the [setup review](<Review and tune the Claude Code setup on the ClaudeCode VM.md>). `ssh-keygen` and `ssh-copy-id` are held only where a command runs them. `authorized_keys` is held only where a command writes it. Eleven false holds were logged between 2026-11-15 and 2026-12-11: a `cat`, `stat` or `grep` that named the program or file, heredocs writing vault notes, and this note's own filename. All eleven now pass, and the true cases are still held. Details, the transcript replay and accepted gaps are in [the change note](<../changes/2026-12-12 Narrowed tier3-guard's SSH key rules to commands that run or write keys.md>).
 
 ## Decisions
 
 - **2026-11-15: bundle with the next guard change, not a deploy of its own.** A false hold costs one retry, and each guard deploy is a Tier 3 step for Aaron. The natural partner is [Let tier3-guard skip deletes of items Claude created in the same session](<Let tier3-guard skip deletes of items Claude created in the same session.md>). Aaron can ask for it sooner.
+- **2026-12-11 (Aaron): ship it now, on its own.** After the 1c17 false hold he asked for the fix ahead of the bundle. The delete-skip change is still in the backlog.
+- **2026-12-12: a command start includes shell keywords and `xargs`/`timeout`, but not a bare `(`.** Without the keywords, `for h in …; do ssh-keygen -R $h; done` would have passed, and the old guard held it. A bare `(` matched prose like "(ssh-keygen)", so it counts only right after a real start.
+
+## Links
+
+![[Changes.base#For this project]]
