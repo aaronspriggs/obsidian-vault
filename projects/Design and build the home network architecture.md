@@ -35,7 +35,7 @@ Each pillar becomes its own child note with `parent` set to this one, or reuses 
 1. **WAN and edge.** Ting Fiber as primary with CenturyLink as failover, an alert for silent fail-back, DDNS, the WireGuard endpoint and port forwards on the right WAN. Existing: [Bring Ting Fiber 2000 online as a second WAN on the UDM Pro](<Bring Ting Fiber 2000 online as a second WAN on the UDM Pro.md>) (install 2026-12-07, fixed date).
 2. **DNS and ad blocking.** UDM native Ad Blocking vs Pi-hole (or AdGuard Home), DHCP DNS handout, and local split-horizon records for the internal names. Local records mean no LAN IPs in public Cloudflare DNS. Existing: [Set up Pi-hole for local DNS and ad-blocking](<Set up Pi-hole for local DNS and ad-blocking.md>).
    - To check, not yet known: encrypted-DNS clients (iCloud Private Relay, browser secure DNS) bypass both filtering and local records.
-   - Also to check: whether the UDM's port-53 interception makes UDM local records visible to clients still set to 1.1.1.1.
+   - Checked 2026-12-11: the UDM does not intercept port 53. `dig @1.1.1.1 id.server CH TXT` answers `den01` (Cloudflare Denver), so UDM local records are invisible to clients set to 1.1.1.1. DHCP has to hand out the local resolver.
 3. **Internal TLS and service access.** The questions here:
    - Where the certificate comes from. Leaning Let's Encrypt via Cloudflare DNS-01 with a wildcard (Aaron, 2026-12-05).
    - How each service serves HTTPS. Still open: native TLS per app, one reverse proxy on Big Boi for every Docker app, or Dockhand only for now.

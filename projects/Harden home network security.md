@@ -2,7 +2,7 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-11: IPS is in Notify and Block. Next: finish finding 11 in Pillar 3 (Aaron creates the Cloudflare DNS-01 token). Optional: turn off Wi-Fi on the three wired Sonos (STP loop, 2026-11-19 change). Aaron: MFA on HA users, Dockhand and Kuma; the Shodan lookup; the unknown clients go into the addressing plan.'
+next_step: '2026-12-11: IPS is in Notify and Block. Finding 11''s certificate waits for Pillar 2 (local DNS); open there: per-name vs wildcard. Claude can do now: finding 11 steps 6-7 (draft the TrueNAS bug report; check what else the read-only key can read). Optional: turn off Wi-Fi on the three wired Sonos (STP loop, 2026-11-19 change). Aaron: MFA on HA users, Dockhand and Kuma; the Shodan lookup; the unknown clients go into the addressing plan.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
@@ -39,7 +39,7 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"); Pillar 6 of [Des
 10. **Low: the `claude-readonly` TrueNAS API key never expires.**
 11. **High, found 2026-12-05: the read-only TrueNAS API key can read the internal CA's private key.** `certificate.query` masks the leaf key but returns the nested `signedby` CA `truenas-ca` with its private key in clear (TrueNAS 25.04.2.6). The key also reached a Claude session transcript on the ClaudeCode VM and the model. Treat `truenas-ca` as exposed. Done so far: removed from Aaron's Mac's System keychain ([change](<../changes/2026-12-08 Removed the leaked TrueNAS CA from Aaron's Mac (it was trusted system-wide).md>)); the iPhone never trusted it; Big Boi's *Add to Trusted Store* unticked by Aaron 2026-12-08 and confirmed `false` (nothing used it: the CA signed only `truenas-cert`, no replication, directory services or KMIP, cloud sync goes to B2's public CA). **To finish, in Pillar 3:**
     1. Naming scheme (decided 2026-12-08: flat `<service>.thespriggs.com`).
-    2. Aaron creates a Cloudflare token, Zone DNS:Edit on `thespriggs.com` only (or on a separate challenge zone via CNAME), and stores it in 1Password.
+    2. Cloudflare token: reuse the existing "UDM Pro DDNS - thespriggs.com" token, which already has Zone DNS:Edit on `thespriggs.com` (Aaron, 2026-12-11).
     3. TrueNAS ACME DNS authenticator; check the read-only key gets the token back masked, without printing it.
     4. ACME certificate for the TrueNAS name, UI switched to it (Tier 3).
     5. Delete `truenas-cert` and `truenas-ca` (Tier 3).
@@ -69,6 +69,7 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"); Pillar 6 of [Des
 - **2026-12-11, the work MacBook keeps its SSH key on the ClaudeCode VM and stays on the Home network for now (Aaron: "I do sometimes SSH in from here because I just have it up, so let's leave it for now").** Claude had suggested the guest network and removing `aspriggs@mbp-017446` from `authorized_keys`, because the laptop is employer-managed and the VM holds the homelab admin credentials. Revisit when Pillar 4 places clients. Its DNS goes to Umbrella, so it won't resolve the internal names.
 - **2026-12-11, IPS to Notify and Block with whole-subnet exclusions (Aaron).** Aaron asked whether to wait for more alerts; Claude said no: a week on Notify had shown a steady pattern, and the new outbound alert catches rare traffic that only shows up later. Per-signature suppression was Claude's first choice, but Network 11.1's UI no longer offers it, so GitHub's git range and the Umbrella block pages are excluded from analysis entirely. If either range moves, one connection is blocked and the alert names the new address. Rejected: SSH over 443 to GitHub (config changes on both machines).
 - **2026-12-11, IPS alerts push only for major concerns (Aaron: "Honestly I don't need push notifications for these unless there's something that's a major concern").** Inbound detections (internet scanners, blocked at the edge) never push and are left out of the 09:00 report; they keep their fire counts for the monthly prune. Detections from a LAN device push as medium, and honeypot hits as before. Quiet hours still apply, so an overnight one only shows as a passive line in the 09:00 report. Rejected: dropping inbound events in the relay without reporting them to Alert2 (that would lose the fire counts).
+- **2026-12-11, the TrueNAS certificate waits for local DNS (Pillar 2) (Aaron).** Until then `truenas.thespriggs.com` would have nowhere to resolve: clients query 1.1.1.1 directly, and the UDM doesn't intercept port 53 (`dig @1.1.1.1 id.server CH TXT` answered `den01`, Cloudflare Denver), so UDM records stay invisible. Rejected: making the UDM the house DNS now, and hosts-file entries on Aaron's Mac. Accepted: the leaked CA's certificate stays on the TrueNAS UI meanwhile. Nothing trusts that CA any more (Mac, iPhone, Big Boi). Per-name vs wildcard certificate is still open; Aaron wants more information. Token: reuse the UDM DDNS token rather than a dedicated one (Aaron); one secret, shared rotation.
 
 ## Open questions
 
