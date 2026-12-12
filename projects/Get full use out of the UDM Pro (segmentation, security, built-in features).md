@@ -28,7 +28,7 @@ Backlog since 2026-11-08 (Aaron: "at some point"). Not started. The first step i
 1. Settings → Networks → Default (LAN) → DHCP → DNS Server: Manual, `1.1.1.1` and `1.0.0.1` (verify `rest/networkconf` `dhcpd_dns_2`).
 2. Settings → WiFi → Ayo Rivah → Advanced → Minimum Data Rate, 2.4 GHz: 6 Mbps (verify `rest/wlanconf` `minrate_ng_data_rate_kbps` 6000).
 3. UniFi Devices → USW Enterprise 48 PoE → Settings → Spanning Tree → Priority 4096 (verify `stat/device` `stp_priority`; brief reconvergence). Then close that item in the patch panel project.
-4. UniFi OS Settings → Control Plane → Updates: console auto-update off; device auto-update stays on (verify `/api/system` `updateSchedule`).
+4. ~~Console auto-update off~~: dropped 2026-12-11, console auto-update stays on (see Decisions).
 5. Settings → WiFi, global AP/radio settings: Nightly Channel Optimization on, and run it once if there's a button (verify `rest/setting` `radio_ai`).
 Then maintenance mode off and read the "Maintenance over" push.
 
@@ -44,4 +44,5 @@ These are candidate areas to evaluate, not decided scope.
 ## Decisions
 
 - **2026-12-03 (Aaron):** segmentation, IDS/IPS, region blocking and the UPnP/geo/rate review moved to [Harden home network security](<Harden home network security.md>), which reaches past UniFi (Dockhand, exposed services, account MFA).
+- **2026-12-11, console auto-update stays on (Aaron: "I'd rather not manually do this and have it stay up to date on it's own, especially in this age of security").** This reverses quick fix 4 from 2026-12-08. Claude had argued for manual updates so the UDM's reboot and any day-one regression happen at a chosen time, with a Sunday-report reminder from `update.dream_machine_pro`. Aaron preferred getting security patches without having to act. The 03:00 reboot falls in quiet hours, so any offline alerts only show in the 09:00 report.
 - **2026-12-08, quick fixes from the discovery pass (Aaron: "I'm ok with all of these, but we should also use the built in UDM pro wifi tool to improve connection and signal").** Second DHCP DNS server 1.0.0.1; 2.4 GHz minimum rate 6 Mbps; Enterprise 48 STP priority 4096 (so the core is root, not the Upstairs Flex); console firmware to manual updates (devices keep auto-update); turn on UniFi's channel optimisation (`radio_ai`, off today). The STP change causes a brief reconvergence, so all of it goes under maintenance mode.
