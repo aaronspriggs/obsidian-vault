@@ -39,7 +39,7 @@ Big Boi, the homelab's one server: TrueNAS SCALE 25.04 on an i9-9900 with 64 GB.
 
 **Services (enabled and running):** SMB, NFS, SSH, S.M.A.R.T., and UPS as a NUT client: mode SLAVE of `unifiups@192.168.1.12:3493`, shutdown when the UPS goes on battery, after 300 s. What is still untested about a power cut is in [Rack Infrastructure — UPS + Power Management](<../projects/Rack Infrastructure — UPS + Power Management.md>).
 
-**Certificate:** the web UI uses `truenas-cert` from the internal CA `truenas-ca`: RSA 4096, CN `truenas.local`, SANs 192.168.1.248, truenas.local and truenas.thespriggs.com, valid to 2035-03-15.
+**Certificate:** the web UI uses `truenas-cert` from the internal CA `truenas-ca`: RSA 4096, CN `truenas.local`, SANs 192.168.1.248, truenas.local and truenas.thespriggs.com, valid to 2035-03-15. `truenas-api` and `truenas-alert-relay` pin it by SHA-256 (`cd5ca58a…439c72`, since 2026-12-12, [change](<../changes/2026-12-12 Pinned the TLS certificates of TrueNAS, the UDM and Scrypted in the API wrappers.md>)): when Pillar 3 replaces this certificate, update `CERT_SHA256` in both and redeploy in the same step, or the relay refuses every 5 min and its Kuma push monitor alerts.
 
 **Alerts open on 2026-11-15:** a NOTICE that the pool's ZFS feature flags can be upgraded (see the storage note), and two INFO: a Dockhand app update is available, and the UPS is online.
 
