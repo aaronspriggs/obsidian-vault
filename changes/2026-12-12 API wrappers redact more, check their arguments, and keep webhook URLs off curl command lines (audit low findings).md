@@ -19,7 +19,7 @@ commit: https://github.com/aaronspriggs/spriggs-homelab/commit/bbe76b6
 Plan step 6.5 of [Harden home network security](<../projects/Harden home network security.md>): the low findings of the [code audit](<2026-12-12 Security audit of the homelab repo (Cloudflare unit review and Trail of Bits sharp-edges).md>) (group 6, plus the group-2 leftovers step 2 didn't close). Numbers are the audit report's; "SE" is sharp-edges.
 
 **Redaction (findings 25, 28, 29, 31, 32).** Every API wrapper now also cuts secrets inside string values: webhook and push IDs in URL paths (HA, Kuma push, Discord, Slack) and `user:password@` in URLs.
-- `dockhand-api` also redacts KEY=VALUE and KEY: VALUE lines (compose and env text), `--flag=value` arguments, and a whole list or dict under a secret-named key. Its raw non-JSON fallback goes through the same filter.
+- `dockhand-api` also redacts KEY=VALUE and KEY: VALUE lines (compose and env text), `--flag=value` arguments, a whole list or dict under a secret-named key, and any env value Dockhand flags `isSecret` (its `KUMA_USERNAME` printed before, because values were judged by name only; [2752138](https://github.com/aaronspriggs/spriggs-homelab/commit/2752138)). Its raw non-JSON fallback goes through the same filter.
 - `arr-api` also redacts any field with `privacy` `password` or `apiKey`, and `webhook` and `userKey` names.
 - `unifi-api` also redacts SNMP `community`, `...sharedKey` and camelCase `...Key` names.
 - `kuma-api` also redacts `webhook`, `userkey`, `connectionstring` and camelCase `...Key` names, and parses a notification `config` that comes back as a JSON string before redacting it.
@@ -59,7 +59,7 @@ What the live check found:
 
 ## How
 
-- **Repo:** [bbe76b6](https://github.com/aaronspriggs/spriggs-homelab/commit/bbe76b6). Deployed on the ClaudeCode VM to `~/.local/bin` (`dockhand-api`, `arr-api`, `unifi-api`, `kuma-api`), `~/.local/lib/scrypted-api/` and `/usr/local/sbin/homelab-update`.
+- **Repo:** [bbe76b6](https://github.com/aaronspriggs/spriggs-homelab/commit/bbe76b6) and [2752138](https://github.com/aaronspriggs/spriggs-homelab/commit/2752138). Deployed on the ClaudeCode VM to `~/.local/bin` (`dockhand-api`, `arr-api`, `unifi-api`, `kuma-api`), `~/.local/lib/scrypted-api/` and `/usr/local/sbin/homelab-update`.
 - **Fixtures:** synthetic data built from the audit's examples (multi-line env, `--password=x`, a dict under `secrets`, `preSharedKey`, `webHookUrl`, Discord and Slack webhooks, `user:pass@` URLs). It ran through each redactor: no secret printed, every must-keep value kept.
 - **Over-redaction check:** each wrapper, old and new, read the same live endpoints. Only the key paths whose redaction changed were printed, never values. The results:
   - Dockhand: env names shown, and only the compose's WireGuard line newly cut.
@@ -73,14 +73,14 @@ What the live check found:
   - `scrypted-api put …` without `--write`;
   - `--write put 30 homekit:pincode op:…` (refused after reading settings, before any secret is read).
 
-  `kuma-api monitor get 1` works through `--`.
+  `kuma-api monitor get 1` works through `--`. `dockhand-api` GETs already required `/api/`, so finding 17 has no Dockhand variant. `scrypted-api streams` returned no URL- or token-shaped string for any camera.
 - **curl:** `homelab-update test` and `notify.sh suspend` ran against a local listener with a curl shim logging argv. The listener got the HA POST, the Kuma GET and the tv-sync POST, and 0 of the curl argv lines held a secret.
 - **Smoke:** each deployed wrapper read live (UniFi 5 subsystems, Dockhand 3 stacks, Sonarr 4.0.20.3014, Kuma 19 monitors, Scrypted 29 devices).
 - **Plex VM:** `make check` shows `plex:/usr/local/sbin/homelab-update` as drift until Aaron installs it. The Plex VM's `claude` user can't write `/usr/local/sbin`. Aaron runs this from his Mac; the hash should be `d05c1369e2ba9e697da2a945f1ff4caaaf27e581ed48a399a7539f231efea001`:
 
     ssh aspriggs@192.168.1.156 cat homelab/homelab-update/homelab-update | ssh plexadmin@192.168.1.116 'cat > /tmp/homelab-update' && ssh -t plexadmin@192.168.1.116 'sudo install -m 755 -o root -g root /tmp/homelab-update /usr/local/sbin/homelab-update && rm /tmp/homelab-update && sha256sum /usr/local/sbin/homelab-update'
 - **Gaming PC:** tv-sync was never deployed (2026-12-02 change), so the fixed `notify.sh` (sha256 `fae0855e0dc12602caedb35ce41982f91e3446bd2111a181c18ded36f41b2a5a`) is what Aaron installs when that project goes ahead.
-- **False holds:** tier3-guard held the truenas-api edit twice (codes 2b26 and a827), as a "ZFS dataset or snapshot change". The heredoc that rewrites the file has `zfs destroy` in a code comment, and the guard matches Bash command text. Nothing about the call is Tier 3. It wasn't reworded or moved to another tool to get past the hold.
+- **False holds:** tier3-guard held the truenas-api edit twice (codes 2b26 and a827), as a "ZFS dataset or snapshot change". The heredoc that rewrites the file has `zfs destroy` in a code comment, and the guard matches Bash command text. Nothing about the call is Tier 3. The second attempt (a827) is the first with its webhook pattern widened and two comment lines dropped, not a rewording to dodge the hold, and it was held the same way. Neither was moved to another tool. The class is now listed with the guard's known false holds in [Claude Code (Remote Control service)](<../systems/Claude Code (Remote Control service).md>).
 
 ## How to verify / roll back
 
@@ -90,4 +90,4 @@ Verify: `make check` in `~/homelab` is clean except the Plex VM until Aaron depl
 - `~/.local/bin/scrypted-api put a b c` is refused;
 - `~/.local/bin/scrypted-api settings 30` shows `homekit:pincode` as `<redacted>`.
 
-Roll back: `git revert bbe76b6` in `~/homelab`, then reinstall the files to their `deployed.tsv` paths (`sudo install` for `/usr/local/sbin/homelab-update`).
+Roll back: `git revert 2752138 bbe76b6` in `~/homelab`, then reinstall the files to their `deployed.tsv` paths (`sudo install` for `/usr/local/sbin/homelab-update`).
