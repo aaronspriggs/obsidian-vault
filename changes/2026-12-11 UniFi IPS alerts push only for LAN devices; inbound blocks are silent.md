@@ -32,7 +32,7 @@ Rejected: dropping inbound events in the relay without an Alert2 report. That wo
 ## How to verify
 
 - In block mode, real events arrive as `name: "Threat Detected and Blocked"`, `act: blocked`, `deviceEventClassId: 201`. The first was 2026-12-11 18:24 MST. The existing alarm "HA - security events" already forwards them, so Alarm Manager needed no change.
-- Test, 2026-12-11 19:34 MST, under maintenance mode (so no pushes): two fake POSTs from the ClaudeCode VM to the relay's webhook, messages starting "TEST 2 (Claude, 2026-12-11)". The `incoming` one landed in `alert2.homelab_unifi_threat` and the `outgoing` one in `alert2.homelab_unifi_threat_outbound`, both ending "Blocked: TEST … signature." An earlier pair at 19:33 showed the ordering bug, now fixed. These four test fires count toward both alerts' fire counts.
+- Test, 2026-12-11 19:34 MST. Maintenance mode had already turned itself off at 17:54, after its 2 h timer, so the outbound tests pushed to Aaron's phone; Claude had wrongly said they would be muted. The test: two fake POSTs from the ClaudeCode VM to the relay's webhook, messages starting "TEST 2 (Claude, 2026-12-11)". The `incoming` one landed in `alert2.homelab_unifi_threat` and the `outgoing` one in `alert2.homelab_unifi_threat_outbound`, both ending "Blocked: TEST … signature." An earlier pair at 19:33 showed the ordering bug, now fixed. These four test fires count toward both alerts' fire counts.
 - The 09:00 report's `report` template renders with `strict` and leaves `alert2.homelab_unifi_threat` out.
 
 ## Rollback
