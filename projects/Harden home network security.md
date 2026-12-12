@@ -2,7 +2,7 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-11: IPS is in Notify and Block. Next: give outbound detections their own medium Alert2 alert (inbound stays low and passive), then the UDM quick-fix sitting (in Get full use out of the UDM Pro); finish finding 11 in Pillar 3. Aaron: MFA on HA users, Dockhand and Kuma; the Shodan lookup; the unknown clients go into the addressing plan.'
+next_step: '2026-12-11: IPS is in Notify and Block. Next: the UDM quick-fix sitting (in Get full use out of the UDM Pro); finish finding 11 in Pillar 3. Aaron: MFA on HA users, Dockhand and Kuma; the Shodan lookup; the unknown clients go into the addressing plan.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
@@ -53,7 +53,7 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"); Pillar 6 of [Des
 ## Plan
 
 1. **Read-only audit.** Done 2026-12-03.
-2. **UDM protections.** Done 2026-12-04 ([UDM Pro hardening review (UPnP, geo restrictions, rate controls)](<UDM Pro hardening review (UPnP, geo restrictions, rate controls).md>)); Notify and Block since 2026-12-11 ([change](<../changes/2026-12-11 UDM Pro IPS switched to Notify and Block, with detection exclusions for GitHub and Umbrella block pages.md>)). Still to do: outbound detections get their own medium alert, while inbound blocks stay low and passive.
+2. **UDM protections.** Done 2026-12-04 ([UDM Pro hardening review (UPnP, geo restrictions, rate controls)](<UDM Pro hardening review (UPnP, geo restrictions, rate controls).md>)); Notify and Block since 2026-12-11 ([change](<../changes/2026-12-11 UDM Pro IPS switched to Notify and Block, with detection exclusions for GitHub and Umbrella block pages.md>)). Alerts since 2026-12-11: inbound blocks never push; detections from a LAN device push as medium ([change](<../changes/2026-12-11 UniFi IPS alerts push only for LAN devices; inbound blocks are silent.md>)).
 3. **Segmentation, plaintext credentials, open ports.** Handed to Pillars 4, 3 and 5 of the architecture project on 2026-12-05.
 4. **MFA and unknown clients.** See Findings.
 5. **Code audit of `~/homelab`** with Cloudflare's security-audit skill and Trail of Bits' `insecure-defaults`, `sharp-edges` and `supply-chain-risk-auditor`, once, in a fresh session, scoped to the repo. Reports land on the VM's unbacked disk, so findings are summarised here (no secrets) when the run ends.
