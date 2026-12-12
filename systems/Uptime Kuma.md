@@ -11,7 +11,7 @@ repo: https://github.com/aaronspriggs/spriggs-homelab/tree/main/stacks/uptime-ku
 notion_id: 3ea7ae76-22ba-81aa-ac2a-c370b72c0080
 ---
 
-Homelab uptime monitor (Docker stack via Dockhand on Big Boi, :3002). 17 monitors feed HA through the Uptime Kuma integration; HA alerts only when something is down.
+Homelab uptime monitor (Docker stack via Dockhand on Big Boi, :3002). 19 monitors feed HA through the Uptime Kuma integration; HA alerts only when something is down.
 
 ## Overview
 
@@ -29,8 +29,8 @@ Uptime Kuma watches every homelab service and host, plus push heartbeats from sc
 - Data: SQLite in `/mnt/Big Boi/BIGBOI/uptime-kuma`, covered by the daily `BIGBOI` snapshot (30 days).
 - **Monitors as code (since 2026-10-14):** a second service in the stack, AutoKuma `ghcr.io/bigboot/autokuma:2.1.0-rc.2` (files only, no Docker socket), keeps Kuma equal to repo `stacks/uptime-kuma/monitors/*.toml` (one file per monitor; file name = AutoKuma ID; never rename a file, it would recreate the monitor with a new Kuma ID and new HA entities). `stacks/uptime-kuma/render` inlines the files into `compose.yaml`; Claude deploys it with Dockhand's `PUT /api/stacks/uptime-kuma/compose` and `forceRecreate: false` (Dockhand's default recreates Kuma too). Removing a file deletes the monitor after 5 min. AutoKuma logs in with Dockhand stack secrets `KUMA_USERNAME`/`KUMA_PASSWORD`; its ID map is in `/mnt/Big Boi/BIGBOI/autokuma` (if lost, run `kuma-adopt` before restarting it, then restart Kuma). Every monitor's description says it's managed by AutoKuma; edits in the Kuma UI get reverted within 30 s. Procedure and pitfalls: repo `stacks/README.md` and `uptime-kuma/README.md`.
 - **Known Kuma 2.5.6 bug:** a tag created after Kuma starts breaks Prometheus metrics for monitors carrying it (HA entities go unavailable) until Kuma restarts. Restart Kuma after creating any tag.
-- **17 monitors (2026-10-14; the three JSON health monitors were deleted that day):**
-    - Services: Plex, Sonarr, Radarr, Prowlarr, NZBGet, Seerr, Home Assistant, Dockhand, TrueNAS.
+- **19 monitors (checked live 2026-12-12; the three JSON health monitors were deleted 2026-10-14):**
+    - Services: Plex, Sonarr, Radarr, Prowlarr, NZBGet, Seerr, Home Assistant, Dockhand, TrueNAS, Scrypted, Claude fix listener.
     - Hosts/devices: UDM Pro, ClaudeCode VM, Wall Panel Pi, HDHomeRun.
     - Push heartbeats: Plex VM Updates, ClaudeCode VM Updates (homelab-update), TrueNAS Alert Relay (900 s), KB Vault Sync (1 h; kb-sync-check, renamed from KB Export on 2026-10-22 and still AutoKuma ID `kb-export`).
 - **Alerting lives in HA, in Alert2 (since 2026-10-09):** each monitor's `sensor.*_status` carries label `homelab_watch` (24 entities incl. UniFi device states), and Alert2 generates one alert per labelled entity (`alert2.homelab_<name>_down`, UniFi `_offline`); push heartbeats are listed explicitly in the heartbeat generator. Config: repo `ha/alert2.yaml`. **To add a monitor:** add a file under `stacks/uptime-kuma/monitors/`, render, commit and deploy (a push monitor's token then has to go into its client's config on its host), reload the Uptime Kuma integration, add the `homelab_watch` label to its `sensor.*_status`, then run `alert2.reload` (a push monitor also needs a line in the heartbeat generator and the service generator's exclusion list). Pushes 09:00–22:00 only (20:00 until 2026-10-31), with a 09:00 report of overnight alerts. The old `automation.homelab_service_device_alerts` is turned off. Arr app health is no longer alerted from the three Kuma JSON health monitors: Alert2's `homelab_<app>_health` alerts use HA's own `rest:` sensors (`sensor.<app>_health_errors`/`_messages`, repo `ha/rest-arr-health.yaml`), firing after 30 min of errors and only while the app is up. The three JSON health monitors were deleted 2026-10-14 (Aaron) and their HA devices removed. Reloading the Uptime Kuma integration is safe: Alert2 conditions ignore `unavailable`.
