@@ -69,7 +69,7 @@ NZBGet and Prowlarr run inside Gluetun's network namespace. If Gluetun was recre
 ```
 Compare `HostConfig.NetworkMode` of nzbget and prowlarr (`container:<id>`) with Gluetun's `Id`, and read Gluetun's `State.Health.Status`.
 - Gluetun not healthy: step 4.
-- An ID doesn't match: recreate the stack without pulling (about 1–2 min of downtime for all 7 containers), then wait and go to step 6:
+- An ID doesn't match: recreate the stack without pulling (about 1–2 min of downtime for all 8 containers), then wait and go to step 6:
 ```bash
 /home/aspriggs/.local/bin/dockhand-api --write POST /api/stacks/servarr/deploy?env=1 '{"pull":false,"build":false,"forceRecreate":true}'
 sleep 90

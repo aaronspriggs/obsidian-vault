@@ -18,7 +18,7 @@ Day-to-day operation of the `servarr` stack on Big Boi: start/stop/restart, imag
 ## Prerequisites
 
 - Dockhand: [http://192.168.1.248:3001](http://192.168.1.248:3001/), stack **servarr**. This is the normal path for everything below.
-- Claude: no shell on Big Boi, but full Dockhand API access via `dockhand-api` on the ClaudeCode VM (since 2026-10-01). It reads freely; writes (deploy, update, restart) only after Aaron approves the specific action in chat. See repo `dockhand/README.md`.
+- Claude: no shell on Big Boi, but full Dockhand API access via `dockhand-api` on the ClaudeCode VM (since 2026-10-01). It reads freely; writes follow the change tiers in STANDARDS.md, and `--write` only accepts the shapes in its `WRITE_ALLOWED`. See repo `dockhand/README.md`.
 - For CLI work: `ssh truenas_admin@192.168.1.248` (Aaron only, key-only; `sudo` asks for the `truenas_admin` password). Every CLI command below assumes this is set first:
 ```bash
 STACK="/mnt/.ix-apps/app_mounts/dockhand/data/stacks/Big Boi/servarr"
@@ -35,7 +35,7 @@ sudo docker compose -f "$STACK/compose.yaml" ps
 sudo docker restart sonarr                  # one container
 sudo docker logs --tail 50 -f nzbget
 ```
-Restarting Gluetun on its own is fine: `gluetun-watchdog` restarts NZBGet and Prowlarr within 30 s once Gluetun is healthy again. Stopping the whole stack and starting it again is also fine. Anything that **recreates** Gluetun (image update, compose change, `--force-recreate`) needs the check in the next step.
+Restarting Gluetun on its own is fine: `gluetun-watchdog` restarts NZBGet and Prowlarr within about 30 s (tested 2026-12-12: 15 s after Gluetun came back). Stopping the whole stack and starting it again is also fine. Anything that **recreates** Gluetun (image update, compose change, `--force-recreate`) needs the check in the next step.
 
 ### Update images or change the compose file
 
@@ -44,7 +44,7 @@ Restarting Gluetun on its own is fine: `gluetun-watchdog` restarts NZBGet and Pr
 ```bash
 sudo zfs snapshot -r "Big Boi/ix-apps/app_mounts@pre-servarr-$(date +%F)"
 ```
-**Step 3.** In Dockhand, **Update** (pull + recreate) or **Deploy** the edited stack. Dockhand's Deploy / "Save and redeploy" runs `docker compose up -d --force-recreate`, which recreates **all 7 containers** even for a one-line change. Per [Finsys/dockhand#419](https://github.com/Finsys/dockhand/issues/419), still open as of 2026-09-29; not verified on v1.0.49. It doesn't pull images; expect about 1–2 min downtime while Gluetun comes back healthy. To recreate only the changed service, save in Dockhand without deploying, then `sudo docker compose -f "$STACK/compose.yaml" up -d <service>`: without `--force-recreate`, compose only rebuilds services whose config changed.
+**Step 3.** In Dockhand, **Update** (pull + recreate) or **Deploy** the edited stack. Dockhand's Deploy / "Save and redeploy" runs `docker compose up -d --force-recreate`, which recreates **all 8 containers** even for a one-line change. Per [Finsys/dockhand#419](https://github.com/Finsys/dockhand/issues/419), still open as of 2026-09-29; not verified on v1.0.49. It doesn't pull images; expect about 1–2 min downtime while Gluetun comes back healthy. To recreate only the changed service, save in Dockhand without deploying, then `sudo docker compose -f "$STACK/compose.yaml" up -d <service>`: without `--force-recreate`, compose only rebuilds services whose config changed.
 **Step 4.** Check that NZBGet and Prowlarr point at the *current* Gluetun container. If Gluetun was recreated but they weren't, they show `Up` but have no network:
 ```bash
 sudo docker inspect gluetun --format '{{.Id}}'
@@ -52,7 +52,7 @@ sudo docker inspect nzbget prowlarr --format '{{.Name}} {{.HostConfig.NetworkMod
 # if container:<id> doesn't match gluetun's Id:
 sudo docker compose -f "$STACK/compose.yaml" up -d --force-recreate nzbget prowlarr
 ```
-**Step 5.** Check that Gluetun holds 172.39.0.2 and the watchdog .3 (pinned since 2026-09-29; this is a sanity check now):
+**Step 5.** Check that Gluetun holds 172.39.0.2 (pinned since 2026-09-29; a sanity check now; the watchdog isn't on this network since 2026-12-12):
 ```bash
 sudo docker network inspect servarrnetwork --format '{{range .Containers}}{{.Name}} {{.IPv4Address}}{{"\n"}}{{end}}'
 ```
@@ -92,7 +92,7 @@ ls -la "/mnt/Big Boi/BIGBOI/plex_content/Movies/" "/mnt/Big Boi/BIGBOI/plex_cont
 ## Verify
 
 ```bash
-sudo docker compose -f "$STACK/compose.yaml" ps --format '{{.Name}} {{.Status}}'   # 7 containers, gluetun and seerr (healthy)
+sudo docker compose -f "$STACK/compose.yaml" ps --format '{{.Name}} {{.Status}}'   # 8 containers, gluetun and seerr (healthy)
 sudo docker exec gluetun wget -qO- https://ipinfo.io/ip                            # a ProtonVPN IP, not the home WAN IP
 ```
 All eight Uptime Kuma monitors (Sonarr, Radarr, Prowlarr, NZBGet, Seerr, plus Sonarr/Radarr/Prowlarr Health) should be up, which also clears any HA alert. After a restart, a Health monitor can sit in `pending` for about 5 minutes (Sonarr Health did on 2026-10-01) while the app re-runs its own health checks; that's normal unless it turns `down`. Run the ipinfo check by hand only, never in a healthcheck.
