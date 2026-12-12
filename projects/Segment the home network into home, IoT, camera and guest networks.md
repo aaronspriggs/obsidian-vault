@@ -71,5 +71,6 @@ Home keeps the existing "Ayo Rivah" (Aaron, 2026-12-08: "The main device network
 
 ## Open questions
 
+- Turn on UniFi's **Test & Confirm** (Settings → High Availability → SafeOps → Connectivity Safeguards, off today) before the VLAN changes? It reverts a change if a device becomes unreachable after it. Its sibling Management VLAN Rollback does the same for VLAN changes. Noticed 2026-12-11.
 - Does UniFi allow PPSK on the IoT SSID with one password per VLAN? Check on Network 11.1 before choosing between PPSK and a hidden camera SSID.
 - Which HA integrations are configured by IP? List them through ha-mcp before the move.

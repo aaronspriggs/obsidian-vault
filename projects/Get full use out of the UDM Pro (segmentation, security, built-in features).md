@@ -1,7 +1,7 @@
 ---
 type: project
 status: active
-next_step: '2026-12-08: Aaron approved the four quick fixes plus UniFi channel optimisation (see Decisions). Aaron wants them as a separate step once the other Pillar 0 decisions are made; then he makes them in the UI in one sitting under maintenance mode and Claude verifies each with unifi-api.'
+next_step: '2026-12-11: quick fixes done (Channel AI first runs 2026-12-12 03:00). Remaining scope (QoS, syslog, DNS) is folded into the architecture project''s Pillars 2 and 6; nothing open here beyond that.'
 priority: medium
 system:
 - '[[UniFi (UDM Pro)]]'
@@ -24,7 +24,7 @@ Backlog since 2026-11-08 (Aaron: "at some point"). Not started. The first step i
 
 2026-12-08: **the discovery pass is done**, every section with a recommendation each: [change note](<../changes/2026-12-08 UniFi settings discovery pass and segmentation cost (read-only, Pillar 0).md>). Quick candidates, none applied yet: a second DHCP DNS server, 2.4 GHz minimum rate 6 Mbps, the Enterprise 48 as STP root (patch panel project), and a manual window for console updates. The rest wait on Pillars 2, 4 and 6.
 
-**Quick-fix sitting (approved 2026-12-08, not done yet).** Claude turns on `input_boolean.homelab_maintenance_mode`, Aaron makes each change in the UI (Network 11.1; labels may differ slightly), Claude reads each back with `unifi-api`:
+**Quick-fix sitting (approved 2026-12-08, done 2026-12-11 except item 4, which Aaron dropped; [change](<../changes/2026-12-11 UDM quick fixes - second DHCP DNS, 2.4 GHz minimum rate, Enterprise 48 as STP root, Channel AI.md>)).** Claude turns on `input_boolean.homelab_maintenance_mode`, Aaron makes each change in the UI (Network 11.1; labels may differ slightly), Claude reads each back with `unifi-api`:
 1. Settings → Networks → Default (LAN) → DHCP → DNS Server: Manual, `1.1.1.1` and `1.0.0.1` (verify `rest/networkconf` `dhcpd_dns_2`).
 2. Settings → WiFi → Ayo Rivah → Advanced → Minimum Data Rate, 2.4 GHz: 6 Mbps (verify `rest/wlanconf` `minrate_ng_data_rate_kbps` 6000).
 3. UniFi Devices → USW Enterprise 48 PoE → Settings → Spanning Tree → Priority 4096 (verify `stat/device` `stp_priority`; brief reconvergence). Then close that item in the patch panel project.
