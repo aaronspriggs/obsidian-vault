@@ -83,7 +83,7 @@ What the live check found:
   - The snapshot-id check was first tried through the real wrapper, and the auto mode classifier refused that call as destructive. It was then tested in-process with the connection and secret calls stubbed to raise: `a,b`, `x%y`, an `auto-` name and a bare name are refused, and a manual name passes to the (stubbed) connection.
   - A write-log line with a secret env value and result: no secret written.
 - **Smoke:** each deployed wrapper read live (TrueNAS 25.04.2.6, UniFi 5 subsystems, Dockhand 3 stacks, Sonarr 4.0.20.3014, Kuma 19 monitors, Scrypted 29 devices).
-- **Plex VM:** `make check` shows `plex:/usr/local/sbin/homelab-update` as drift until Aaron installs it. The Plex VM's `claude` user can't write `/usr/local/sbin`. Aaron runs this from his Mac; the hash should be `d05c1369e2ba9e697da2a945f1ff4caaaf27e581ed48a399a7539f231efea001`:
+- **Plex VM:** Aaron installed it on 2026-12-12 with the line below, and `make check` is clean. The Plex VM's `claude` user can't write `/usr/local/sbin`. Aaron runs this from his Mac; the hash should be `d05c1369e2ba9e697da2a945f1ff4caaaf27e581ed48a399a7539f231efea001`:
 
     ssh aspriggs@192.168.1.156 cat homelab/homelab-update/homelab-update | ssh plexadmin@192.168.1.116 'cat > /tmp/homelab-update' && ssh -t plexadmin@192.168.1.116 'sudo install -m 755 -o root -g root /tmp/homelab-update /usr/local/sbin/homelab-update && rm /tmp/homelab-update && sha256sum /usr/local/sbin/homelab-update'
 - **Gaming PC:** tv-sync was never deployed (2026-12-02 change), so the fixed `notify.sh` (sha256 `fae0855e0dc12602caedb35ce41982f91e3446bd2111a181c18ded36f41b2a5a`) is what Aaron installs when that project goes ahead.
@@ -91,7 +91,7 @@ What the live check found:
 
 ## How to verify / roll back
 
-Verify: `make check` in `~/homelab` is clean except the Plex VM until Aaron deploys. Then:
+Verify: `make check` in `~/homelab` is clean (it was on 2026-12-12). Then:
 - `~/.local/bin/kuma-api monitor list --url http://x` is refused;
 - `~/.local/bin/arr-api sonarr --write POST x` is refused;
 - `~/.local/bin/scrypted-api put a b c` is refused;
