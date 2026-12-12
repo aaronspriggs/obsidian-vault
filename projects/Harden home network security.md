@@ -2,7 +2,7 @@
 type: project
 status: active
 priority: medium
-next_step: '2026-12-12: audit fixes under way (Plan step 6): TLS pins done; next the tier3-guard and permission-rule changes, which Claude writes and tests and Aaron deploys with one SSH line. IPS is in Notify and Block. Finding 11''s certificate waits for Pillar 2 (local DNS); open there: per-name vs wildcard. Aaron: submit the TrueNAS security report (draft in the 2026-12-11 change note) at security.truenas.com. Optional: turn off Wi-Fi on the three wired Sonos (STP loop, 2026-11-19 change). Aaron: MFA on his Dockhand `admin` (off, checked 2026-12-12); Kuma 2FA decision (needs the TOTP secret in AutoKuma); the Shodan lookup; the unknown clients go into the addressing plan.'
+next_step: '2026-12-12: audit fixes under way (Plan step 6): TLS pins done; Aaron installs the staged claude-maint on the Plex VM; next the tier3-guard and permission-rule changes, which Claude writes and tests and Aaron deploys with one SSH line. IPS is in Notify and Block. Finding 11''s certificate waits for Pillar 2 (local DNS); open there: per-name vs wildcard. Aaron: submit the TrueNAS security report (draft in the 2026-12-11 change note) at security.truenas.com. Optional: turn off Wi-Fi on the three wired Sonos (STP loop, 2026-11-19 change). Aaron: MFA on his Dockhand `admin` (off, checked 2026-12-12); Kuma 2FA decision (needs the TOTP secret in AutoKuma); the Shodan lookup; the unknown clients go into the addressing plan.'
 system:
 - '[[UniFi (UDM Pro)]]'
 - '[[TrueNAS SCALE (Big Boi)]]'
@@ -61,7 +61,7 @@ Active since 2026-12-03 (Aaron: "let's kick this project off"); Pillar 6 of [Des
 6. **Fix the audit findings**, in this order (Aaron, 2026-12-12):
     1. Pin the TLS certificates in `truenas-api`, `truenas-alert-relay`, `unifi-api` and `scrypted-api` (Tier 3). Done 2026-12-12 ([change](<../changes/2026-12-12 Pinned the TLS certificates of TrueNAS, the UDM and Scrypted in the API wrappers.md>)). The UDM pin needs renewing when its certificate expires on 2027-01-04.
     2. Harden tier3-guard and narrow the permission rules: the `dockhand-api --write:*` allow rule, and the fix-run `git commit *` rule (replaced by a wrapper that only commits a change note). Claude writes and tests in the repo; Aaron commits and deploys with one SSH line.
-    3. `claude-maint plex-db-export`: build the archive in a root-only temp directory and refuse a symlinked destination (Tier 3, approved). The live check on 2026-12-12 showed `claude` on the Plex VM can write `/mnt/dvr`, so the finding holds.
+    3. `claude-maint plex-db-export`: build the archive in a root-only temp directory and refuse a symlinked destination (Tier 3, approved). The live check on 2026-12-12 showed `claude` on the Plex VM can write `/mnt/dvr`, so the finding holds. Fix committed 2026-12-12 ([5a9bfd0](https://github.com/aaronspriggs/spriggs-homelab/commit/5a9bfd0)) and copied to the Plex VM as `/tmp/claude-maint.new` (sha256 `9a18d659…53446b7`). Waiting for Aaron to install it as root; then Claude runs the verb and checks the export.
     4. gluetun-watchdog: socket proxy and pinned image (Tier 2, maintenance mode).
     5. The low findings: redaction, secrets on curl command lines, `kuma-api` argument checks, `--write` for `scrypted-api` (Tier 1).
 
