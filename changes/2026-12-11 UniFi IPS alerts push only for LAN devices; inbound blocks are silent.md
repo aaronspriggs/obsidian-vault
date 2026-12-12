@@ -17,6 +17,7 @@ Aaron asked for this right after IPS went to Notify and Block: "Honestly I don't
   - a honeypot hit goes to `unifi_honeypot`, as before;
   - `incoming` goes to `unifi_threat`;
   - anything else, meaning a LAN device going out or talking internally, goes to `unifi_threat_outbound`.
+  - some events carry only `src` and `dst`, with no `UNIFIdirection` (the 2026-12-07 detection in UniFi's log, for one). For those, a private `src` (10/8, 127/8, 172.16/12, 192.168/16) or no `src` at all counts as outgoing, and any other `src` as incoming. Without this, a sparse inbound scan would have pushed as a LAN device. The fallback was added after review the same evening and checked with `ha_eval_template` (192.168.1.156 → outgoing, 161.35.127.76 → incoming, 172.31.0.1 → outgoing). Those events also have no signature, so their message has no "Blocked: …" suffix.
 
   The message now ends with "Blocked: <signature>." or "Allowed: <signature>.", taken from `act` and `UNIFIipsSignature`. The variable that holds the message is now `report_message`, last in the variables block, so it renders after `outcome`.
 - **`automation.homelab_alerts_09_00_report`.** `alert2.homelab_unifi_threat` is left out of the overnight list (new `silent` list in the `report` variable), so overnight scanners don't produce a morning push.
