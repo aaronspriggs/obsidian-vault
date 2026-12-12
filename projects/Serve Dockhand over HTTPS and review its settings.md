@@ -27,5 +27,9 @@ No Dockhand credential crosses the LAN in plaintext, and Dockhand's settings are
 ## Plan
 
 1. **HTTPS.** Check whether the TrueNAS catalog app can serve TLS itself (app certificate option) or needs a reverse proxy in front. Then repoint `dockhand-api`, ha-dockhand and the Uptime Kuma monitor. Tier 3 (TLS), so Aaron approves the approach first. Do ha-mcp's HTTPS in the same pass.
-2. **Settings review.** Check the global "Newer version tags" setting (matters for pinned tags like `uptime-kuma:2`), image vulnerability scans, image prune (off on Big Boi as of 2026-10-15), and Dockhand's own backup options. Keep `FEAT_API_DOCS` off, because it serves `/api/docs` unauthenticated.
+2. **Settings review.** Check the global "Newer version tags" setting (matters for pinned tags like `uptime-kuma:2`), image vulnerability scans, image prune (off on Big Boi as of 2026-10-15), and Dockhand's own backup options. Keep `FEAT_API_DOCS` off, because it serves `/api/docs` unauthenticated. Since 2026-12-12 the servarr watchdog and its socket proxy run pinned version tags too.
 3. Record the results on the Dockhand system page.
+
+## Decisions
+
+- **2026-12-12, stays in Pillar 3, not pulled forward (Aaron: "if we have to do repeated work let's keep it in Pillar 3").** A self-signed certificate pinned in `dockhand-api` would work before Pillar 2's DNS, but ha-dockhand and the Kuma monitor would be set up twice and the pin redone when the Pillar 3 certificate arrives. The `claude` token's cleartext exposure is accepted until then; the code audit's TLS fixes didn't cover it (accepted risk N1). Claude suggests Dockhand goes first within Pillar 3, since that token is full admin on Big Boi's Docker. Decision in [Harden home network security](<Harden home network security.md>).

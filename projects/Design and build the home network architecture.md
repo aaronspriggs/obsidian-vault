@@ -80,4 +80,4 @@ Each pillar becomes its own child note with `parent` set to this one, or reuses 
 
 - Server layout and naming: decided 2026-12-08 (see Decisions; the options considered are in the [discovery change note](<../changes/2026-12-08 UniFi settings discovery pass and segmentation cost (read-only, Pillar 0).md>) and git history).
 - The second server's OS, and what else moves to it.
-- For Pillar 3: native TLS per app, one proxy, or Dockhand first?
+- For Pillar 3: native TLS per app, one proxy, or Dockhand first? Input 2026-12-12: Aaron kept Dockhand's HTTPS in Pillar 3 rather than pulling it forward; Claude suggests Dockhand first within it, because its `claude` token is full admin on Big Boi's Docker and crosses the LAN in clear on every call ([decision](<Serve Dockhand over HTTPS and review its settings.md>)).
