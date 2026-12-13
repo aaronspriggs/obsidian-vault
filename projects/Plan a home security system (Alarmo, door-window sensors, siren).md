@@ -64,7 +64,7 @@ What HA has, checked live 2026-11-15 (HA 2026.11.0):
 
 15. Protect as backup brain: mirror Alarmo's armed state into Protect's Alarm Manager, whose rules (person detection, siren, UniFi app push) keep working if HA or Big Boi dies while armed.
 16. Off-box dead-man check: pick up [the backlog task](<Monitoring - off-box dead-man check (alert when Big Boi-HA goes silent).md>) as part of this.
-17. Internet failover so pushes still go out: a UniFi cellular backup (5G Backup, $99 plus a data plan of unverified cost, is the cheapest). The Ting second WAN (its own project) would also give failover.
+17. Internet failover so pushes still go out: a UniFi cellular backup (5G Backup, $99 plus a data plan of unverified cost, is the cheapest). The Ting second WAN (its own project) would also give failover. 2026-12-13: Ubiquiti's built-in U5G data plan runs on T-Mobile ([store](https://store.ui.com/us/en/products/u5g-us)), and T-Mobile barely works at the house (Aaron), so the eSIM plan is out; a U5G would need an AT&T nano-SIM (RedCap support on AT&T unconfirmed), or another carrier's cellular gateway on Port 9 once CenturyLink is cancelled. Raised during the 2026-12-13 Ting outage (Ting case 20068328).
 18. Power: confirm the keypad's and siren's PoE ports are on a UPS-backed switch ([UPS project](<Rack Infrastructure — UPS + Power Management.md>)).
 
 **F. Coverage**
