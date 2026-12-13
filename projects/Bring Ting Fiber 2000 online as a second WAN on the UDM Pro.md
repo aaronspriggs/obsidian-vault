@@ -4,7 +4,7 @@ status: active
 priority: high
 system:
 - '[[UniFi (UDM Pro)]]'
-next_step: '2026-12-08: Ting healthy. Aaron cancels CenturyLink at the end of December 2026 (it renews on the 1st); then step 12 cleanup. Still open: WireGuard test from his phone off Wi-Fi.'
+next_step: '2026-12-13: Ting failed over to CenturyLink at 02:29 UTC; confirm it fails back. 2026-12-08: Ting healthy. Aaron cancels CenturyLink at the end of December 2026 (it renews on the 1st); then step 12 cleanup. Still open: WireGuard test from his phone off Wi-Fi.'
 parent: '[[Design and build the home network architecture]]'
 ---
 
@@ -13,6 +13,8 @@ parent: '[[Design and build the home network architecture]]'
 Ting Fiber 2000 (2 Gbps symmetrical) installs **2026-12-07 at 3 pm**. Plug the Ting ONT straight into the UDM Pro, the same way CenturyLink bypasses its router today, with no Ting router in the path. Run both ISPs side by side, move primary to Ting once it's proven, and keep CenturyLink as failover until Aaron cancels it.
 
 ## Status / next step
+
+2026-12-13 02:32 UTC, live check: **first real failover.** At 02:29:29 UTC (19:29 MST 12-12) the UDM raised NETWORK_FAILED_OVER_TO_BACKUP_WAN_2 ("WAN2 (Ting Fiber) on port 10 is down and WAN1 (CenturyLink) is now active"), after packet loss on WAN2 from 02:25 and a downtime counted from 02:28:28. At 02:32 the UDM's uplink was ppp0 (CenturyLink), `last_wan_status` WAN2 offline, but eth9 still showed link up at 10G with its DHCP lease, so the ping monitor (ping.ui.com) is failing upstream, not the port. The ClaudeCode VM egressed as CenturyLink. Read with `unifi-api` from `/proxy/network/v2/api/site/default/wan/WAN2/isp-status`. Also found: the Network app is now 11.1.61 (previous 10.6.109). Cause and recovery time not yet known.
 
 2026-12-08 ~04:00 UTC, live check: healthy. Uplink WAN2 at 10 GbE, both WANs up with 0 errors and drops, WAN2 monitors 100 % since cutover. UniFi app pushes for "Internet Failover Active" and "Temporary Internet Failover" are already on, so a fail-back isn't silent if Aaron gets UniFi app notifications. Aaron (2026-12-08): notifications are on, so a failover would push. A few UniFi OS fields still label the console's public IP as CenturyLink; they look stale, not the egress. Details in the [discovery change note](<../changes/2026-12-08 UniFi settings discovery pass and segmentation cost (read-only, Pillar 0).md>).
 
