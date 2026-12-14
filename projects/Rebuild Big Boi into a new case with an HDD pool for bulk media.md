@@ -25,7 +25,7 @@ Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14,
 
 | Part | Choice | State |
 |---|---|---|
-| Case | JMCD 12S4, 12-bay, base bundle (no cables, no fans). Limits: ATX board, card ≤ 250 mm with 25 mm fans fitted, PSU ≤ 170 mm, cooler ≤ 135 mm | **Ordered 2026-10-26**; cleared destination customs 2026-12-14 (Alibaba tracking, Aaron), in final delivery |
+| Case | JMCD 12S4, 12-bay, base bundle (no cables, no fans). Limits: ATX board, card ≤ 250 mm with 25 mm fans fitted, PSU ≤ 170 mm, cooler ≤ 135 mm | **Ordered 2026-10-26**; cleared destination customs 2026-12-14 (Alibaba tracking, Aaron), awaiting delivery |
 | HBA | Broadcom SAS 9305-16i, used, full-height bracket | **Ordered 2026-10-28**; verify on arrival |
 | Backplane cables | 3× SFF-8643 ↔ SFF-8643, 0.5 m | **In hand** (Aaron, 2026-11-17; Amazon) |
 | Board | Gigabyte Z390 DESIGNARE, used | **Ordered by 2026-10-28** |
