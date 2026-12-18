@@ -5,7 +5,7 @@ priority: medium
 system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Big Boi storage (pool, datasets, shares, backups)]]'
-next_step: '2026-12-18: the case arrives today (Aaron); live baseline recorded under Swap baseline. Before Big Boi goes down: Aaron confirms which parts are in hand, the cooler on the i9-9900 now, whether he still has the i5-9400, and a swap window; Claude writes the swap-day procedure into the vault. On arrival run the On arrival checks (measure height first). Still to order: 1× Corsair Type 4 Molex cable (third backplane on the RM1000x; not confirmed bought) and a CPU cooler; then pick the HDDs; rack plan is the 12S4 as 6U with 1U open or blanked above it (Aaron 2026-11-02).'
+next_step: '2026-12-18: all parts are in hand, cooler included (Aaron); swap planned for the weekend of 2026-12-19/20. Before it: Aaron pre-tests the Designare on the i5-9400 (BIOS F11a, memtest the new kit) while Big Boi stays up and runs the UEFI check; Claude writes the swap-day procedure into the vault. Live baseline is under Swap baseline. Still to buy: the third Molex cable and the HDDs (neither blocks the swap).'
 notion_id: 3fa7ae76-22ba-811b-9baa-c2e05b8e9c2e
 ---
 
@@ -15,7 +15,7 @@ Rebuild Big Boi (TrueNAS SCALE) into a new case with new hardware, so it runs tw
 
 ## Status (2026-12-18)
 
-Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14, arriving 2026-12-18, Aaron), HBA and board (2026-10-28), second RAM kit (2026-11-07), PSU (2026-11-08) and GPU (2026-11-09) and NIC (2026-11-22). Arrived or in hand as far as recorded: the GPU and the backplane cables (2026-11-17). Still to buy: one Molex cable, a CPU cooler and the HDDs. Slimmed 2026-11-15: research is in the change notes linked below, the rack move is its own project, the earlier text is in git history.
+Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14, arriving 2026-12-18, Aaron), HBA and board (2026-10-28), second RAM kit (2026-11-07), PSU (2026-11-08) and GPU (2026-11-09) and NIC (2026-11-22). All parts are in hand (Aaron, 2026-12-18), including the NH-U9S cooler; the i5-9400 is available to bench-test the board. Still to buy: one Molex cable and the HDDs. Swap planned for the weekend of 2026-12-19/20. Slimmed 2026-11-15: research is in the change notes linked below, the rack move is its own project, the earlier text is in git history.
 
 ![Proposed layout](<../attachments/Big Boi rebuild - proposed layout.svg>)
 
@@ -30,7 +30,7 @@ Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14,
 | Backplane cables | 3× SFF-8643 ↔ SFF-8643, 0.5 m | **In hand** (Aaron, 2026-11-17; Amazon) |
 | Board | Gigabyte Z390 DESIGNARE, used | **Ordered by 2026-10-28** |
 | CPU | Intel i9-9900 | Keep |
-| CPU cooler | Candidate: Noctua NH-U9S | Open (see Open questions) |
+| CPU cooler | Noctua NH-U9S (125 mm, under the 135 mm limit) | **In hand** (Aaron, 2026-12-18; purchase date not recorded) |
 | RAM | 4× 32 GB = 128 GB: the existing CMK64GX4M2D3600C18 kit plus a second identical one | Bought 2026-11-07 |
 | NIC | Intel X520-DA2 (E10G42BTDA, 82599ES, 2× SFP+), used, full-height bracket, in PCIEX4; one port used | **Bought 2026-11-22** (eBay seller ZETA INC AI, listed at $39; delivery Nov 25–28). On arrival check the full-height bracket is fitted |
 | Boot | Patriot P300 128 GB NVMe (today's boot drive, moves over with the boot pool) in M2P | Have (Aaron 2026-11-08) |
@@ -81,7 +81,6 @@ Build new, move the SSD pool, create the HDD pool, replicate the media across. D
 ## Open questions
 
 - Case order details: price paid, order number, ETA.
-- CPU cooler. Candidate (2026-11-02): Noctua NH-U9S, 125 mm under the 135 mm limit ([specs](https://noctua.at/en/nh-u9s/specification)); NH-D9L (110 mm) if the measured clearance is short. Stronger: NH-C14S in low-profile mode (115 mm tall, 163 × 140 mm footprint), after checking overhang onto PCIEX16 and the RAM in Noctua's compatibility centre.
 - HDD size (one size for the life of the vdev); spin-up current from the chosen drive's datasheet.
 - Where SSD #5 mounts (4 internal 2.5" positions for 5 SSDs).
 - UPS runtime with spinning drives ([UPS project](<Rack Infrastructure — UPS + Power Management.md>); 110 W and about 1 h today).
