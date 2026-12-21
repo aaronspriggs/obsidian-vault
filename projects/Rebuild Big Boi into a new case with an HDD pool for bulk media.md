@@ -5,7 +5,7 @@ priority: medium
 system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Big Boi storage (pool, datasets, shares, backups)]]'
-next_step: '2026-12-19: bench test found the RM1000x dead (clicks on, 0 V on all main outputs with PS_ON jumped; 5 V standby only). Aaron returns or RMAs it; the board, i5-9400 and new RAM are untested until they run on a working PSU. The weekend swap waits for a board that passes the bench. Live baseline is under Swap baseline.'
+next_step: '2026-12-21: a new RM1000x (CP-9020271, sold by Amazon.com, not recertified) is ordered, due Wednesday 2026-12-23 (Aaron); the faulty recertified unit goes back to Amazon with its own cables. When it arrives: bench-test the Designare on it (fan, DRAM LED with no RAM, BIOS screen), flash F11a, memtest the new kit, then schedule the swap. Live baseline is under Swap baseline.'
 notion_id: 3fa7ae76-22ba-811b-9baa-c2e05b8e9c2e
 ---
 
@@ -34,7 +34,7 @@ Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14,
 | RAM | 4× 32 GB = 128 GB: the existing CMK64GX4M2D3600C18 kit plus a second identical one | Bought 2026-11-07 |
 | NIC | Intel X520-DA2 (E10G42BTDA, 82599ES, 2× SFP+), used, full-height bracket, in PCIEX4; one port used | **Bought 2026-11-22** (eBay seller ZETA INC AI, listed at $39; delivery Nov 25–28). On arrival check the full-height bracket is fitted |
 | Boot | Patriot P300 128 GB NVMe (today's boot drive, moves over with the boot pool) in M2P | Have (Aaron 2026-11-08) |
-| PSU | Corsair RM1000x ATX 3.1 (2024, non-Shift); add 1× Corsair Type 4 Molex cable (CP-8920199 or CP-8920196) to its stock 2 | **Bought** (Aaron, 2026-11-08); **faulty on arrival** (Amazon recertified; no 12 V or 5 V output, found 2026-12-19), to return; new CP-9020271-NA is sold by Corsair (about $170–185, 10-year warranty) and B&H; Molex cable to buy |
+| PSU | Corsair RM1000x ATX 3.1 (2024, non-Shift); add 1× Corsair Type 4 Molex cable (CP-8920199 or CP-8920196) to its stock 2 | **Bought** (Aaron, 2026-11-08); **faulty on arrival** (Amazon recertified; no 12 V or 5 V output, found 2026-12-19), returned; **new unit ordered 2026-12-21** from Amazon.com (about $160), due 2026-12-23; Molex cable to buy |
 | Case fans | Aaron's own, 120 × 25 and 92 × 25, 4-pin PWM | Have (Aaron 2026-10-26) |
 | HDDs | RAIDZ2, start with 4, one size for every drive | Size open |
 | GPU | ASRock Challenger A380 ITX 6GB OC (Arc A380, 190 mm long, 2-slot, one 8-pin from the RM1000x), for AV1 encode on the host for containers ([[Automated AV1 re-encode pipeline for UHD Blu-ray rips on Big Boi]]) | **Arrived** (Aaron, 2026-11-15: "early this week"; ordered 2026-11-09, Newegg, about $200). Return window date not recorded |
