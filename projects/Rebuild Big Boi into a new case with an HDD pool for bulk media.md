@@ -5,7 +5,7 @@ priority: medium
 system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Big Boi storage (pool, datasets, shares, backups)]]'
-next_step: '2026-12-21: a new RM1000x (CP-9020271, sold by Amazon.com, not recertified) is ordered, due Wednesday 2026-12-23 (Aaron); the faulty recertified unit goes back to Amazon with its own cables. When it arrives: bench-test the Designare on it (fan, DRAM LED with no RAM, BIOS screen), flash F11a, memtest the new kit, then schedule the swap. Live baseline is under Swap baseline.'
+next_step: '2026-12-23: the new RM1000x works and the Designare POSTs on the bench (F11a already on it, i5-9400, both new 32 GB sticks seen). Next, on the bench: memtest the new kit with XMP on, then check the HBA, NIC and A380 are detected and SATA3 1-5 each work, then schedule the swap. Aaron also returns the faulty recertified PSU to Amazon with its own cables. Live baseline is under Swap baseline.'
 notion_id: 3fa7ae76-22ba-811b-9baa-c2e05b8e9c2e
 ---
 
@@ -13,9 +13,9 @@ notion_id: 3fa7ae76-22ba-811b-9baa-c2e05b8e9c2e
 
 Rebuild Big Boi (TrueNAS SCALE) into a new case with new hardware, so it runs two pools. The existing **SSD pool** holds VMs, containers, apps and configs. A new **HDD pool** holds the Plex media library and any future bulk data.
 
-## Status (2026-12-18)
+## Status (2026-12-23)
 
-Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14, arriving 2026-12-18, Aaron), HBA and board (2026-10-28), second RAM kit (2026-11-07), PSU (2026-11-08) and GPU (2026-11-09) and NIC (2026-11-22). All parts are in hand (Aaron, 2026-12-18), including the NH-U9S cooler; the i5-9400 is available to bench-test the board. Still to buy: one Molex cable and the HDDs. Swap planned for the weekend of 2026-12-19/20. Slimmed 2026-11-15: research is in the change notes linked below, the rack move is its own project, the earlier text is in git history.
+Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14, arriving 2026-12-18, Aaron), HBA and board (2026-10-28), second RAM kit (2026-11-07), PSU (2026-11-08) and GPU (2026-11-09) and NIC (2026-11-22). All parts are in hand (Aaron, 2026-12-18), including the NH-U9S cooler; the i5-9400 is available to bench-test the board. Still to buy: one Molex cable and the HDDs. The new PSU arrived and the board POSTs on it (2026-12-23); the swap, first planned for 2026-12-19/20, needs a new date once the bench checks pass. Slimmed 2026-11-15: research is in the change notes linked below, the rack move is its own project, the earlier text is in git history.
 
 ![Proposed layout](<../attachments/Big Boi rebuild - proposed layout.svg>)
 
@@ -25,7 +25,7 @@ Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14,
 
 | Part | Choice | State |
 |---|---|---|
-| Case | JMCD 12S4, 12-bay, base bundle (no cables, no fans). Limits: ATX board, card ≤ 250 mm with 25 mm fans fitted, PSU ≤ 170 mm, cooler ≤ 135 mm | **Ordered 2026-10-26**; cleared destination customs 2026-12-14 (Alibaba tracking, Aaron), awaiting delivery |
+| Case | JMCD 12S4, 12-bay, base bundle (no cables, no fans). Limits: ATX board, card ≤ 250 mm with 25 mm fans fitted, PSU ≤ 170 mm, cooler ≤ 135 mm | **Ordered 2026-10-26**; in hand (Aaron, 2026-12-18) |
 | HBA | Broadcom SAS 9305-16i, used, full-height bracket | **Ordered 2026-10-28**; verify on arrival |
 | Backplane cables | 3× SFF-8643 ↔ SFF-8643, 0.5 m | **In hand** (Aaron, 2026-11-17; Amazon) |
 | Board | Gigabyte Z390 DESIGNARE, used | **Ordered by 2026-10-28** |
@@ -34,7 +34,7 @@ Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14,
 | RAM | 4× 32 GB = 128 GB: the existing CMK64GX4M2D3600C18 kit plus a second identical one | Bought 2026-11-07 |
 | NIC | Intel X520-DA2 (E10G42BTDA, 82599ES, 2× SFP+), used, full-height bracket, in PCIEX4; one port used | **Bought 2026-11-22** (eBay seller ZETA INC AI, listed at $39; delivery Nov 25–28). On arrival check the full-height bracket is fitted |
 | Boot | Patriot P300 128 GB NVMe (today's boot drive, moves over with the boot pool) in M2P | Have (Aaron 2026-11-08) |
-| PSU | Corsair RM1000x ATX 3.1 (2024, non-Shift); add 1× Corsair Type 4 Molex cable (CP-8920199 or CP-8920196) to its stock 2 | **Bought** (Aaron, 2026-11-08); **faulty on arrival** (Amazon recertified; no 12 V or 5 V output, found 2026-12-19), returned; **new unit ordered 2026-12-21** from Amazon.com (about $160), due 2026-12-23; Molex cable to buy |
+| PSU | Corsair RM1000x ATX 3.1 (2024, non-Shift); add 1× Corsair Type 4 Molex cable (CP-8920199 or CP-8920196) to its stock 2 | **Bought** (Aaron, 2026-11-08); **faulty on arrival** (Amazon recertified; no 12 V or 5 V output, found 2026-12-19), returned; **new unit in hand and working 2026-12-23** (Amazon.com, about $160); Molex cable to buy |
 | Case fans | Aaron's own, 120 × 25 and 92 × 25, 4-pin PWM | Have (Aaron 2026-10-26) |
 | HDDs | RAIDZ2, start with 4, one size for every drive | Size open |
 | GPU | ASRock Challenger A380 ITX 6GB OC (Arc A380, 190 mm long, 2-slot, one 8-pin from the RM1000x), for AV1 encode on the host for containers ([[Automated AV1 re-encode pipeline for UHD Blu-ray rips on Big Boi]]) | **Arrived** (Aaron, 2026-11-15: "early this week"; ordered 2026-11-09, Newegg, about $200). Return window date not recorded |
@@ -45,7 +45,7 @@ Slots: GPU in PCIEX16 and HBA in PCIEX8 (x8/x8), NIC in PCIEX4, NVMe boot in M2P
 
 1. Case: measure its height without feet (for the rack plan) and the bracket-to-fan card clearance.
 2. HBA: check the label part number; once installed, `storcli` reports SAS9305-16i.
-3. Board: flash the latest BIOS (F11a) first. The i9-9900 needs F6 or newer, Resizable BAR for the A380 needs F9, and some Z390 boards need an update for 32 GB DIMMs. The seller says the BIOS was updated (Aaron, 2026-11-02), version unknown; a board older than F6 can only be flashed with an older CPU fitted. The board has **no Q-Flash Plus** (manual rev 1001, 2019-02-19: Q-Flash, @BIOS and DualBIOS only), so a BIOS too old for the installed CPU can't be flashed without a CPU it does support or an SPI programmer. Its CPU/DRAM/VGA/BOOT status LEDs stay lit on the part that fails; the rear DisplayPort is an *input* for Thunderbolt, so video out is HDMI only; CLR_CMOS is a 2-pin jumper. Bench test started 2026-12-18 (i5-9400, new RAM kit, NH-U9S, RM1000x): the PSU clicks on at the PW short, but the CPU fan (on CPU_FAN) never moves and no status LED lights, with the RAM in A1/B1, A2/B2 or removed, after a CMOS clear, and with the 4-pin added. Points at 12 V not reaching the board or the PSU tripping (CPU side, board or PSU), not at BIOS age or RAM. Diagnosed 2026-12-19 (multimeter, Claude talking Aaron through it): **the RM1000x is faulty.** With the board disconnected and PS_ON jumped to ground at the 24-pin, it clicks on but puts out 0 V on the Molex and on the 24-pin's 12 V pins, while 5 V standby is present. That alone explains the bench (RGB from standby, nothing else). The Designare, i5-9400 and new RAM are still untested. Next: return or RMA the PSU (bought on Amazon as a recertified unit, still inside the return window, Aaron 2026-12-19), and bench-test the board on another PSU before the swap.
+3. Board: **already on F11a, no flash needed** (BIOS screen, 2026-12-23). The i9-9900 needs F6 or newer, Resizable BAR for the A380 needs F9, and some Z390 boards need an update for 32 GB DIMMs. A board older than F6 can only be flashed with an older CPU fitted. The board has **no Q-Flash Plus** (manual rev 1001, 2019-02-19: Q-Flash, @BIOS and DualBIOS only), so a BIOS too old for the installed CPU can't be flashed without a CPU it does support or an SPI programmer. Its CPU/DRAM/VGA/BOOT status LEDs stay lit on the part that fails; the rear DisplayPort is an *input* for Thunderbolt, so video out is HDMI only; CLR_CMOS is a 2-pin jumper. Bench test started 2026-12-18 (i5-9400, new RAM kit, NH-U9S, RM1000x): the PSU clicks on at the PW short, but the CPU fan (on CPU_FAN) never moves and no status LED lights, with the RAM in A1/B1, A2/B2 or removed, after a CMOS clear, and with the 4-pin added. Points at 12 V not reaching the board or the PSU tripping (CPU side, board or PSU), not at BIOS age or RAM. Diagnosed 2026-12-19 (multimeter, Claude talking Aaron through it): **the RM1000x is faulty.** With the board disconnected and PS_ON jumped to ground at the 24-pin, it clicks on but puts out 0 V on the Molex and on the 24-pin's 12 V pins, while 5 V standby is present. That alone explains the bench (RGB from standby, nothing else). It was an Amazon recertified unit, inside the return window (Aaron, 2026-12-19). **2026-12-23: on the new RM1000x the board POSTs to the BIOS** (Aaron's photo): i5-9400, 64 GB as 2× Corsair 32 GB in A2/B2 at 2133 with XMP off, CPU_FAN 933 RPM, CPU 32 °C, Intel RST off, no drives connected. Its clock read 2026-12-18, five days slow: set it, and replace the coin cell if it slips again. Still untested: RAM under memtest, the PCIe slots, M2P and the SATA ports.
 4. Before turning CSM off for the A380, check Big Boi boots UEFI (`[ -d /sys/firmware/efi ]`).
 5. RAM: XMP 3600 first, then voltage, then 3466 or 3200; a long memtest pass either way.
 6. Network: the X520-DA2 port with the DAC gets a new interface name (not `enp1s0`). Rebuild `br0` on it from the console before starting the VMs, then check VM connectivity (`br0` rolled back once when first created). Leave the second port unconfigured.
