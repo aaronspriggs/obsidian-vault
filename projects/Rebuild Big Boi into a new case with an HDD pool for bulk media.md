@@ -39,7 +39,7 @@ Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14,
 | HDDs | RAIDZ2, start with 4, one size for every drive | Size open |
 | GPU | ASRock Challenger A380 ITX 6GB OC (Arc A380, 190 mm long, 2-slot, one 8-pin from the RM1000x), for AV1 encode on the host for containers ([[Automated AV1 re-encode pipeline for UHD Blu-ray rips on Big Boi]]) | **Arrived** (Aaron, 2026-11-15: "early this week"; ordered 2026-11-09, Newegg, about $200). Return window date not recorded |
 
-Slots: GPU in PCIEX16 and HBA in PCIEX8 (x8/x8), NIC in PCIEX4, NVMe boot in M2P (disables SATA3 0), the 5 SSDs on SATA3 1–5, none spare. Power: one Molex cable per backplane and 2 SATA cables for the SSDs, filling the RM1000x's 5 peripheral sockets (counted by Aaron, 2026-11-08).
+Slots: GPU in PCIEX16 and HBA in PCIEX8 (x8/x8), NIC in PCIEX4, NVMe boot in M2P (disables SATA3 0), the 5 SSDs on SATA3 1–5, none spare. Manual rev 1001 re-read 2026-12-23: PCIEX16 drops to x8 when PCIEX8 is filled (p. 11); PCIEX4 is listed at x4 with no sharing note, unlike other Gigabyte Z390 boards whose PCIEX4 drops to x2 with an NVMe in M2P, so confirm with `lspci` after the swap; keep the BIOS setting PCIE x4 Switch on its default, PCH Side (p. 55), because CPU Side cuts the HBA's slot to x4. Power: one Molex cable per backplane and 2 SATA cables for the SSDs, filling the RM1000x's 5 peripheral sockets (counted by Aaron, 2026-11-08).
 
 ### On arrival and first boot
 
@@ -62,7 +62,7 @@ Written to work without Claude, whose VM is down from step 3 to step 9. Checked 
 2. **Parts check:** five SATA data cables, two RM1000x SATA power cables, a place for SSD 5 (the case has 4 internal 2.5" positions), the case fans, the X520's full-height bracket, and a DAC that reaches the new case.
 3. **Shut down:** download the config with the secret seed to the Mac (System → General Settings → Manage Configuration → Download File). Stop the VMs in the order ClaudeCode, Plex, HomeAssistant, then Shut Down. Unplug.
 4. **Move:** the i9-9900 (fresh paste), the Patriot NVMe into M2P, the five SSDs onto SATA3 1-5 (not SATA3 0). Use only the RM1000x's own cables. Zigbee dongle into a rear USB port, DAC into one X520 port.
-5. **BIOS, before TrueNAS boots:** load optimized defaults, then VT-x and VT-d on, Internal Graphics on, SATA mode AHCI (RST off), XMP off, CSM left as it is, clock set. **All five 870 EVOs and the Patriot must be listed.** If any is missing, power off and fix it; don't boot TrueNAS.
+5. **BIOS, before TrueNAS boots:** load optimized defaults, then VT-x and VT-d on, Internal Graphics Enabled (default is Auto), PCIE x4 Switch on PCH Side, AC BACK on Always On (default is Always Off, so Big Boi would stay off after a power cut), SATA mode AHCI (RST off), XMP off, CSM left as it is, clock set. **All five 870 EVOs and the Patriot must be listed.** If any is missing, power off and fix it; don't boot TrueNAS.
 6. **Boot** the Patriot (F12, the UEFI entry if there are two).
 7. **Network, at the console:** `br0` still names `enp1s0`, which is gone. Configure network interfaces → `br0` → set its bridge member to the X520 port with the DAC → save, then apply, then persist. Keep 192.168.1.248/24. The web UI should answer at https://192.168.1.248:9443.
 8. **Pool:** Storage shows `Big Boi` ONLINE with 5 disks. Don't upgrade its feature flags.
