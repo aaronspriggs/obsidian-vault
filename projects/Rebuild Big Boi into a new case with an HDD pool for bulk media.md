@@ -5,7 +5,7 @@ priority: medium
 system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Big Boi storage (pool, datasets, shares, backups)]]'
-next_step: '2026-12-23: Aaron wants to do the swap tonight; the new RAM pair passed one memtest pass at XMP 3600 on the bench. Follow Swap steps; next, bench-check the X520 and SATA3 1-5 before shutting Big Boi down. Later, separately: A380, HBA, four-stick memtest. Aaron also returns the faulty recertified PSU to Amazon with its own cables.'
+next_step: '2026-12-24: Aaron is starting the swap (Swap steps, from step 3). Pre-shutdown check at 10:09 MST clean: pool ONLINE and healthy, no jobs running, both B2 tasks SUCCESS. Homelab maintenance mode is on with a 10 h timer. Whether the X520 and SATA3 1-5 passed their bench check is not recorded. First thing when the ClaudeCode VM is back: Claude runs the post-checks (Big Boi Reboot Checklist step 6), checks the X520 link width, turns maintenance mode off and writes the change note. Later, separately: A380, HBA, four-stick memtest. Aaron also returns the faulty recertified PSU to Amazon with its own cables.'
 notion_id: 3fa7ae76-22ba-811b-9baa-c2e05b8e9c2e
 ---
 
