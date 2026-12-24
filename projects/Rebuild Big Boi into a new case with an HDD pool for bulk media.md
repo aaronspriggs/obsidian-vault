@@ -5,7 +5,7 @@ priority: medium
 system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Big Boi storage (pool, datasets, shares, backups)]]'
-next_step: '2026-12-24: Aaron is starting the swap (Swap steps, from step 3). Pre-shutdown check at 10:09 MST clean: pool ONLINE and healthy, no jobs running, both B2 tasks SUCCESS. Homelab maintenance mode is on with a 10 h timer. Bench 2026-12-24 with all three cards fitted: boots, HBA seen as LSI SAS3224, A380 gives a picture, X520 gets hot but the BIOS does not list it (check at the TrueNAS console; fallback is an onboard LAN port as the br0 member). SATA3 1-5 not reported tested yet. First thing when the ClaudeCode VM is back: Claude runs the post-checks (Big Boi Reboot Checklist step 6), checks the X520 link width, turns maintenance mode off and writes the change note. Later, separately: A380, HBA, four-stick memtest. Aaron also returns the faulty recertified PSU to Amazon with its own cables.'
+next_step: '2026-12-24: Aaron is shutting Big Boi down for the swap; follow Swap steps A to F. New box on the bench: POSTs with the i5-9400 and all three cards, CSM off, picture on the motherboard HDMI. Not confirmed: SATA3 1-5 tested, X520 detected. Homelab maintenance mode is on. When the ClaudeCode VM is back, Claude: post-checks (Big Boi Reboot Checklist step 6), HA USB dongle path, Plex iGPU, X520 link width, CPU temperatures, maintenance mode off, change note, system note update. Later: HBA with drives, four-stick memtest. Aaron also returns the faulty recertified PSU to Amazon with its own cables.'
 notion_id: 3fa7ae76-22ba-811b-9baa-c2e05b8e9c2e
 ---
 
@@ -54,21 +54,43 @@ Slots: GPU in PCIEX16 and HBA in PCIEX8 (x8/x8), NIC in PCIEX4, NVMe boot in M2P
 
 To check against after the swap; serials matter because `sdX` names will change. TrueNAS 25.04.2.6, up 25 days. Boot: `nvme0n1` Patriot P300, serial P300HHBB240902001049. Pool `Big Boi` ONLINE and healthy, last scrub finished, **one RAIDZ1 vdev of 5 Samsung 870 EVO 4 TB**: S757NL0Y200545L, S757NL0Y103455X, S757NL0Y103432V, S757NL0Y103448D, S757NL0Y103433B. RAIDZ1 means one SSD missing imports DEGRADED and two missing won't import, so all five must land on SATA3 1–5 (SATA3 0 is off with the NVMe in M2P). Network: `br0` (192.168.1.248/24, static) with the single member `enp1s0`; `eno1` and `enp2s0` down. VMs (all UEFI, autostart): HomeAssistant id 3 (NIC MAC 00:a0:98:61:a7:c1, USB `usb_1_5`), Plex id 4 (00:a0:98:31:ab:d0, PCI `pci_0000_00_02_0`), ClaudeCode id 5 (00:a0:98:1e:c7:5c, NIC only). No GPU is isolated (`isolated_gpu_pci_ids` empty). Both B2 Cloud Sync tasks ended SUCCESS 2026-12-18 ~08:00 UTC, and `truenas-config.tar` in `vmstore/offsite-staging` was written 08:15 UTC the same day. Open alerts: only the ZFS feature-flag notice and a Dockhand update. Big Boi boots UEFI (checked by Aaron 2026-12-24).
 
-### Swap steps (drafted 2026-12-23, not yet run)
+### Swap steps (2026-12-24, swap day)
 
-Written to work without Claude, whose VM is down from step 3 to step 9. Checked live 2026-12-23: pool ONLINE and healthy, both B2 tasks SUCCESS and the config export written that morning; the only alerts are the ZFS feature-flag notice and a Dockhand update. First boot uses only what Big Boi needs: the i9-9900, the new RAM pair with XMP **off**, the X520, the boot NVMe and the five SSDs. The A380, the HBA and the old RAM pair go in later, each checked separately; four sticks get an overnight memtest before TrueNAS boots on them.
+Written to work without Claude. Goal: get the ClaudeCode VM back first, then Claude helps with the rest. It needs only the pool, `br0` and its own disk, no passed-through hardware.
 
-1. **Bench, before shutting anything down:** memtest has one clean pass (done 2026-12-23). X520 in PCIEX4 is detected. A spare SATA SSD shows up on each of SATA3 1, 2, 3, 4 and 5; the pool needs all five.
-2. **Parts check:** five SATA data cables, two RM1000x SATA power cables, a place for SSD 5 (the case has 4 internal 2.5" positions), the case fans, the X520's full-height bracket, and a DAC that reaches the new case.
-3. **Shut down:** download the config with the secret seed to the Mac (System → General Settings → Manage Configuration → Download File). Stop the VMs in the order ClaudeCode, Plex, HomeAssistant, then Shut Down. Unplug.
-4. **Move:** the i9-9900 (fresh paste), the Patriot NVMe into M2P, the five SSDs onto SATA3 1-5 (not SATA3 0). Use only the RM1000x's own cables. Zigbee dongle into a rear USB port, DAC into one X520 port.
-5. **BIOS, before TrueNAS boots:** load optimized defaults, then VT-x and VT-d on, Internal Graphics Enabled (default is Auto), PCIE x4 Switch on PCH Side, AC BACK on Always On (default is Always Off, so Big Boi would stay off after a power cut), SATA mode AHCI (RST off), XMP off, CSM left as it is, clock set. **All five 870 EVOs and the Patriot must be listed.** If any is missing, power off and fix it; don't boot TrueNAS.
-6. **Boot** the Patriot (F12, the UEFI entry if there are two). BIOS set on the bench 2026-12-24 (F11a, i5-9400): optimized defaults, XMP off, Initial Display Output IGFX, Internal Graphics Enabled, AC BACK Always On, VT-d Enabled, AHCI; picture confirmed on the motherboard HDMI with the A380 fitted. Aaron wants Enhanced Multi-Core Performance Enabled (Tweaker; not set yet), so set it and recheck the rest once the i9-9900 is in. CSM was still Enabled at that point; Big Boi is confirmed UEFI, so set CSM Disabled, Above 4G Decoding Enabled and Secure Boot Disabled. The board clock should be UTC.
-7. **Network, at the console:** `br0` still names `enp1s0`, which is gone. Configure network interfaces → `br0` → set its bridge member to the X520 port with the DAC → save, then apply, then persist. Keep 192.168.1.248/24. The web UI should answer at https://192.168.1.248:9443.
-8. **Pool:** Storage shows `Big Boi` ONLINE with 5 disks. Don't upgrade its feature flags.
-9. **VMs:** start ClaudeCode first, then ask Claude to check the rest. HomeAssistant may refuse to start until its USB device (was `usb_1_5`) is set to the dongle's new path. Plex needs VT-d and Internal Graphics on; its iGPU was `pci_0000_00_02_0`.
+**A. Shut down**
+1. Mac: TrueNAS → System → General Settings → Manage Configuration → Download File, tick Export Password Secret Seed. The file ends in `.tar`.
+2. Virtualization: stop ClaudeCode, Plex, HomeAssistant. Then power icon → Shut Down. Wait until it's off, unplug it. Unplug the new box too.
 
-**Rollback:** the old board, SF750 and 82599EN stay intact. Put the NVMe, the five SSDs and a CPU (i9-9900 or i5-9400) back with the old RAM and move the DAC. If step 7 was saved, set `br0`'s member back to `enp1s0` at the console.
+**B. Move the parts**
+1. i9-9900 into the Designare, fresh Noctua paste, CPU fan on CPU_FAN.
+2. Patriot NVMe into **M2P** (the M.2 socket between PCIEX8 and PCIEX4).
+3. Five Samsung SSDs on **SATA3 1-5**, any order, **port 0 empty** (lower row, end next to the PEG plug). Power from the RM1000x's own SATA cables only. Note which serial is on which port.
+4. Zigbee dongle in a rear USB port. DAC from the Enterprise 48's SFP+ 2 into one X520 port. HDMI and keyboard on the motherboard.
+5. Case fans connected; nothing touching the blades.
+
+**C. BIOS (Delete), before TrueNAS boots.** The CPU change may reset it: load Setup Profile 1 if it was saved, then check:
+- Tweaker: X.M.P. Disabled, Enhanced Multi-Core Performance Enabled. Advanced CPU Settings: VT-d Enabled.
+- Settings: Initial Display Output IGFX, Internal Graphics Enabled, PCIE x4 Switch PCH Side, Above 4G Decoding Enabled, SATA mode AHCI, AC BACK Always On.
+- Boot: CSM Disabled, Secure Boot Disabled.
+- System Info: the i9-9900 and 65536 MB; time in UTC (7 h ahead of local).
+- **SATA And RST Configuration shows five Samsung 870 EVO 4 TB, and NVMe Configuration shows the Patriot. If one is missing, power off and fix the cable; don't boot TrueNAS.**
+
+**D. Boot:** save, tap F12, pick the Patriot. Wait for the TrueNAS console menu; the first boot can take several minutes.
+
+**E. Network, at the console menu**
+1. Configure network interfaces. The X520 is two new ports; the onboard ports are the I211 and the I219-V.
+2. Open `br0`, set its bridge members to the X520 port with the DAC, in place of `enp1s0`. Keep 192.168.1.248/24. If unsure which of the two ports, try one, then the other.
+3. Save, **a** to apply, then **p** to persist. Applied but not persisted changes roll back.
+4. No X520 listed: power off and reseat it. Still missing: run an Ethernet cable from an onboard port to the switch and use that port in `br0` instead.
+5. Test from the Mac: `ping 192.168.1.248`, then https://192.168.1.248:9443. If the 2FA code is rejected, the clock is wrong.
+
+**F. Get Claude back**
+1. Storage: `Big Boi` ONLINE, 5 disks. If it's DEGRADED or missing, stop, don't reboot repeatedly, and check cables with the power off. Don't upgrade the pool.
+2. Virtualization: ClaudeCode running (it autostarts); start it if not. Give it a couple of minutes, then message Claude in the same session or a new one.
+3. HomeAssistant or Plex refusing to start is expected (USB path, iGPU) and doesn't block ClaudeCode. Leave them for Claude.
+
+**Rollback:** the old board, its RAM, SF750 and 82599EN stay together. Put back the NVMe, the five SSDs and a CPU (i9-9900 or i5-9400), move the DAC, and if E3 was saved set `br0`'s member back to `enp1s0` at the console.
 
 ### Migration
 
