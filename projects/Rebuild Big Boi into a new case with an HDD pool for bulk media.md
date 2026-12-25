@@ -5,7 +5,7 @@ priority: medium
 system:
 - '[[TrueNAS SCALE (Big Boi)]]'
 - '[[Big Boi storage (pool, datasets, shares, backups)]]'
-next_step: '2026-12-24: Aaron is shutting Big Boi down for the swap; follow Swap steps A to F. New box on the bench: POSTs with the i5-9400 and all three cards, CSM off, picture on the motherboard HDMI. Not confirmed: SATA3 1-5 tested, X520 detected. Homelab maintenance mode is on. When the ClaudeCode VM is back, Claude: post-checks (Big Boi Reboot Checklist step 6), HA USB dongle path, Plex iGPU, X520 link width, CPU temperatures, maintenance mode off, change note, system note update. Later: HBA with drives, four-stick memtest. Aaron also returns the faulty recertified PSU to Amazon with its own cables.'
+next_step: '2026-12-25: swap postponed until after Aaron''s trip, no new date (Aaron). Big Boi was never shut down and still runs on the old hardware. When Aaron picks a date, Claude: re-read the Swap baseline and turn maintenance mode on; then Aaron follows Swap steps A to F, with a fresh config download in A1. New box on the bench: POSTs with the i5-9400 and all three cards, CSM off, picture on the motherboard HDMI. Not confirmed: SATA3 1-5 tested, X520 detected. When the ClaudeCode VM is back, Claude: post-checks (Big Boi Reboot Checklist step 6), HA USB dongle path, Plex iGPU, X520 link width, CPU temperatures, maintenance mode off, change note, system note update. Later: HBA with drives, four-stick memtest. Aaron also returns the faulty recertified PSU to Amazon with its own cables.'
 notion_id: 3fa7ae76-22ba-811b-9baa-c2e05b8e9c2e
 ---
 
@@ -13,9 +13,11 @@ notion_id: 3fa7ae76-22ba-811b-9baa-c2e05b8e9c2e
 
 Rebuild Big Boi (TrueNAS SCALE) into a new case with new hardware, so it runs two pools. The existing **SSD pool** holds VMs, containers, apps and configs. A new **HDD pool** holds the Plex media library and any future bulk data.
 
-## Status (2026-12-23)
+## Status (2026-12-25)
 
-Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14, arriving 2026-12-18, Aaron), HBA and board (2026-10-28), second RAM kit (2026-11-07), PSU (2026-11-08) and GPU (2026-11-09) and NIC (2026-11-22). All parts are in hand (Aaron, 2026-12-18), including the NH-U9S cooler; the i5-9400 is available to bench-test the board. Still to buy: one Molex cable and the HDDs. The new PSU arrived and the board POSTs on it (2026-12-23); the swap, first planned for 2026-12-19/20, needs a new date once the bench checks pass. Slimmed 2026-11-15: research is in the change notes linked below, the rack move is its own project, the earlier text is in git history.
+**Swap postponed (Aaron, 2026-12-25): he ran out of time before a trip; no new date yet.** Checked live that day: Big Boi up 32 days on the old hardware, pool ONLINE and healthy, all three VMs running, maintenance mode off.
+
+Ordered or bought: the case (2026-10-26; cleared destination customs 2026-12-14, arriving 2026-12-18, Aaron), HBA and board (2026-10-28), second RAM kit (2026-11-07), PSU (2026-11-08) and GPU (2026-11-09) and NIC (2026-11-22). All parts are in hand (Aaron, 2026-12-18), including the NH-U9S cooler; the i5-9400 is available to bench-test the board. Still to buy: one Molex cable and the HDDs. The new PSU arrived and the board POSTs on it (2026-12-23); the swap was first planned for 2026-12-19/20, then 2026-12-24. Slimmed 2026-11-15: research is in the change notes linked below, the rack move is its own project, the earlier text is in git history.
 
 ![Proposed layout](<../attachments/Big Boi rebuild - proposed layout.svg>)
 
@@ -54,7 +56,7 @@ Slots: GPU in PCIEX16 and HBA in PCIEX8 (x8/x8), NIC in PCIEX4, NVMe boot in M2P
 
 To check against after the swap; serials matter because `sdX` names will change. TrueNAS 25.04.2.6, up 25 days. Boot: `nvme0n1` Patriot P300, serial P300HHBB240902001049. Pool `Big Boi` ONLINE and healthy, last scrub finished, **one RAIDZ1 vdev of 5 Samsung 870 EVO 4 TB**: S757NL0Y200545L, S757NL0Y103455X, S757NL0Y103432V, S757NL0Y103448D, S757NL0Y103433B. RAIDZ1 means one SSD missing imports DEGRADED and two missing won't import, so all five must land on SATA3 1–5 (SATA3 0 is off with the NVMe in M2P). Network: `br0` (192.168.1.248/24, static) with the single member `enp1s0`; `eno1` and `enp2s0` down. VMs (all UEFI, autostart): HomeAssistant id 3 (NIC MAC 00:a0:98:61:a7:c1, USB `usb_1_5`), Plex id 4 (00:a0:98:31:ab:d0, PCI `pci_0000_00_02_0`), ClaudeCode id 5 (00:a0:98:1e:c7:5c, NIC only). No GPU is isolated (`isolated_gpu_pci_ids` empty). Both B2 Cloud Sync tasks ended SUCCESS 2026-12-18 ~08:00 UTC, and `truenas-config.tar` in `vmstore/offsite-staging` was written 08:15 UTC the same day. Open alerts: only the ZFS feature-flag notice and a Dockhand update. Big Boi boots UEFI (checked by Aaron 2026-12-24).
 
-### Swap steps (2026-12-24, swap day)
+### Swap steps (written 2026-12-24, not started)
 
 Written to work without Claude. Goal: get the ClaudeCode VM back first, then Claude helps with the rest. It needs only the pool, `br0` and its own disk, no passed-through hardware.
 
