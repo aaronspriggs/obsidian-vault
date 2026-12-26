@@ -17,7 +17,7 @@ Raspberry Pi configured as a wall-mounted home automation dashboard. Runs TouchK
 - **Device:** Raspberry Pi 4 Model B Rev 1.4, 8 GB (arm64)
 - **Hostname:** hadashboard
 - **IP Address:** 192.168.1.84
-- **Connection:** Hardwired to [USW Enterprise 48 PoE](<USW Enterprise 48 PoE.md>) port 17 (patch panel A9) since the 2026-11-23 cutover; DHCP reservation in UniFi (port verified 2026-12-26). It ran on PoE from the old USW Pro Max 16 (about 5 W); on 2026-12-26 port 17 reported PoE Class 4 but 0 W, so the current power source isn't confirmed
+- **Connection:** Hardwired to [USW Enterprise 48 PoE](<USW Enterprise 48 PoE.md>) port 17 (patch panel A9) since the 2026-11-23 cutover; DHCP reservation in UniFi (port verified 2026-12-26). PoE-powered from that port (Class 4, about 5 W, read 2026-12-26)
 - **Linux User:** raspberrypidashboard
 - **Display:** Official Raspberry Pi Touch Display 2 (LCD)
 - **Touchscreen:** Goodix Capacitive TouchScreen (10-005d)
