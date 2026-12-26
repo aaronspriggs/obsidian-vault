@@ -10,6 +10,8 @@ Raspberry Pi running TouchKio kiosk display. Shows HA dashboard on Official RPi 
 
 ## Overview
 
+**Unplugged 2026-12-26 (Aaron):** he pulled the cord at switch port 17 because of a rough-sounding fan, so the panel is off. Whether that's permanent isn't decided. To bring it back, reconnect port 17 to A9; it powers over PoE.
+
 Raspberry Pi configured as a wall-mounted home automation dashboard. Runs TouchKio in kiosk mode displaying a dedicated [Home Assistant](<Home Assistant (integrations and automations).md>) Lovelace dashboard. Publishes touch activity and brightness control via MQTT to the Mosquitto broker on the [Home Assistant OS VM](<Home Assistant OS (VM).md>).
 
 ## Hardware
